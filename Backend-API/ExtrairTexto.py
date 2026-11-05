@@ -31,7 +31,7 @@ ARQUIVO_PDFS_TXT = DIRETORIO_ATUAL / "Pdfs.txt"
 #ler o arquivo de pdfs e colocar em um vetor
 vetor = []
 
-with open("Pdfs.txt","r",encoding="utf-8") as file:
+with open("Pdfs.txt", "r", encoding="utf-8") as file:
     for linha in file:
         caminho = linha.strip().strip('"') #lembre ele vai vir com aspas duplas
         if caminho:
