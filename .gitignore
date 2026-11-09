@@ -1,0 +1,21 @@
+# Ambiente virtual
+.venv/
+venv/
+
+# Segredos (o .env.example continua versionado)
+.env
+
+# IDE
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Dados brutos: decidir com a equipe (PDFs grandes não deveriam ir para o Git)
+# dados/pdfs_originais/*.pdf

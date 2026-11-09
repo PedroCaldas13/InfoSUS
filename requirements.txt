@@ -1,0 +1,12 @@
+# InfoSUS - pipeline de ingestão (PDF -> Markdown anonimizado)
+# Python 3.11 ou 3.12 do python.org. NÃO use o Python do MSYS2/MinGW (causa o crash do NumPy no Windows).
+# Instalação: veja setup_windows.ps1 ou setup_linux_mac.sh
+
+docling>=2.0,<3
+presidio-analyzer>=2.2,<3
+presidio-anonymizer>=2.2,<3
+spacy>=3.7,<4
+python-dotenv>=1.0
+
+# Modelo de português do spaCy: instalado pelo script de setup
+# (python -m spacy download pt_core_news_sm)
