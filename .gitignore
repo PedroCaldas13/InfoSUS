@@ -18,4 +18,4 @@ __pycache__/
 Thumbs.db
 
 # Dados brutos: decidir com a equipe (PDFs grandes não deveriam ir para o Git)
-# dados/pdfs_originais/*.pdf
+
