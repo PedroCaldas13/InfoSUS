@@ -19,13 +19,16 @@ def recuperar_documento(texto : str):
         password=os.environ["INFOSUS_VECTOR_PASSWORD"],
     ) as conn:
         register_vector(conn)
-        
+
         return conn.execute(
-                """
-                SELECT texto FROM trechos
-                WHERE modelo_embedding = %s AND vector_dims(embedding) = %s 
-                ORDER BY embedding <=> %s 
-                LIMIT 3
-                """,
-                (gerador.nome_modelo, len(valores), vetor_consulta)
+            """
+            SELECT t.texto, d.titulo, d.url, t.embedding <=> %s AS distancia
+            FROM trechos AS t
+            JOIN documentos AS d ON d.id = t.documento_id
+            WHERE t.modelo_embedding = %s
+              AND vector_dims(t.embedding) = %s
+            ORDER BY distancia
+            LIMIT 3
+            """,
+            (vetor_consulta, gerador.nome_modelo, len(valores)),
         ).fetchall()

@@ -9,14 +9,14 @@ def testar_recuperacao():
     assert len(resultados) <= 3, "A consulta retornou mais de três trechos."
 
     # SELECT texto retorna uma tupla (texto,) por linha.
-    textos = [texto for (texto,) in resultados]
-
-    for posicao, texto in enumerate(textos, start=1):
-        print(f"{posicao}. {texto}\n")
+    for texto, titulo, url, distancia in resultados:
+        print(f"{titulo} | distância: {distancia:.4f}")
+        print(url)
+        print(texto)
 
     assert any(
         "transporte sanitário eletivo" in " ".join(texto.casefold().split())
-        for texto in textos
+        for texto, *_ in resultados
     ), "O trecho esperado não apareceu entre os resultados."
 
     print("Teste passou.")
