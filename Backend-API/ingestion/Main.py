@@ -168,7 +168,7 @@ def criar_converter() -> DocumentConverter:
     """Initialize Docling converter with PDF pipeline options (chamar UMA vez)"""
     # CPU usage is forced via environment variables to avoid MPS float64 issues
     pipeline_options = PdfPipelineOptions()
-    pipeline_options.do_ocr = False  #aplica ocr, RETIREI POR ENQUANTO
+    pipeline_options.do_ocr = True  #aplica ocr, RETIREI POR ENQUANTO
     pipeline_options.do_table_structure = True
 
     return DocumentConverter(
@@ -179,59 +179,29 @@ def criar_converter() -> DocumentConverter:
 
 
 def process_document(
-        file_path: Path,                          # [MUDANÇA] Path, e não str
-        obfuscator: PresidioPIIObfuscator,        # [MUDANÇA] recebido pronto
-        converter: DocumentConverter,             # [MUDANÇA] recebido pronto
+        file_path: Path,
+        obfuscator: PresidioPIIObfuscator,
+        converter: DocumentConverter,
         anonymization_method: str = "replace",
-) -> tuple[str, List[Dict[str, Any]]]:            # [MUDANÇA] não devolve mais output_path
+) -> tuple[str, List[Dict[str, Any]]]:
     """
-    Process a document to detect and obfuscate PII.
+    PDF -> Markdown completo (Docling) -> anonimizado (Presidio).
     NÃO grava nada em disco: quem salva é o main.
-
-    Args:
-        file_path: Path to input document
-        obfuscator: Presidio wrapper, already created
-        converter: Docling converter, already created
-        anonymization_method: Method for anonymization
-
-    Returns:
-        Tuple of (obfuscated_text, detected_entities)
     """
-    # Convert document
-    result = converter.convert(file_path)
-    doc = result.document
+    # 1. Converte o PDF já processado pelo ocrmypdf
+    doc = converter.convert(file_path).document
 
-    # Process document content
-    obfuscated_parts = []
-    all_entities = []
+    # 2. Exporta o documento INTEIRO: o Docling monta títulos, listas e
+    #    tabelas na ordem em que aparecem na página
+    markdown = doc.export_to_markdown(image_placeholder="")
 
-    # Process text elements
-    for element in doc.texts:
-        text = element.text
-        if text.strip():
-            obfuscated_text, entities = obfuscator.obfuscate_text(
-                text,
-                method=anonymization_method
-            )
-            obfuscated_parts.append(obfuscated_text)
-            all_entities.extend(entities)
+    # 3. Anonimiza o texto pronto, numa chamada só
+    texto_anonimizado, entidades = obfuscator.obfuscate_text(
+        markdown,
+        method=anonymization_method,
+    )
 
-    # Process tables
-    for table in doc.tables:
-        table_text = table.export_to_markdown(doc=doc)  # [MUDANÇA] str(table) gerava a representação do objeto, não a tabela
-        if table_text.strip():
-            obfuscated_text, entities = obfuscator.obfuscate_text(
-                table_text,
-                method=anonymization_method
-            )
-            obfuscated_parts.append(f"\n[TABLE]\n{obfuscated_text}\n")
-            all_entities.extend(entities)
-
-    # Combine obfuscated content
-    final_text = "\n\n".join(obfuscated_parts)
-
-    # [MUDANÇA] Bloco que criava pasta, timestamp e gravava .txt com cabeçalho foi removido.
-    return final_text, all_entities
+    return texto_anonimizado, entidades
 
 
 def main():
@@ -258,38 +228,34 @@ def main():
     #env
     load_dotenv()
     i=0
-    for arquivo in PASTA_MANIFESTOS.glob("*.json"):  #busca so arquivos com o .json
-        caminho_pdf_processado = PASTA_PDF_PROCESSADOS / f"portaria_processada_{id(i)}.pdf"
-        i+=1
-        if arquivo.is_file(): #nao e necessario comparar o sufixo json aqui porque o glob ja filtrou por ele
+    for arquivo in PASTA_MANIFESTOS.glob("*.json"):
+        if arquivo.is_file():
             print("Lendo arquivo: ", arquivo)
-            dados = json.loads(arquivo.read_text(encoding="utf-8")) #leio como texto e transformo em dicionario python
-            path_pdf = dados['path']
-            caminho = PASTA_PROJETO / path_pdf
+            dados = json.loads(arquivo.read_text(encoding="utf-8"))
+            caminho = PASTA_PROJETO / dados["path"]
 
-            arquivo_saida = ARQUIVO_MD / f"{dados['id']}.md"  # ou pode ser com o suffixo
-            if arquivo_saida.exists():  # se o arquivo md ja existir eu pulo
+            arquivo_saida = ARQUIVO_MD / f"{dados['id']}.md"
+            # nome estável: mesmo documento -> mesmo arquivo em toda execução
+            caminho_pdf_processado = PASTA_PDF_PROCESSADOS / f"{dados['id']}.pdf"
+
+            if arquivo_saida.exists():
                 print(f"arquivo md ja existe: {dados['id']}")
                 continue
-
-            if not caminho.is_file(): #pdf existe?
+            if not caminho.is_file():
                 print(f"arquivo pdf nao encontrado: {dados['id']}")
-                continue #pula pro proximo, erro nao derruba
+                continue
 
-            #MUDANÇA passa o PDF validado + objetos prontos; erro em um PDF não derruba o lote
             try:
-                # vou rodar o OCR aqui para nao precisar rodar dentro da funcao, aqui ele deve ler do main
-                ocrmypdf.ocr(
-                    caminho,  # vai vir da lista de pdf, input
-                    caminho_pdf_processado,
-                    language=["por"],
-                    skip_text=True  # ele pula oq nao for imagem
-                )
+                # cache do OCR: só roda se o PDF processado ainda não existe
+                if not caminho_pdf_processado.exists():
+                    ocrmypdf.ocr(caminho, caminho_pdf_processado,
+                                 language=["por"], skip_text=True)
 
                 texto, entidades = process_document(caminho_pdf_processado, obfuscator, converter, "replace")
             except Exception as erro:
                 print(f"erro ao processar {dados['id']}: {erro}")
                 continue
+
 
             arquivo_saida.write_text(texto, encoding="utf-8")  # [MUDANÇA] o main é quem salva
             print(f"md salvo: {dados['id']} ({len(entidades)} dado(s) anonimizado(s))")
