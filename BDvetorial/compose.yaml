@@ -1,0 +1,22 @@
+name: infosus-bdvetorial
+
+services:
+  db-vetorial:
+    image: pgvector/pgvector:0.8.7-pg17-bookworm
+    environment:
+      POSTGRES_DB: infosus_vetorial
+      POSTGRES_USER: infosus
+      POSTGRES_PASSWORD: ${INFOSUS_VECTOR_PASSWORD:?Defina INFOSUS_VECTOR_PASSWORD}
+    ports:
+      - "127.0.0.1:${INFOSUS_VECTOR_PORT:-5433}:5432"
+    volumes:
+      - dados_vetoriais:/var/lib/postgresql/data
+      - ./001_init.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "infosus", "-d", "infosus_vetorial"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  dados_vetoriais:
