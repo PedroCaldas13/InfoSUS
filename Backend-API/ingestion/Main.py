@@ -178,6 +178,28 @@ def criar_converter() -> DocumentConverter:
     )
 
 
+# Pré-processamento por formato: cada um recebe o original e devolve o arquivo
+# que o Docling deve converter. Novo formato = nova função + nova entrada no mapa.
+def preparar_pdf(caminho: Path, pasta_processados: Path, doc_id: str) -> Path:
+    """PDF: OCR só nas páginas sem texto (skip_text), com cache pelo id."""
+    destino = pasta_processados / f"{doc_id}.pdf"
+    if not destino.exists():
+        ocrmypdf.ocr(caminho, destino, language=["por"], skip_text=True)
+    return destino
+
+
+def preparar_html(caminho: Path, pasta_processados: Path, doc_id: str) -> Path:
+    """HTML: já é texto digital, vai direto para o Docling."""
+    return caminho
+
+
+PREPARADORES = {
+    ".pdf": preparar_pdf,
+    ".html": preparar_html,
+    ".htm": preparar_html,
+}
+
+
 def process_document(
         file_path: Path,
         obfuscator: PresidioPIIObfuscator,
@@ -227,7 +249,7 @@ def main():
 
     #env
     load_dotenv()
-    i=0
+
     for arquivo in PASTA_MANIFESTOS.glob("*.json"):
         if arquivo.is_file():
             print("Lendo arquivo: ", arquivo)
@@ -235,23 +257,23 @@ def main():
             caminho = PASTA_PROJETO / dados["path"]
 
             arquivo_saida = ARQUIVO_MD / f"{dados['id']}.md"
-            # nome estável: mesmo documento -> mesmo arquivo em toda execução
-            caminho_pdf_processado = PASTA_PDF_PROCESSADOS / f"{dados['id']}.pdf"
 
             if arquivo_saida.exists():
                 print(f"arquivo md ja existe: {dados['id']}")
                 continue
             if not caminho.is_file():
-                print(f"arquivo pdf nao encontrado: {dados['id']}")
+                print(f"arquivo original nao encontrado: {dados['id']}")
+                continue
+
+            # escolhe o pré-processamento pela extensão do arquivo
+            preparar = PREPARADORES.get(caminho.suffix.lower())
+            if preparar is None:
+                print(f"formato nao suportado ({caminho.suffix}): {dados['id']}")
                 continue
 
             try:
-                # cache do OCR: só roda se o PDF processado ainda não existe
-                if not caminho_pdf_processado.exists():
-                    ocrmypdf.ocr(caminho, caminho_pdf_processado,
-                                 language=["por"], skip_text=True)
-
-                texto, entidades = process_document(caminho_pdf_processado, obfuscator, converter, "replace")
+                caminho_convertivel = preparar(caminho, PASTA_PDF_PROCESSADOS, dados["id"])
+                texto, entidades = process_document(caminho_convertivel, obfuscator, converter, "replace")
             except Exception as erro:
                 print(f"erro ao processar {dados['id']}: {erro}")
                 continue
@@ -263,4 +285,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

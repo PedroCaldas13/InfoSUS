@@ -72,7 +72,7 @@ def separar_texto(texto: str, tokenizer) -> list[str]:
 # Comando de exemplo para inserir um markdown
 # python Backend-API/ingestion/indexar_markdown.py \
 #  dados/manifestos/portaria_1.json \
-#  dados/markdowns_extraidos/da70dd71-1c40-4d5d-b9ba-cf3757ca7eb3.md 
+#  dados/markdowns_extraidos/
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("manifesto", type=Path)
