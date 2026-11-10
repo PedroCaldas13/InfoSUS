@@ -3,6 +3,8 @@ import os
 import uuid
 from pathlib import Path
 
+
+#ainda nao detecta ids duplicados
 def adicionar_uuid_nos_jsons(diretorio_pasta):
   # Lista todos os arquivos da pasta que terminam com .json
   arquivos = [

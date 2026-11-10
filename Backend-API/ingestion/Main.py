@@ -7,6 +7,8 @@ import os
 from pathlib import Path
 from typing import List, Dict, Any
 
+import ocrmypdf
+
 # Force CPU usage to avoid MPS float64 compatibility issues on Apple Silicon
 os.environ["PYTORCH_ENABLE_MPS_FALLBACK"] = "1"
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
@@ -32,7 +34,7 @@ from dotenv import load_dotenv
 # [MUDANÇA] Só o que realmente não deveria estar nos documentos.
 # Sem essa lista, o Presidio detecta TUDO (PERSON, LOCATION...) e troca por <REDACTED>.
 # Adicionar "CPF" e "CNS" aqui quando os reconhecedores personalizados existirem.
-ENTIDADES = ["EMAIL_ADDRESS", "PHONE_NUMBER"]
+ENTIDADES =  ["PHONE_NUMBER"] #RETIREI O EMAIL
 
 
 class PresidioPIIObfuscator:
@@ -166,7 +168,7 @@ def criar_converter() -> DocumentConverter:
     """Initialize Docling converter with PDF pipeline options (chamar UMA vez)"""
     # CPU usage is forced via environment variables to avoid MPS float64 issues
     pipeline_options = PdfPipelineOptions()
-    pipeline_options.do_ocr = True #aplica ocr
+    pipeline_options.do_ocr = False  #aplica ocr, RETIREI POR ENQUANTO
     pipeline_options.do_table_structure = True
 
     return DocumentConverter(
@@ -238,6 +240,10 @@ def main():
 
     PASTA_MANIFESTOS = PASTA_PROJETO / "dados" / "manifestos"
     ARQUIVO_MD = PASTA_PROJETO / "dados" / "markdowns_extraidos"
+    PASTA_PDF_PROCESSADOS = PASTA_PROJETO / "dados" / "pdf_processados"
+    PASTA_PDF_PROCESSADOS.mkdir(parents=True, exist_ok=True)
+
+
 
 
     # MUDANÇA lógica invertida: falha cedo, sem else pendurado
@@ -251,9 +257,10 @@ def main():
 
     #env
     load_dotenv()
-
+    i=0
     for arquivo in PASTA_MANIFESTOS.glob("*.json"):  #busca so arquivos com o .json
-
+        caminho_pdf_processado = PASTA_PDF_PROCESSADOS / f"portaria_processada_{id(i)}.pdf"
+        i+=1
         if arquivo.is_file(): #nao e necessario comparar o sufixo json aqui porque o glob ja filtrou por ele
             print("Lendo arquivo: ", arquivo)
             dados = json.loads(arquivo.read_text(encoding="utf-8")) #leio como texto e transformo em dicionario python
@@ -271,7 +278,15 @@ def main():
 
             #MUDANÇA passa o PDF validado + objetos prontos; erro em um PDF não derruba o lote
             try:
-                texto, entidades = process_document(caminho, obfuscator, converter, "replace")
+                # vou rodar o OCR aqui para nao precisar rodar dentro da funcao, aqui ele deve ler do main
+                ocrmypdf.ocr(
+                    caminho,  # vai vir da lista de pdf, input
+                    caminho_pdf_processado,
+                    language=["por"],
+                    skip_text=True  # ele pula oq nao for imagem
+                )
+
+                texto, entidades = process_document(caminho_pdf_processado, obfuscator, converter, "replace")
             except Exception as erro:
                 print(f"erro ao processar {dados['id']}: {erro}")
                 continue
