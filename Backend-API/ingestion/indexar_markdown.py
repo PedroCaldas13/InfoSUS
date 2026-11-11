@@ -20,22 +20,59 @@ def separar_texto(texto: str, tokenizer) -> list[str]:
     tamanho = 350
     sobreposicao = 40
     trechos = []
+    inicio = 0
 
-    for inicio in range(0, len(offsets), tamanho - sobreposicao):
-        fim = min(inicio + tamanho, len(offsets))
-        inicio_texto = offsets[inicio][0]
-        fim_texto = offsets[fim - 1][1]
+    while inicio < len(offsets):
+        limite = min(inicio + tamanho, len(offsets))
+        fim = limite
+        while fim > inicio:
+            posicao = offsets[fim - 1][1]
+
+            if not 0 < posicao < len(texto):
+                break
+
+            dentro_da_palavra = (
+                texto[posicao - 1].isalnum() and texto[posicao].isalnum()
+            )
+            if not dentro_da_palavra:
+                break
+
+            fim -= 1
+        if fim == inicio:
+            fim = limite
+
+        inicio_texto=offsets[inicio][0]
+        fim_texto=offsets[fim-1][1]
         trechos.append(texto[inicio_texto:fim_texto].strip())
 
         if fim == len(offsets):
             break
+
+        proximo = max(inicio+1,fim-sobreposicao)
+
+        while proximo > inicio+1:
+            posicao = offsets[proximo][0]
+
+            if not 0 < posicao < len(texto):
+                break
+
+            dentro_palavra = (
+                    texto[posicao-1].isalnum() and texto[posicao].isalnum()
+            )
+
+            if not dentro_palavra:
+                break
+
+            proximo -= 1
+        inicio = proximo
+
 
     return trechos
 
 # Comando de exemplo para inserir um markdown
 # python Backend-API/ingestion/indexar_markdown.py \
 #  dados/manifestos/portaria_1.json \
-#  dados/markdowns_extraidos/da70dd71-1c40-4d5d-b9ba-cf3757ca7eb3.md 
+#  dados/markdowns_extraidos/
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("manifesto", type=Path)
