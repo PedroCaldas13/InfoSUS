@@ -13,9 +13,6 @@ Se os trechos não contiverem a informação necessária, responda:
 "Não encontrei informação suficiente nos documentos consultados."
 
 Não forneça diagnóstico individual nem prescrição.
-
-Para perguntas sobre a finalidade de um serviço, responda em uma frase curta,
-com suas próprias palavras. Inclua a referência do trecho na mesma frase.
 """.strip()
 
 
