@@ -1,26 +1,28 @@
+"""Anonimiza a pergunta do cidadão antes da busca e do LLM (RF009/RN02)."""
 from presidio_analyzer import AnalyzerEngine
 from presidio_analyzer.nlp_engine import NlpEngineProvider
 from presidio_analyzer.predefined_recognizers import EmailRecognizer
 from presidio_anonymizer import AnonymizerEngine
 
+# Só o que identifica o cidadão. LOCATION e ORGANIZATION ficam de fora de
+# propósito: o NER do spaCy marca termos do próprio domínio ("SUS", "Sergipe",
+# "Atenção Primária", "Política Nacional de Regulação") e a busca perdia
+# justamente as palavras-chave da pergunta.
+ENTIDADES_PERGUNTA = ["PERSON", "EMAIL_ADDRESS", "PHONE_NUMBER"]
+
 
 class FiltroAnonimizacao:
-    def __init__(self, analisador, anonimizador):
+    def __init__(self, analisador, anonimizador, entidades=None):
         self.analisador = analisador
         self.anonimizador = anonimizador
+        self.entidades = entidades or ENTIDADES_PERGUNTA
 
     def filtrar(self, texto: str) -> str:
-        deteccoes = self.analisador.analyze(text=texto, language="pt")
-
-        deteccoes = [
-            deteccao
-            for deteccao in deteccoes
-            if not (
-                deteccao.entity_type == "ORGANIZATION"
-                and texto[deteccao.start:deteccao.end].casefold() == "tfd"
-            )
-        ]
-
+        deteccoes = self.analisador.analyze(
+            text=texto,
+            language="pt",
+            entities=self.entidades,
+        )
         resultado = self.anonimizador.anonymize(
             text=texto,
             analyzer_results=deteccoes,
