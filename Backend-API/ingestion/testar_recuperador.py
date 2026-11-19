@@ -1,3 +1,5 @@
+from dotenv import load_dotenv
+
 from recuperador import recuperar_documento
 
 
@@ -23,4 +25,5 @@ def testar_recuperacao():
 
 
 if __name__ == "__main__":
+    load_dotenv()
     testar_recuperacao()
