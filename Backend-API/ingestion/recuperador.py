@@ -1,13 +1,21 @@
 import os
-import psycopg
 
-from gerar_embeddings import GeradorDeEmbeddings
+import psycopg
 from pgvector import Vector
+from time import perf_counter
 from pgvector.psycopg import register_vector
 
-def recuperar_documento(texto : str):
+from gerar_embeddings import GeradorDeEmbeddings
 
-    gerador = GeradorDeEmbeddings()
+
+def recuperar_documento(
+    texto: str,
+    gerador: GeradorDeEmbeddings | None = None,
+):
+    if gerador is None:
+        gerador = GeradorDeEmbeddings()
+
+    inicio = perf_counter()
     valores = gerador.gerar_pergunta(texto)
     vetor_consulta = Vector(valores)
 
@@ -19,10 +27,14 @@ def recuperar_documento(texto : str):
         password=os.environ["INFOSUS_VECTOR_PASSWORD"],
     ) as conn:
         register_vector(conn)
-
+        print(f"Duracao recuperar_documento: {perf_counter()-inicio:.2f}")
         return conn.execute(
             """
-            SELECT t.texto, d.titulo, d.url, t.embedding <=> %s AS distancia
+            SELECT
+                t.texto,
+                d.titulo,
+                d.url,
+                t.embedding <=> %s AS distancia
             FROM trechos AS t
             JOIN documentos AS d ON d.id = t.documento_id
             WHERE t.modelo_embedding = %s
