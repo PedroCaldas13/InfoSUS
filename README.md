@@ -1,2 +1,65 @@
 # InfoSUS
+
 Projeto da matéria de Engenharia de Software da Universidade Federal de Sergipe.
+Chatbot que responde perguntas do cidadão sobre o SUS usando RAG sobre documentos oficiais.
+
+## Pré-requisitos
+
+| Programa | Para quê | Observação |
+|---|---|---|
+| Python 3.11 ou 3.12 ([python.org](https://www.python.org/downloads/)) | todo o código | No Windows, **não** use o Python do MSYS2/MinGW |
+| [Tesseract](https://tesseract-ocr.github.io/tessdoc/Installation.html) com idioma **Portuguese** | OCR de PDFs digitalizados | No PATH: `tesseract --list-langs` deve listar `por` |
+| [Ghostscript](https://ghostscript.com/releases/gsdnld.html) | usado pelo ocrmypdf | No PATH: `gswin64c --version` (Windows) |
+| [Docker Desktop](https://docs.docker.com/desktop/) | banco vetorial (pgvector) | |
+| [Ollama](https://ollama.com/download) | LLM local | Baixe o modelo definido em `INFOSUS_LLM_MODEL` com `ollama pull <modelo>` |
+
+## Instalação
+
+```powershell
+# Windows (PowerShell), na raiz do repositório
+powershell -ExecutionPolicy Bypass -File setup_windows.ps1
+```
+
+```bash
+# Linux/Mac
+bash setup_linux_mac.sh
+```
+
+O script cria a `.venv`, instala o `requirements.txt`, baixa o modelo `pt` do spaCy e cria o `.env`
+a partir do `.env.example`. **Preencha o `.env`** (senha do banco e modelo do LLM).
+
+## Banco vetorial
+
+```bash
+docker compose -f BDvetorial/compose.yaml --env-file .env up -d
+docker compose -f BDvetorial/compose.yaml ps        # deve aparecer "healthy"
+```
+
+Banco criado antes da migração `002_indice_hnsw.sql`: aplique-a uma vez
+(instruções no próprio arquivo).
+
+## Pipeline
+
+1. **Manifesto**: cada documento tem um JSON em `dados/manifestos/` com `id`, `title`,
+   `url` (oficial, usada na citação), `date` (`dd/mm/aaaa`) e `path` (cópia local `.pdf` ou `.html`).
+2. **Extração e anonimização** → `dados/markdowns_extraidos/<id>.md`
+   ```bash
+   python Backend-API/ingestion/Main.py
+   ```
+3. **Chunking e indexação** no pgvector
+   ```bash
+   python Backend-API/ingestion/indexar_markdown.py dados/manifestos/portaria_1.json dados/markdowns_extraidos/<id>.md
+   ```
+4. **Chat de teste** (terminal)
+   ```bash
+   python Backend-API/ingestion/teste_cliente.py
+   ```
+
+## Testes
+
+```bash
+python -m pytest Backend-API/ingestion/tests
+```
+
+Os testes não precisam de banco nem de LLM. Para escolher `INFOSUS_DISTANCIA_MAXIMA`,
+rode `python Backend-API/ingestion/calibrar_limiar.py` com o banco populado.

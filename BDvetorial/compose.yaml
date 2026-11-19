@@ -12,6 +12,7 @@ services:
     volumes:
       - dados_vetoriais:/var/lib/postgresql/data
       - ./001_init.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+      - ./002_indice_hnsw.sql:/docker-entrypoint-initdb.d/002_indice_hnsw.sql:ro
     healthcheck:
       test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "infosus", "-d", "infosus_vetorial"]
       interval: 5s
