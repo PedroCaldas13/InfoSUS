@@ -11,8 +11,16 @@ logger = logging.getLogger(__name__)
 
 
 class ClienteLLM:
-    def __init__(self, modelo: str, url_base: str | None = None, timeout: float = 120):
+    def __init__(
+        self,
+        modelo: str,
+        url_base: str | None = None,
+        timeout: float = 120,
+        max_tokens: int = 300,
+    ):
         self.modelo = modelo
+        # Teto de tokens da resposta: cada token custa tempo (RNF001).
+        self.max_tokens = max_tokens
         self.url_base = (url_base or os.environ.get("INFOSUS_LLM_URL", "http://localhost:11434")).rstrip("/")
         self.timeout = timeout
 
@@ -21,6 +29,12 @@ class ClienteLLM:
             "model": self.modelo,
             "messages": mensagens,
             "stream": False,
+            # Desliga o "raciocínio" interno: o modelo gerava ~900 tokens que
+            # o usuário nunca via antes de começar a resposta.
+            "think": False,
+            "options": {"num_predict": self.max_tokens},
+            # Mantém o modelo na memória entre perguntas (evita recarregar).
+            "keep_alive": "30m",
         }
 
         inicio = perf_counter()
@@ -40,13 +54,18 @@ class ClienteLLM:
         except (URLError, TimeoutError) as erro:
             raise RuntimeError(f"Falha ao consultar o Ollama em {self.url_base}.") from erro
 
+        def segundos(chave: str) -> float:
+            return resultado.get(chave, 0) / 1_000_000_000
+
         tokens_gerados = resultado.get("eval_count", 0)
-        segundos_geracao = resultado.get("eval_duration", 0) / 1_000_000_000
-        if segundos_geracao > 0:
-            logger.info(
-                "geração: %.2f s | %d tokens | %.2f tokens/s",
-                segundos_geracao, tokens_gerados, tokens_gerados / segundos_geracao,
-            )
+        logger.info(
+            "carregar modelo: %.2f s | ler prompt: %.2f s (%d tokens) | "
+            "gerar: %.2f s (%d tokens, %.1f tokens/s)",
+            segundos("load_duration"),
+            segundos("prompt_eval_duration"), resultado.get("prompt_eval_count", 0),
+            segundos("eval_duration"), tokens_gerados,
+            tokens_gerados / segundos("eval_duration") if segundos("eval_duration") else 0,
+        )
 
         texto = resultado["message"]["content"].strip()
         if not texto:
