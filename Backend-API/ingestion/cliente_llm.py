@@ -23,6 +23,7 @@ class ClienteLLM:
         self.max_tokens = max_tokens
         self.url_base = (url_base or os.environ.get("INFOSUS_LLM_URL", "http://localhost:11434")).rstrip("/")
         self.timeout = timeout
+        self.ultima_medicao: dict[str, float] = {}
 
     def gerar_resposta(self, mensagens: list[dict[str, str]]) -> str:
         dados = {
@@ -58,6 +59,13 @@ class ClienteLLM:
             return resultado.get(chave, 0) / 1_000_000_000
 
         tokens_gerados = resultado.get("eval_count", 0)
+        self.ultima_medicao = {
+            "carregar_modelo_s": segundos("load_duration"),
+            "ler_prompt_s": segundos("prompt_eval_duration"),
+            "tokens_prompt": resultado.get("prompt_eval_count", 0),
+            "gerar_s": segundos("eval_duration"),
+            "tokens_gerados": tokens_gerados,
+        }
         logger.info(
             "carregar modelo: %.2f s | ler prompt: %.2f s (%d tokens) | "
             "gerar: %.2f s (%d tokens, %.1f tokens/s)",

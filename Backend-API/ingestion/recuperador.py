@@ -51,6 +51,7 @@ class Recuperador:
         # Trechos mais distantes que isso são descartados: uma pergunta fora
         # do escopo passa a não recuperar nada, em vez de 3 trechos aleatórios.
         self.distancia_maxima = distancia_maxima
+        self.ultimo_tempo_s = 0.0
 
     def buscar(self, pergunta: str) -> list[tuple[str, str, str, float]]:
         inicio = perf_counter()
@@ -59,7 +60,8 @@ class Recuperador:
             CONSULTA,
             (Vector(valores), self.gerador.nome_modelo, len(valores), self.k),
         ).fetchall()
-        logger.info("recuperação (embedding + busca): %.2f s", perf_counter() - inicio)
+        self.ultimo_tempo_s = perf_counter() - inicio
+        logger.info("recuperação (embedding + busca): %.2f s", self.ultimo_tempo_s)
 
         if self.distancia_maxima is not None:
             linhas = [linha for linha in linhas if linha[3] <= self.distancia_maxima]
