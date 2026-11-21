@@ -1,0 +1,91 @@
+import csv
+import json
+
+import avaliar_modelos as av
+
+
+def test_normalizacao_ignora_acentos_e_espacos():
+    assert av.normalizar("Núcleo  Interno\nde Regulação") == "nucleo interno de regulacao"
+
+
+def test_busca_encontrou():
+    trechos = ["CAPÍTULO II\n\nArt. 29 ... o transporte sanitário eletivo o destinado a usuários"]
+    assert av.busca_encontrou(trechos, ["transporte sanitario eletivo o destinado"]) is True
+    assert av.busca_encontrou(trechos, ["Rede Cegonha"]) is False
+    assert av.busca_encontrou(trechos, []) is None
+
+
+def test_recusa_e_citacao():
+    assert av.recusou("Não encontrei informação suficiente nos documentos consultados.")
+    assert not av.recusou("O TFD garante acesso [1].")
+    assert av.cita_fonte("O TFD garante acesso [1].")
+    assert not av.cita_fonte("O TFD garante acesso.")
+
+
+def test_p95_posto_mais_proximo():
+    assert av.p95(list(range(1, 21))) == 19
+    assert av.p95([5.0]) == 5.0
+
+
+def _resposta(id_, fora, busca_ok, recusou, cita, tempo):
+    return {"id": id_, "pergunta": id_, "fora_do_escopo": fora, "resposta": "r [1]" if cita else "r",
+            "erro": None, "trechos": [], "busca_ok": busca_ok, "recusou": recusou, "cita_fonte": cita,
+            "tempo_total_s": tempo, "busca_s": 0.2, "ler_prompt_s": 1, "gerar_s": 2,
+            "tokens_prompt": 900, "tokens_gerados": 40}
+
+
+def _rodada(tmp_path, modelo, k, tempos):
+    dados = {"modelo": modelo, "k": k, "data": "x", "respostas": [
+        _resposta("q01", False, True, False, True, tempos[0]),
+        _resposta("q02", False, True, False, True, tempos[1]),
+        _resposta("q19", True, None, True, False, tempos[2]),
+    ]}
+    (tmp_path / av.nome_arquivo(modelo, k)).write_text(json.dumps(dados), encoding="utf-8")
+
+
+PERGUNTAS = [{"id": "q01", "resposta_esperada": "a", "fonte": "f"},
+             {"id": "q02", "resposta_esperada": "b", "fonte": "f"},
+             {"id": "q19", "resposta_esperada": "recusar", "fonte": ""}]
+
+
+def _dar_notas(pasta, notas):
+    arquivo = pasta / "notas.csv"
+    with arquivo.open(encoding="utf-8-sig", newline="") as f:
+        linhas = list(csv.DictReader(f, delimiter=";"))
+    for linha in linhas:
+        fid, cor = notas[(linha["modelo"], linha["id"])]
+        linha["nota_fidelidade"], linha["nota_correcao"] = fid, cor
+    with arquivo.open("w", encoding="utf-8-sig", newline="") as f:
+        escritor = csv.DictWriter(f, fieldnames=av.COLUNAS_CSV, delimiter=";")
+        escritor.writeheader()
+        escritor.writerows(linhas)
+
+
+def test_relatorio_preserva_notas_e_consolidacao_escolhe_o_mais_rapido_aprovado(tmp_path):
+    _rodada(tmp_path, "rapido:1b", 2, [3.0, 3.0, 1.0])   # mais rápido, mas inventa
+    _rodada(tmp_path, "bom:4b", 2, [8.0, 9.0, 2.0])
+    _rodada(tmp_path, "lento:9b", 2, [20.0, 25.0, 3.0])
+    av.escrever_relatorios(tmp_path, PERGUNTAS)
+
+    _dar_notas(tmp_path, {
+        ("rapido:1b", "q01"): ("0", "0"), ("rapido:1b", "q02"): ("2", "2"), ("rapido:1b", "q19"): ("", "2"),
+        ("bom:4b", "q01"): ("2", "2"), ("bom:4b", "q02"): ("2", "1"), ("bom:4b", "q19"): ("", "2"),
+        ("lento:9b", "q01"): ("2", "2"), ("lento:9b", "q02"): ("2", "2"), ("lento:9b", "q19"): ("", "2"),
+    })
+
+    # Regerar o relatório (ex.: nova configuração) não pode apagar as notas.
+    av.escrever_relatorios(tmp_path, PERGUNTAS)
+    with (tmp_path / "notas.csv").open(encoding="utf-8-sig", newline="") as f:
+        assert {l["nota_fidelidade"] for l in csv.DictReader(f, delimiter=";")} >= {"0", "2"}
+
+    av.consolidar(tmp_path)
+    final = (tmp_path / "resultado_final.md").read_text(encoding="utf-8")
+    assert "**Escolha:** bom:4b com k = 2" in final
+    assert "| rapido:1b | 2 | não |" in final
+
+
+def test_sem_notas_nada_e_aprovado(tmp_path):
+    _rodada(tmp_path, "bom:4b", 3, [8.0, 9.0, 2.0])
+    av.escrever_relatorios(tmp_path, PERGUNTAS)
+    av.consolidar(tmp_path)
+    assert "Nenhuma configuração aprovada" in (tmp_path / "resultado_final.md").read_text(encoding="utf-8")

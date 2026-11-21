@@ -63,3 +63,18 @@ python -m pytest Backend-API/ingestion/tests
 
 Os testes não precisam de banco nem de LLM. Para escolher `INFOSUS_DISTANCIA_MAXIMA`,
 rode `python Backend-API/ingestion/calibrar_limiar.py` com o banco populado.
+
+## Avaliação de modelos (qualidade × tempo)
+
+```bash
+python Backend-API/ingestion/avaliar_modelos.py
+```
+
+Baixa cada modelo da lista, roda o gabarito (`avaliacao/gabarito.json`) com 2 e 3 trechos,
+salva respostas e tempos em `medicoes/avaliacao/<data>/` e **desinstala o modelo** antes do
+próximo (`--manter <modelo>` para não desinstalar). Se a rodada parar, continue com
+`--retomar <pasta>`.
+
+Depois, a equipe preenche `nota_fidelidade` e `nota_correcao` (0, 1 ou 2) no `notas.csv` e roda
+`--consolidar <pasta>`: a qualidade é filtro (fidelidade, invenções, recusas) e, entre as
+configurações aprovadas, vence a mais rápida.
