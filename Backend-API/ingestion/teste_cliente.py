@@ -1,5 +1,7 @@
 import os
+import json
 
+from pathlib import Path
 from dotenv import load_dotenv
 from time import perf_counter
 from cliente_llm import ClienteLLM
@@ -16,8 +18,6 @@ def main():
     gerador = GeradorDeEmbeddings()
     chat = OrquestradorDeChat(filtro, gerador, cliente)
 
-    print("Digite uma pergunta ou 'sair' para encerrar.")
-
     while True:
         try:
             pergunta = input("\nPergunta: ").strip()
@@ -32,15 +32,37 @@ def main():
 
         inicio = perf_counter()
         resultado = chat.responder(pergunta)
-        duracao = perf_counter()-inicio
+        duracao_chat = perf_counter() - inicio
+
+        caso = {
+                "pergunta_filtrada" : resultado["pergunta_filtrada"],
+                "resposta" : resultado["resposta"],
+                "contextos" : resultado["contextos"],
+                }
+
+        arquivo = Path("ultima_resposta.json")
+        arquivo.write_text(
+                json.dumps(caso, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+                )
+
+
+        print(f"Motivo do término: {resultado.get('done_reason')}")
         print(resultado["resposta"])
-        print(f"Tempo de resposta : {duracao:.2f} s")
+        print(f"Tempo de resposta: {duracao_chat:.2f} s")
+
 
         if resultado["fontes"]:
-            print("\nTrechos consultados:")
+            fontes_por_url = {}
             for fonte in resultado["fontes"]:
-                print(f"[{fonte['numero']}] {fonte['titulo']} — {fonte['url']}")
+                fontes_por_url.setdefault(fonte["url"], []).append(fonte)
 
+            print("\nTrechos consultados:")
+            for url, fontes in fontes_por_url.items():
+                print(fontes[0]["titulo"])
+                print(url)
+                for fonte in fontes:
+                    print(f"  [{fonte['numero']}] {fonte['referencia']}")
 
 if __name__ == "__main__":
     main()

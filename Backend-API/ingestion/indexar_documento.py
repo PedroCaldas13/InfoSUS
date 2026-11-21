@@ -1,6 +1,6 @@
 import argparse
 import json
-import os
+from dotenv import dotenv_values
 from datetime import datetime
 from pathlib import Path
 from uuid import UUID
@@ -20,6 +20,14 @@ def indexar_documento(manifesto: dict, trechos: list[str]) -> None:
     documento_id = UUID(manifesto["id"])
     data_documento = datetime.strptime(manifesto["date"], "%d/%m/%Y").date()
 
+    caminho_env = Path(__file__).resolve().parents[2] / ".env"
+    config = dotenv_values(caminho_env)
+
+    senha = config.get("INFOSUS_VECTOR_PASSWORD")
+    if not senha:
+        raise ValueError(f"Defina INFOSUS_VECTOR_PASSWORD em {caminho_env}")
+
+    porta = int(config.get("INFOSUS_VECTOR_PORT") or "5433")
 
     # Gera embeddings
     gerador = GeradorDeEmbeddings()
@@ -32,10 +40,10 @@ def indexar_documento(manifesto: dict, trechos: list[str]) -> None:
     # Conexao com o pgvector
     with psycopg.connect(
         host="127.0.0.1",
-        port=int(os.environ.get("INFOSUS_VECTOR_PORT", "5433")),
+        port = porta,
         dbname="infosus_vetorial",
         user="infosus",
-        password=os.environ["INFOSUS_VECTOR_PASSWORD"],
+        password = senha,
     ) as conn:
         register_vector(conn)
         # Query de insert
