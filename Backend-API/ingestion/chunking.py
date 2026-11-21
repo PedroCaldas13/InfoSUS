@@ -6,6 +6,7 @@ Estratégia:
 2. Dentro de cada seção, junta PARÁGRAFOS inteiros (artigos, incisos) até o
    limite de tokens, para não cortar um artigo no meio quando ele cabe.
 3. Parágrafo maior que o limite é cortado por janela de tokens com sobreposição.
+0. Antes de tudo, remove o ruído típico de OCR (letras soltas, hifenização).
 4. Cada trecho começa com o título da sua seção: o embedding ganha contexto e a
    citação mostra de onde o trecho veio (RN04).
 """
@@ -15,7 +16,52 @@ TAMANHO_PADRAO = 350  # tokens; o multilingual-e5-small aceita até 512
 SOBREPOSICAO_PADRAO = 40
 
 _TITULO_MARKDOWN = re.compile(r"^#{1,6}\s+(.*)$")
-_TITULO_LEGAL = re.compile(r"^(T[ÍI]TULO|CAP[ÍI]TULO|SE[ÇC][ÃA]O|ANEXO)\b", re.IGNORECASE)
+# Sem \b no fim: o OCR cola o número no título ("CAPÍTULOI DAS REDES").
+_TITULO_LEGAL = re.compile(r"^(T[ÍI]TULO|CAP[ÍI]TULO|SE[ÇC][ÃA]O|ANEXO)(?=[\sIVXLC\d]|$)", re.IGNORECASE)
+
+# Palavras curtas comuns do português: não contam como ruído de OCR.
+_PALAVRAS_CURTAS = {
+    "a", "o", "e", "é", "à", "as", "os", "ao", "de", "da", "do", "em", "na", "no",
+    "um", "se", "ou", "que", "por", "nos", "nas", "das", "dos", "me", "te", "lhe",
+}
+_TOKEN = re.compile(r"\S+")
+
+
+def _eh_ruido(token: str) -> bool:
+    palavra = token.strip(".,;:()")
+    return (
+        palavra.isalpha()
+        and len(palavra) <= 2
+        and palavra.lower() not in _PALAVRAS_CURTAS
+        and not re.fullmatch(r"[IVXLC]+", palavra)   # incisos romanos
+    )
+
+
+def limpar_ruido_ocr(texto: str) -> str:
+    """Remove sequências de letras soltas que o OCR gera em carimbos e
+    marcas ("Ao   o  Ss s      dd es") e junta palavras hifenizadas na
+    quebra de linha ("neces- sidades" -> "necessidades")."""
+    texto = re.sub(r"([a-zà-ú])- ([a-zà-ú])", r"\1\2", texto)
+
+    linhas_limpas = []
+    for linha in texto.split("\n"):
+        tokens = list(_TOKEN.finditer(linha))
+        remover = []
+        inicio = 0
+        while inicio < len(tokens):
+            fim = inicio
+            ruidos = 0
+            # sequência de tokens curtos (ruído ou palavras curtas comuns)
+            while fim < len(tokens) and len(tokens[fim].group().strip(".,;:()")) <= 2:
+                ruidos += _eh_ruido(tokens[fim].group())
+                fim += 1
+            if fim - inicio >= 4 and ruidos >= 2:
+                remover.append((tokens[inicio].start(), tokens[fim - 1].end()))
+            inicio = fim + 1 if fim == inicio else fim
+        for comeco, final in reversed(remover):
+            linha = linha[:comeco] + linha[final:]
+        linhas_limpas.append(re.sub(r"[ \t]{2,}", " ", linha).rstrip())
+    return "\n".join(linhas_limpas)
 
 
 def contar_tokens(texto: str, tokenizer) -> int:
@@ -102,7 +148,7 @@ def separar_secoes(texto: str) -> list[tuple[str, list[str]]]:
     """Devolve [(titulo_da_secao, [paragrafos])] na ordem do documento."""
     secoes: list[tuple[str, list[str]]] = [("", [])]
 
-    for bloco in re.split(r"\n\s*\n", texto):
+    for bloco in re.split(r"\n\s*\n", limpar_ruido_ocr(texto)):
         paragrafo = bloco.strip()
         if not paragrafo:
             continue
@@ -116,7 +162,7 @@ def separar_secoes(texto: str) -> list[tuple[str, list[str]]]:
         markdown = _TITULO_MARKDOWN.match(paragrafo)
         if markdown:
             secoes.append((markdown.group(1).strip(), []))
-        elif _TITULO_LEGAL.match(paragrafo) and len(paragrafo) <= 200:
+        elif _TITULO_LEGAL.match(paragrafo) and len(paragrafo) <= 200 and not paragrafo.endswith((";", ",")):
             secoes.append((paragrafo, []))
         else:
             secoes[-1][1].append(paragrafo)

@@ -1,4 +1,4 @@
-from chunking import contar_tokens, separar_por_secoes, separar_secoes, separar_texto
+from chunking import contar_tokens, limpar_ruido_ocr, separar_por_secoes, separar_secoes, separar_texto
 
 MARKDOWN = """## Portaria GM/MS Nº 1, DE 1 DE JANEIRO DE 2025
 
@@ -56,3 +56,20 @@ def test_janela_nao_corta_palavras(tokenizer):
     for trecho in separar_texto(texto, tokenizer, tamanho=50, sobreposicao=5):
         for parte in trecho.split():
             assert parte.startswith("palavra")
+
+
+def test_limpa_ruido_de_ocr_sem_apagar_texto_legitimo():
+    assert limpar_ruido_ocr("Ao   o  Ss s      dd es assumidas e metas") .strip() == "assumidas e metas"
+    assert limpar_ruido_ocr("Art. 5º, § 1º, I e II, da Constituição") == "Art. 5º, § 1º, I e II, da Constituição"
+    assert limpar_ruido_ocr("neces- sidades de saúde") == "necessidades de saúde"
+    assert limpar_ruido_ocr("VIII- participação em fóruns") == "VIII- participação em fóruns"
+
+
+def test_titulo_colado_pelo_ocr_vira_secao():
+    titulos = [t for t, _ in separar_secoes("CAPÍTULOI DAS REDES\n\nArt. 3° São Redes Temáticas.")]
+    assert titulos == ["CAPÍTULOI DAS REDES"]
+
+
+def test_referencia_de_publicacao_nao_vira_titulo():
+    titulos = [t for t, _ in separar_secoes("## ANEXO\n\nSeção 1, de 26 de janeiro de 2012, p. 45;")]
+    assert titulos == ["ANEXO"]
