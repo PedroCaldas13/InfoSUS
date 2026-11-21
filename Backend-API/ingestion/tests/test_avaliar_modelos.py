@@ -89,3 +89,22 @@ def test_sem_notas_nada_e_aprovado(tmp_path):
     av.escrever_relatorios(tmp_path, PERGUNTAS)
     av.consolidar(tmp_path)
     assert "Nenhuma configuração aprovada" in (tmp_path / "resultado_final.md").read_text(encoding="utf-8")
+
+
+def test_citacao_invalida():
+    assert av.citacao_invalida("Ver [38] e [39].", 3)
+    assert av.citacao_invalida("Ver [1, 4].", 3)
+    assert not av.citacao_invalida("Ver [1] e [3].", 3)
+    assert not av.citacao_invalida("Sem citação.", 3)
+
+
+def test_recusa_so_e_indevida_quando_a_busca_trouxe_a_evidencia():
+    dados = {"modelo": "m", "k": 3, "respostas": [
+        {**_resposta("q01", False, True, False, True, 1.0), "trechos": [{}] * 3},
+        {**_resposta("q02", False, True, True, False, 1.0), "trechos": [{}] * 3},   # erro
+        {**_resposta("q03", False, False, True, False, 1.0), "trechos": [{}] * 3},  # certo
+        {**_resposta("q04", False, False, False, True, 1.0), "trechos": [{}] * 3},  # arriscado
+    ]}
+    m = av.resumir(dados)
+    assert m["recusa_indevida"] == 0.5
+    assert m["recusa_sem_evidencia"] == 0.5

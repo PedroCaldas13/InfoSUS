@@ -16,6 +16,7 @@ Uso:
   python Backend-API/ingestion/avaliar_modelos.py --modelos gemma4:e4b qwen3.5:4b --ks 3
   python Backend-API/ingestion/avaliar_modelos.py --retomar medicoes/avaliacao/20261121_180000
   python Backend-API/ingestion/avaliar_modelos.py --consolidar medicoes/avaliacao/20261121_180000
+  python Backend-API/ingestion/avaliar_modelos.py --relatorio medicoes/avaliacao/20261121_180000
 
 Depois da rodada, a equipe preenche nota_fidelidade e nota_correcao no
 notas.csv (0, 1 ou 2) e roda --consolidar para escolher a configuração:
@@ -83,6 +84,12 @@ def cita_fonte(resposta: str) -> bool:
     return bool(_REFERENCIA.search(resposta))
 
 
+def citacao_invalida(resposta: str, quantidade_trechos: int) -> bool:
+    """Cita um número de trecho que não existe (ex.: [38] com 3 trechos)."""
+    numeros = [int(n) for grupo in re.findall(r"\[([\d,\s]+)\]", resposta) for n in re.findall(r"\d+", grupo)]
+    return any(n < 1 or n > quantidade_trechos for n in numeros)
+
+
 def p95(valores: list[float]) -> float:
     """Percentil 95 pelo método do posto mais próximo."""
     ordenados = sorted(valores)
@@ -105,12 +112,20 @@ def resumir(dados: dict) -> dict:
     def taxa(lista, condicao):
         return sum(1 for i in lista if condicao(i)) / len(lista) if lista else 0.0
 
+    com_evidencia = [i for i in dentro if i["busca_ok"]]
+    sem_evidencia = [i for i in dentro if i["busca_ok"] is False]
+    respondidas = [i for i in dentro if not i["recusou"]]
+
     return {
         "modelo": dados["modelo"],
         "k": dados["k"],
         "busca_ok": taxa(dentro, lambda i: i["busca_ok"]),
-        "recusa_indevida": taxa(dentro, lambda i: i["recusou"]),
-        "cita_fonte": taxa([i for i in dentro if not i["recusou"]], lambda i: i["cita_fonte"]),
+        # recusou mesmo com a evidência nos trechos: erro do modelo
+        "recusa_indevida": taxa(com_evidencia, lambda i: i["recusou"]),
+        # a busca falhou: o certo é recusar, responder é arriscado
+        "recusa_sem_evidencia": taxa(sem_evidencia, lambda i: i["recusou"]) if sem_evidencia else None,
+        "cita_fonte": taxa(respondidas, lambda i: i["cita_fonte"]),
+        "citacao_invalida": taxa(respondidas, lambda i: citacao_invalida(i["resposta"], len(i["trechos"]))),
         "recusa_correta": taxa(fora, lambda i: i["recusou"]),
         "mediana_s": median(totais),
         "p95_s": p95(totais),
@@ -331,22 +346,25 @@ def escrever_relatorios(pasta: Path, perguntas: list[dict]) -> None:
         "",
         "Métricas automáticas (as notas humanas entram com `--consolidar`).",
         "",
-        "| Modelo | k | Busca ok | Recusa indevida | Cita fonte | Recusa correta (fora) | Mediana (s) | p95 (s) | Tokens prompt | Tokens gerados | Tokens/s |",
-        "|---|---|---|---|---|---|---|---|---|---|---|",
+        "| Modelo | k | Busca ok | Recusa indevida | Recusa sem evidência | Cita fonte | Citação inválida | Recusa correta (fora) | Mediana (s) | p95 (s) | Tokens prompt | Tokens gerados | Tokens/s |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for dados in configuracoes:
         m = resumir(dados)
         linhas.append(
-            f"| {m['modelo']} | {m['k']} | {m['busca_ok']:.0%} | {m['recusa_indevida']:.0%} | {m['cita_fonte']:.0%} | "
-            f"{m['recusa_correta']:.0%} | {m['mediana_s']:.1f} | {m['p95_s']:.1f} | {m['media_tokens_prompt']:.0f} | "
+            f"| {m['modelo']} | {m['k']} | {m['busca_ok']:.0%} | {m['recusa_indevida']:.0%} | "
+            f"{'—' if m['recusa_sem_evidencia'] is None else format(m['recusa_sem_evidencia'], '.0%')} | "
+            f"{m['cita_fonte']:.0%} | {m['citacao_invalida']:.0%} | {m['recusa_correta']:.0%} | {m['mediana_s']:.1f} | {m['p95_s']:.1f} | {m['media_tokens_prompt']:.0f} | "
             f"{m['media_tokens_gerados']:.0f} | {m['tokens_por_s']:.1f} |"
         )
     linhas += [
         "",
         "**Legenda**",
         "- *Busca ok*: entre as perguntas do escopo, % em que algum trecho recuperado contém a evidência do gabarito.",
-        "- *Recusa indevida*: % de perguntas do escopo respondidas com \"não encontrei\".",
+        "- *Recusa indevida*: entre as perguntas em que a busca trouxe a evidência, % respondidas com \"não encontrei\" (erro do modelo).",
+        "- *Recusa sem evidência*: entre as perguntas em que a busca NÃO trouxe a evidência, % recusadas (o certo; responder aqui é arriscado).",
         "- *Cita fonte*: % das respostas (não recusadas) com referência [n].",
+        "- *Citação inválida*: % das respostas que citam um trecho inexistente (ex.: [38] com 3 trechos).",
         "- *Recusa correta*: % das perguntas fora do escopo que foram recusadas.",
         "- Tempo total = busca + anonimização + LLM. O aquecimento de cada modelo é descartado.",
     ]
@@ -422,10 +440,15 @@ def main():
     parser.add_argument("--manter", nargs="*", default=[], help="modelos que NÃO devem ser desinstalados no fim")
     parser.add_argument("--retomar", help="pasta de uma rodada interrompida, para continuar de onde parou")
     parser.add_argument("--consolidar", help="pasta de uma rodada com notas preenchidas")
+    parser.add_argument("--relatorio", help="refaz resumo.md e notas.csv de uma rodada (preserva as notas)")
     args = parser.parse_args()
 
     if args.consolidar:
         consolidar(Path(args.consolidar))
+    elif args.relatorio:
+        perguntas = json.loads(Path(args.gabarito).read_text(encoding="utf-8"))["perguntas"]
+        escrever_relatorios(Path(args.relatorio), perguntas)
+        print((Path(args.relatorio) / "resumo.md").read_text(encoding="utf-8"))
     else:
         rodar(args)
 
