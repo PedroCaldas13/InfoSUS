@@ -27,7 +27,10 @@ LINHAS = [("perto", "D", "u", 0.10), ("longe", "D", "u", 0.40)]
 def test_sem_limiar_devolve_tudo_e_repassa_k():
     conexao = ConexaoFalsa(LINHAS)
     assert Recuperador(GeradorFalso(), conexao, k=5).buscar("p") == LINHAS
-    assert conexao.parametros[1:] == ("modelo-teste", 3, 5)
+    assert conexao.parametros["modelo"] == "modelo-teste"
+    assert conexao.parametros["dimensoes"] == 3
+    assert conexao.parametros["k"] == 5
+    assert conexao.parametros["pergunta"] == "p"
 
 
 def test_limiar_descarta_trechos_distantes():

@@ -35,8 +35,8 @@ docker compose -f BDvetorial/compose.yaml --env-file .env up -d
 docker compose -f BDvetorial/compose.yaml ps        # deve aparecer "healthy"
 ```
 
-Banco criado antes da migração `002_indice_hnsw.sql`: aplique-a uma vez
-(instruções no próprio arquivo).
+Banco criado antes das migrações `002_indice_hnsw.sql` e `003_busca_textual.sql`:
+aplique cada uma uma vez (instruções no próprio arquivo).
 
 ## Pipeline
 
@@ -74,6 +74,9 @@ Baixa cada modelo da lista, roda o gabarito (`avaliacao/gabarito.json`) com 2 e 
 salva respostas e tempos em `medicoes/avaliacao/<data>/` e **desinstala o modelo** antes do
 próximo (`--manter <modelo>` para não desinstalar). Se a rodada parar, continue com
 `--retomar <pasta>`.
+
+Para comparar só a busca (vetorial × híbrida, sem LLM, em poucos segundos):
+`--comparar-busca`. Para escolher o modo da rodada: `--busca hibrida` (padrão) ou `--busca vetorial`.
 
 Depois, a equipe preenche `nota_fidelidade` e `nota_correcao` (0, 1 ou 2) no `notas.csv` e roda
 `--consolidar <pasta>`: a qualidade é filtro (fidelidade, invenções, recusas) e, entre as

@@ -8,19 +8,69 @@ from pgvector.psycopg import register_vector
 
 logger = logging.getLogger(__name__)
 
-CONSULTA = """
+CONSULTA_VETORIAL = """
     SELECT
         t.texto,
         d.titulo,
         d.url,
-        t.embedding <=> %s AS distancia
+        t.embedding <=> %(vetor)s AS distancia
     FROM trechos AS t
     JOIN documentos AS d ON d.id = t.documento_id
-    WHERE t.modelo_embedding = %s
-      AND vector_dims(t.embedding) = %s
+    WHERE t.modelo_embedding = %(modelo)s
+      AND vector_dims(t.embedding) = %(dimensoes)s
     ORDER BY distancia
-    LIMIT %s
+    LIMIT %(k)s
 """
+
+# Busca híbrida: junta o ranking vetorial (significado) com o textual
+# (palavras exatas, full-text do Postgres) por Reciprocal Rank Fusion:
+# pontuação = soma de 1 / (60 + posição) em cada ranking.
+CONSULTA_HIBRIDA = """
+    WITH vetorial AS (
+        SELECT documento_id, posicao,
+               row_number() OVER (ORDER BY embedding <=> %(vetor)s) AS posicao_ranking
+        FROM (
+            SELECT documento_id, posicao, embedding
+            FROM trechos
+            WHERE modelo_embedding = %(modelo)s
+              AND vector_dims(embedding) = %(dimensoes)s
+            ORDER BY embedding <=> %(vetor)s
+            LIMIT %(candidatos)s
+        ) AS mais_proximos
+    ),
+    consulta_textual AS (
+        -- palavras da pergunta ligadas por OU (o padrão do Postgres é E)
+        SELECT replace(plainto_tsquery('portuguese', %(pergunta)s)::text, '&', '|')::tsquery AS q
+    ),
+    textual AS (
+        SELECT documento_id, posicao,
+               row_number() OVER (ORDER BY ts_rank_cd(texto_busca, q) DESC) AS posicao_ranking
+        FROM trechos, consulta_textual
+        WHERE modelo_embedding = %(modelo)s
+          AND q <> ''::tsquery
+          AND texto_busca @@ q
+        ORDER BY ts_rank_cd(texto_busca, q) DESC
+        LIMIT %(candidatos)s
+    ),
+    fusao AS (
+        SELECT documento_id, posicao, sum(1.0 / (60 + posicao_ranking)) AS pontuacao
+        FROM (SELECT * FROM vetorial UNION ALL SELECT * FROM textual) AS rankings
+        GROUP BY documento_id, posicao
+    )
+    SELECT
+        t.texto,
+        d.titulo,
+        d.url,
+        t.embedding <=> %(vetor)s AS distancia
+    FROM fusao AS f
+    JOIN trechos AS t USING (documento_id, posicao)
+    JOIN documentos AS d ON d.id = t.documento_id
+    ORDER BY f.pontuacao DESC
+    LIMIT %(k)s
+"""
+
+# Mantido por compatibilidade com scripts antigos.
+CONSULTA = CONSULTA_VETORIAL
 
 
 def conectar() -> psycopg.Connection:
@@ -44,8 +94,16 @@ def ler_distancia_maxima() -> float | None:
 
 
 class Recuperador:
-    def __init__(self, gerador, conexao, k: int = 3, distancia_maxima: float | None = None):
+    def __init__(
+        self,
+        gerador,
+        conexao,
+        k: int = 3,
+        distancia_maxima: float | None = None,
+        hibrida: bool = True,
+    ):
         self.gerador = gerador
+        self.hibrida = hibrida
         self.conexao = conexao
         self.k = k
         # Trechos mais distantes que isso são descartados: uma pergunta fora
@@ -56,10 +114,16 @@ class Recuperador:
     def buscar(self, pergunta: str) -> list[tuple[str, str, str, float]]:
         inicio = perf_counter()
         valores = self.gerador.gerar_pergunta(pergunta)
-        linhas = self.conexao.execute(
-            CONSULTA,
-            (Vector(valores), self.gerador.nome_modelo, len(valores), self.k),
-        ).fetchall()
+        parametros = {
+            "vetor": Vector(valores),
+            "modelo": self.gerador.nome_modelo,
+            "dimensoes": len(valores),
+            "k": self.k,
+            "pergunta": pergunta,
+            "candidatos": max(20, self.k * 5),
+        }
+        consulta = CONSULTA_HIBRIDA if self.hibrida else CONSULTA_VETORIAL
+        linhas = self.conexao.execute(consulta, parametros).fetchall()
         self.ultimo_tempo_s = perf_counter() - inicio
         logger.info("recuperação (embedding + busca): %.2f s", self.ultimo_tempo_s)
 

@@ -17,6 +17,7 @@ Uso:
   python Backend-API/ingestion/avaliar_modelos.py --retomar medicoes/avaliacao/20261121_180000
   python Backend-API/ingestion/avaliar_modelos.py --consolidar medicoes/avaliacao/20261121_180000
   python Backend-API/ingestion/avaliar_modelos.py --relatorio medicoes/avaliacao/20261121_180000
+  python Backend-API/ingestion/avaliar_modelos.py --comparar-busca      (só a busca, sem LLM)
 
 Depois da rodada, a equipe preenche nota_fidelidade e nota_correcao no
 notas.csv (0, 1 ou 2) e roda --consolidar para escolher a configuração:
@@ -203,6 +204,7 @@ def rodar(args) -> Path:
             "gabarito": str(Path(args.gabarito).resolve().relative_to(RAIZ)),
             "perguntas": len(perguntas),
             "distancia_maxima": ler_distancia_maxima(),
+            "busca": args.busca,
             "modelos_instalados_antes": modelos_instalados(),
         }, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -214,7 +216,9 @@ def rodar(args) -> Path:
     tempos_busca: dict[int, dict[str, float]] = {}
     with conectar() as conexao:
         for k in args.ks:
-            recuperador = Recuperador(gerador, conexao, k=k, distancia_maxima=ler_distancia_maxima())
+            recuperador = Recuperador(
+                gerador, conexao, k=k, distancia_maxima=ler_distancia_maxima(), hibrida=args.busca == "hibrida",
+            )
             buscas[k], tempos_busca[k] = {}, {}
             for item in perguntas:
                 pergunta_filtrada = filtro.filtrar(item["pergunta"])
@@ -293,6 +297,48 @@ def rodar(args) -> Path:
     escrever_relatorios(pasta, perguntas)
     print(f"\nResultados em {pasta.relative_to(RAIZ)}")
     return pasta
+
+
+def comparar_busca(args) -> None:
+    """Só a busca (sem LLM): % de perguntas com a evidência nos k trechos,
+    para busca vetorial e híbrida. Rápido; serve para escolher a busca."""
+    from dotenv import load_dotenv
+
+    load_dotenv(RAIZ / ".env")
+
+    from filtro_anonimizacao import criar_filtro
+    from gerar_embeddings import GeradorDeEmbeddings
+    from recuperador import Recuperador, conectar
+
+    perguntas = [p for p in json.loads(Path(args.gabarito).read_text(encoding="utf-8"))["perguntas"]
+                 if not p["fora_do_escopo"]]
+    filtro, gerador = criar_filtro(), GeradorDeEmbeddings()
+    ks = sorted(set(args.ks) | {5})
+
+    resultados: dict[tuple[str, int], list[bool]] = {}
+    with conectar() as conexao:
+        for modo in ("vetorial", "hibrida"):
+            for k in ks:
+                recuperador = Recuperador(gerador, conexao, k=k, hibrida=modo == "hibrida")
+                resultados[(modo, k)] = [
+                    bool(busca_encontrou([t[0] for t in recuperador.buscar(filtro.filtrar(p["pergunta"]))], p["evidencias"]))
+                    for p in perguntas
+                ]
+
+    linhas = ["# Comparação da busca (sem LLM)", "",
+              "| Pergunta | " + " | ".join(f"{m} k={k}" for m, k in resultados) + " |",
+              "|---|" + "---|" * len(resultados)]
+    for i, p in enumerate(perguntas):
+        linhas.append(f"| {p['id']} {p['pergunta'][:50]} | " +
+                      " | ".join("ok" if v[i] else "**falhou**" for v in resultados.values()) + " |")
+    linhas.append("| **Total** | " + " | ".join(f"**{sum(v)}/{len(v)}**" for v in resultados.values()) + " |")
+
+    pasta = RAIZ / "medicoes" / "busca"
+    pasta.mkdir(parents=True, exist_ok=True)
+    arquivo = pasta / f"busca_{datetime.now():%Y%m%d_%H%M%S}.md"
+    arquivo.write_text("\n".join(linhas) + "\n", encoding="utf-8")
+    print("\n".join(linhas))
+    print(f"\nSalvo em {arquivo.relative_to(RAIZ)}")
 
 
 # -------------------------------------------------------------- relatórios
@@ -441,9 +487,13 @@ def main():
     parser.add_argument("--retomar", help="pasta de uma rodada interrompida, para continuar de onde parou")
     parser.add_argument("--consolidar", help="pasta de uma rodada com notas preenchidas")
     parser.add_argument("--relatorio", help="refaz resumo.md e notas.csv de uma rodada (preserva as notas)")
+    parser.add_argument("--busca", choices=["hibrida", "vetorial"], default="hibrida")
+    parser.add_argument("--comparar-busca", action="store_true", help="só compara busca vetorial x híbrida, sem LLM")
     args = parser.parse_args()
 
-    if args.consolidar:
+    if args.comparar_busca:
+        comparar_busca(args)
+    elif args.consolidar:
         consolidar(Path(args.consolidar))
     elif args.relatorio:
         perguntas = json.loads(Path(args.gabarito).read_text(encoding="utf-8"))["perguntas"]
