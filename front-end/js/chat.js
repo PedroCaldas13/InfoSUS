@@ -289,7 +289,7 @@
       adicionarUsuario("Estou com dor de cabeça, que remédio devo tomar?");
       adicionarForaEscopo();
     } else if (tela === "PT12") {
-      mostrarLimite(4 * 60 + 37);
+      mostrarLimite(15);
     }
     atualizarCampo();
   }

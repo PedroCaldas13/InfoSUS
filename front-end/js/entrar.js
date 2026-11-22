@@ -1,4 +1,5 @@
-// PT08 — Login e cadastro (sem coleta de CPF, conforme RN02 / LGPD)
+// PT08 — Login (entrar.html) e cadastro (cadastrar.html), sem coleta de CPF (RN02 / LGPD).
+// Cada página tem só um dos formulários; o código de cada um roda se ele existir.
 
 (() => {
   const formLogin = document.getElementById("form-login");
@@ -29,16 +30,14 @@
     });
   });
 
-  // foco no formulário indicado pelo endereço (#login / #cadastro)
-  function focar() {
-    const alvo = location.hash === "#cadastro" ? formCadastro : formLogin;
-    alvo.querySelector("input").focus({ preventScroll: false });
-  }
-  window.addEventListener("hashchange", focar);
-  document.addEventListener("DOMContentLoaded", focar);
+  // foco no primeiro campo do formulário da página
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = formLogin || formCadastro;
+    if (form) form.querySelector("input").focus();
+  });
 
   // ---------- login ----------
-  formLogin.addEventListener("submit", async (e) => {
+  if (formLogin) formLogin.addEventListener("submit", async (e) => {
     e.preventDefault();
     const { login, senha } = formLogin.elements;
     let ok = true;
@@ -61,12 +60,13 @@
     }
   });
 
-  document.getElementById("esqueci").addEventListener("click", () => {
+  const esqueci = document.getElementById("esqueci");
+  if (esqueci) esqueci.addEventListener("click", () => {
     mensagem(formLogin, "A recuperação de senha ainda não está disponível. Procure o administrador do InfoSUS.", "ok");
   });
 
   // ---------- cadastro ----------
-  formCadastro.addEventListener("submit", async (e) => {
+  if (formCadastro) formCadastro.addEventListener("submit", async (e) => {
     e.preventDefault();
     const { nome, email, senha } = formCadastro.elements;
     let ok = true;

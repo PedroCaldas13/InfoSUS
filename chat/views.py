@@ -10,6 +10,7 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
 from .models import Conversa, Interacao
+from .services.limitador import LimitadorDeRequisicoes
 
 @lru_cache(maxsize=1)
 def recursos():
@@ -36,10 +37,10 @@ def perguntar(request):
     dados = entrada.validated_data
     conversas = minhas(request)
     conversa = get_object_or_404(conversas, pk=dados["conversa_id"]) if dados.get("conversa_id") else None
-    chave = f"chat:{request.session.session_key or request.user.pk}"
-    cache.add(chave, 0, 300)
-    if cache.incr(chave) > 5:
-        return Response({"esperar_s": 300}, status=429)
+    espera = LimitadorDeRequisicoes(cache).segundos_de_espera(
+        f"chat:{request.session.session_key or request.user.pk}")
+    if espera:
+        return Response({"esperar_s": espera}, status=429)
     try:
         from chat.services.recuperador import Recuperador, conectar, ler_distancia_maxima
         from chat.services.orquestrador import OrquestradorDeChat

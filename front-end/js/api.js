@@ -50,7 +50,7 @@ const InfoSUSApi = (() => {
 
   // ---------- simulação ----------
   const LIMITE_DEMO = 5;            // perguntas por janela (o real fica em chat/services/limitador.py)
-  const JANELA_DEMO_S = 5 * 60;
+  const JANELA_DEMO_S = 15;      // segundos; igual ao padrão de INFOSUS_LIMITE_JANELA_S
 
   const FONTE_LEI_8080 = {
     numeros: [1],

@@ -221,6 +221,7 @@ textarea.campo { min-height: 72px; resize: vertical; }
 .grupo { margin-bottom: 14px; }
 
 .contas { max-width: 960px; margin: 0 auto; padding: 32px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.contas-uma { max-width: 480px; grid-template-columns: 1fr; }
 .cartao { background: var(--painel); border: 1px solid var(--borda); border-radius: var(--raio); padding: 28px; }
 .cartao h1, .cartao h2 { margin: 20px 0 4px; font-size: 22px; }
 .cartao .sub { margin: 0 0 22px; color: var(--texto-2); font-size: 13px; }

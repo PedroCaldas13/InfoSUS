@@ -6,7 +6,7 @@ HTML, CSS e JavaScript puros, sem build. Segue o protótipo das telas PT01–PT1
 |---|---|
 | PT01 Tela inicial | `index.html` |
 | PT02 Entrada da pergunta, PT03 Processamento, PT04 Resposta + fonte, PT05/PT06 Feedback, PT07 Fora do escopo, PT12 Limite | `chat.html` + `js/chat.js` |
-| PT08 Login / Cadastro | `entrar.html` + `js/entrar.js` (`#login` / `#cadastro`) |
+| PT08 Login e Cadastro | `entrar.html` (login) e `cadastrar.html` (cadastro), ambos com `js/entrar.js` |
 | PT09 Lista de conversas | `conversas.html` + `js/conversas.js` |
 | PT10 Dashboard administrativo | `admin/dashboard.html` + `js/dashboard.js` |
 | PT11 Envio de documentos | `admin/documentos.html` + `js/documentos.js` |
@@ -27,7 +27,7 @@ Para mostrar uma tela específica do protótipo (apresentação, prints): `chat.
 ## Modo demonstração × backend
 
 Com `INFOSUS_API_URL` vazio em `js/config.js`, o `js/api.js` **simula** tudo no navegador:
-respostas, limite (5 perguntas em 5 min), histórico, login, indicadores e documentos.
+respostas, limite (5 perguntas a cada 15 s), histórico, login, indicadores e documentos.
 Nenhum dado sai do computador. Uma faixa amarela no topo avisa que é demonstração.
 
 Para ligar no backend, defina `window.INFOSUS_API_URL = "http://localhost:8000/api"`.
