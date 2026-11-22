@@ -21,3 +21,6 @@ pytest>=8
 
 # Modelo de português do spaCy: instalado pelo script de setup
 # (python -m spacy download pt_core_news_sm)
+
+Django>=5.2,<5.3
+djangorestframework>=3.16,<4

@@ -28,6 +28,7 @@ const InfoSUSApi = (() => {
 
   async function http(metodo, caminho, corpo) {
     const opcoes = { method: metodo, credentials: "include", headers: {} };
+    if (metodo !== "GET") opcoes.headers["X-CSRFToken"] = document.cookie.match(/(?:^|; )csrftoken=([^;]+)/)?.[1] || "";
     if (corpo instanceof FormData) opcoes.body = corpo;
     else if (corpo !== undefined) {
       opcoes.headers["Content-Type"] = "application/json";
@@ -238,10 +239,12 @@ const InfoSUSApi = (() => {
       return guardar.ler("infosus_documentos", DOCUMENTOS_DEMO);
     },
 
-    async enviarDocumento(arquivo) {
+    async enviarDocumento(arquivo, url, dataDocumento) {
       if (!DEMO) {
         const corpo = new FormData();
         corpo.append("arquivo", arquivo);
+        corpo.append("url", url);
+        corpo.append("data_documento", dataDocumento);
         return http("POST", "/documentos", corpo);
       }
       await esperar(600);

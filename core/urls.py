@@ -1,0 +1,32 @@
+from django.conf import settings
+from django.urls import path, re_path
+from django.views.static import serve
+from django.views.decorators.csrf import csrf_protect, ensure_csrf_cookie
+from accounts import views as contas
+from chat import views as chat
+from dashboard.views import indicadores
+from knowledge.views import documentos
+
+@ensure_csrf_cookie
+def pagina(request, arquivo="index.html"):
+    return serve(request, arquivo, document_root=settings.BASE_DIR / "front-end")
+
+def protegida(view):
+    @csrf_protect
+    def endpoint(request, *args, **kwargs):
+        return view(request, *args, **kwargs)
+    return endpoint
+
+urlpatterns = [
+    path("api/chat/perguntar", protegida(chat.perguntar)),
+    path("api/chat/feedback", protegida(chat.feedback)),
+    path("api/chat/conversas", chat.historico),
+    path("api/chat/conversas/<uuid:id>", chat.historico),
+    path("api/contas/entrar", protegida(contas.entrar)),
+    path("api/contas/cadastrar", protegida(contas.cadastrar)),
+    path("api/contas/sair", protegida(contas.sair)),
+    path("api/painel/indicadores", indicadores),
+    path("api/documentos", documentos),
+    path("", pagina),
+    re_path(r"^(?P<arquivo>(?:admin/)?[\w-]+\.html|(?:css|js|img)/[\w.-]+)$", pagina),
+]

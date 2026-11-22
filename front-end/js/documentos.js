@@ -29,7 +29,10 @@
     if (!EXTENSOES.includes(ext)) { erro.textContent = "Formato não aceito. Envie um PDF ou HTML."; return; }
     if (arquivo.size > MAX_BYTES) { erro.textContent = "O arquivo passa de 10 MB."; return; }
     try {
-      await InfoSUSApi.enviarDocumento(arquivo);
+      const url = document.getElementById("fonte-url").value.trim();
+      const data = document.getElementById("fonte-data").value;
+      if (!InfoSUSApi.demo && (!url || !data)) { erro.textContent = "Informe a URL oficial e a data de publicação."; return; }
+      await InfoSUSApi.enviarDocumento(arquivo, url, data.split("-").reverse().join("/"));
       await desenhar();
     } catch (e) {
       erro.textContent = "Não foi possível enviar o documento. Tente novamente.";

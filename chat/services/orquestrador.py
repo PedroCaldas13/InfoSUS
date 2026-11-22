@@ -62,7 +62,9 @@ class OrquestradorDeChat:
         if not pergunta:
             raise ValueError("Digite uma pergunta.")
 
-        pergunta_filtrada = self.filtro.filtrar(pergunta)
+        return self.responder_filtrada(self.filtro.filtrar(pergunta))
+
+    def responder_filtrada(self, pergunta_filtrada: str) -> dict:
         trechos = self.recuperador.buscar(pergunta_filtrada)
 
         if not trechos:
