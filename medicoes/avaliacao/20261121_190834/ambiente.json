@@ -1,0 +1,24 @@
+{
+  "inicio": "2026-11-21T19:08:34",
+  "maquina": {
+    "sistema": "Darwin 25.6.0",
+    "arquitetura": "arm64",
+    "cpu": "Apple M4",
+    "memoria_gb": 16
+  },
+  "commit": "34b16e2",
+  "modelos": [
+    "gemma4:e2b",
+    "gemma4:e4b",
+    "qwen3.5:4b",
+    "qwen3.5:9b"
+  ],
+  "ks": [
+    2,
+    3
+  ],
+  "gabarito": "avaliacao/gabarito.json",
+  "perguntas": 23,
+  "distancia_maxima": null,
+  "modelos_instalados_antes": "NAME              ID              SIZE      MODIFIED     \ngemma4:e4b        dc35e8d9c606    6.6 GB    23 hours ago    \ndeepseek-r1:7b    755ced02ce7b    4.7 GB    8 months ago    \n"
+}

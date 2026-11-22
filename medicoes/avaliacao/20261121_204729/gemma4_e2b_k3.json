@@ -1,0 +1,766 @@
+{
+  "modelo": "gemma4:e2b",
+  "k": 3,
+  "data": "2026-11-21T20:51:51",
+  "respostas": [
+    {
+      "id": "q01",
+      "pergunta": "Para que serve o transporte sanitário eletivo?",
+      "fora_do_escopo": false,
+      "resposta": "O transporte sanitário eletivo é destinado a usuários que precisam de deslocamento programado [1]. Isso inclui o transporte para procedimentos ambulatoriais, consultas, exames, reabilitação ou tratamentos em serviços do SUS [1]. O objetivo é garantir o deslocamento seguro e oportuno entre os pontos de atenção da RAS, assegurando a continuidade do cuidado [1].",
+      "erro": null,
+      "trechos": [
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1254,
+          "texto": "CAPÍTULO II - DOS EIXOS DA REGULAÇÃO\n\n§ 2º Esses critérios devem ser definidos com base em dados epidemiológicos, socioculturais e geográficos e devem ser revisados periodicamente.\n\nArt. 28. Estados e municípios, em parceria com os DSEI, devem estabelecer fluxos regulatórios específicos para o acesso de Povos Indígenas Isolados e de Recente Contato - PIIRC, especialmente na AES, priorizando a garantia do acesso oportuno, para minimizar riscos sanitários e agravos em saúde.\n\nDo transporte sanitário\n\nArt. 29. O transporte sanitário, no âmbito da gestão do acesso no SUS, compreende as ações de transporte sanitário eletivo, de transporte em situações de urgência e emergência e o Tratamento Fora do Domicílio - TFD, com a finalidade de garantir o deslocamento seguro e oportuno de usuários entre os pontos de atenção da RAS, assegurando a continuidade do cuidado.\n\n§ 1º Considera-se transporte sanitário eletivo o destinado a usuários que necessitam de deslocamento programado para a realização de procedimentos ambulatoriais, consultas, exames, reabilitação ou tratamentos em serviços do SUS, dentro do município de residência ou em município de referência, incluído o transporte interunidades eletivo.\n\n§ 2º O transporte em situações de urgência e de emergência, incluído o transporte interunidades, regulamentado em norma específica, deve se articular com os demais pontos de atenção da RAS, observadas as pactuações locais."
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1394,
+          "texto": "CAPÍTULO II - DOS EIXOS DA REGULAÇÃO\n\nArt. 31. A utilização do transporte sanitário deve ser integrada ao processo regulatório local e regional e constar dos planos municipais, regionais ou estaduais de saúde, observadas as pactuações locais correspondentes, com definição de responsabilidades, critérios de acesso, fluxos e indicadores de desempenho.\n\nArt. 32. O dimensionamento do serviço de transporte sanitário deve observar as necessidades e especificidades do território e aplicar os parâmetros de planejamento e programação estabelecidos com base nas necessidades de saúde da população e de acordo com a oferta de serviços e pactuação no âmbito das respectivas Comissões Intergestores Bipartite - CIB.\n\nParágrafo único. O transporte sanitário deve ser organizado, preferencialmente, de forma regionalizada, com possibilidade de frota compartilhada para transporte de pacientes, especialmente em regiões com baixa densidade populacional.\n\nArt. 33. A utilização de transporte sanitário deve ser gerenciada de forma atrelada à gestão do acesso desenvolvida por meio de mecanismos operacionais (centrais de regulação) ou ações regulatórias que articulam uma oferta determinada e uma demanda por serviços de saúde, a fim de racionalizar o acesso de acordo com a classificação de risco e protocolos pré-definidos e pactuados."
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1524,
+          "texto": "CAPÍTULO II - DOS EIXOS DA REGULAÇÃO\n\n§ 3º O TFD constitui instrumento de garantia do acesso a procedimentos assistenciais não disponíveis no município de origem, por meio da articulação com a central de regulação correspondente, de modo a garantir cuidado digno e deslocamento adequado ao local de atendimento pelo SUS, conforme normas específicas.\n\nArt. 30. A gestão do acesso ao transporte sanitário deve observar os seguintes critérios, observadas as especificidades dos tipos de transporte previstos no art. 29:\n\nI - planejamento e programação integrada com os fluxos assistenciais da RAS, em especial com os serviços regulados;\n\nII - prioridade para usuários com condições clínicas que exijam acompanhamento contínuo ou que apresentem limitações funcionais e sociais que dificultem o acesso aos serviços;\n\nIII - natureza do atendimento, estado clínico do paciente, oferta adequada do serviço e tempo necessário de deslocamento;\n\nIV - adequação dos veículos às normas sanitárias, de acessibilidade e segurança, garantindo o conforto e a proteção do usuário;\n\nV - ordenação local do transporte em articulação com os pontos de atenção, de modo a compatibilizar as agendas clínicas e logísticas;\n\nVI - registro e monitoramento das demandas, da utilização dos veículos e dos tempos de percurso, com vistas à qualificação do serviço; e\n\nVII - conformidade com os protocolos clínicos e de acesso compartilhados na RAS."
+        }
+      ],
+      "busca_ok": true,
+      "recusou": false,
+      "cita_fonte": true,
+      "tempo_total_s": 4.951,
+      "busca_s": 0.117,
+      "ler_prompt_s": 2.405,
+      "gerar_s": 2.387,
+      "tokens_prompt": 1210,
+      "tokens_gerados": 77
+    },
+    {
+      "id": "q02",
+      "pergunta": "O que é o TFD, o Tratamento Fora do Domicílio?",
+      "fora_do_escopo": false,
+      "resposta": "O TFD é um instrumento que garante o acesso a procedimentos assistenciais fora do município de origem [2]. Ele é feito por meio da articulação com a central de regulação correspondente [2]. O objetivo é garantir o deslocamento adequado ao local de atendimento pelo SUS [2]. Isso assegura a continuidade do cuidado do usuário [3].",
+      "erro": null,
+      "trechos": [
+        {
+          "titulo": "Portaria de Consolidação nº 3 – 2017 – Ministério da Saúde – Diretrizes para Organização da Rede de Atenção à Saúde do SUS",
+          "distancia": 0.1653,
+          "texto": "6.3 Modelo de Atenção à Saúde\n\nUm dos problemas contemporâneos centrais da crise dos modelos de atenção à saúde consiste no enfrentamento das condições crônicas na mesma lógica das condições agudas, ou seja, por meio de tecnologias destinadas a responder aos momentos agudos dos agravos - normalmente momentos de agudização das condições crônicas, autopercebidos pelas pessoas -, através da atenção à demanda espontânea, principalmente, em unidades de pronto atendimento ou de internações hospitalares de urgência ou emergência. É desconhecendo a necessidade imperiosa de uma atenção contínua nos momentos silenciosos dos agravos quando as condições crônicas insidiosamente evoluem.\n\nSeo eficácia o HIV/Aids, o diabetes e a depressão irá tornar-se obsoleto em pouco tempo. Hoje, as condições crônicas são responsáveis por 60% de todo o ônus decorrente de doenças no mundo. No ano 2020, serão responsáveis por 80% da carga de doença dos países em desenvolvimento e, nesses países, a aderência aos tratamentos chega a ser apenas condições crônicas, com o objetivo de controlar as doenças/agravos de maior relevância, através da adoção de tecnologias de gestão da clínica, tais como as diretrizes clínicas e a gestão de patologias.\n\nNo SUS, a Estratégia Saúde da Família, representa o principal modelo para a organização da APS. O seu fortalecimento tornase uma exigência para o estabelecimento da RAS.\n\n7. DIRETRIZES E ESTRATÉGIAS PARA IMPLEMENTAÇÃO DA RAS"
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1514,
+          "texto": "CAPÍTULO II - DOS EIXOS DA REGULAÇÃO\n\n§ 3º O TFD constitui instrumento de garantia do acesso a procedimentos assistenciais não disponíveis no município de origem, por meio da articulação com a central de regulação correspondente, de modo a garantir cuidado digno e deslocamento adequado ao local de atendimento pelo SUS, conforme normas específicas.\n\nArt. 30. A gestão do acesso ao transporte sanitário deve observar os seguintes critérios, observadas as especificidades dos tipos de transporte previstos no art. 29:\n\nI - planejamento e programação integrada com os fluxos assistenciais da RAS, em especial com os serviços regulados;\n\nII - prioridade para usuários com condições clínicas que exijam acompanhamento contínuo ou que apresentem limitações funcionais e sociais que dificultem o acesso aos serviços;\n\nIII - natureza do atendimento, estado clínico do paciente, oferta adequada do serviço e tempo necessário de deslocamento;\n\nIV - adequação dos veículos às normas sanitárias, de acessibilidade e segurança, garantindo o conforto e a proteção do usuário;\n\nV - ordenação local do transporte em articulação com os pontos de atenção, de modo a compatibilizar as agendas clínicas e logísticas;\n\nVI - registro e monitoramento das demandas, da utilização dos veículos e dos tempos de percurso, com vistas à qualificação do serviço; e\n\nVII - conformidade com os protocolos clínicos e de acesso compartilhados na RAS."
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1718,
+          "texto": "CAPÍTULO II - DOS EIXOS DA REGULAÇÃO\n\n§ 2º Esses critérios devem ser definidos com base em dados epidemiológicos, socioculturais e geográficos e devem ser revisados periodicamente.\n\nArt. 28. Estados e municípios, em parceria com os DSEI, devem estabelecer fluxos regulatórios específicos para o acesso de Povos Indígenas Isolados e de Recente Contato - PIIRC, especialmente na AES, priorizando a garantia do acesso oportuno, para minimizar riscos sanitários e agravos em saúde.\n\nDo transporte sanitário\n\nArt. 29. O transporte sanitário, no âmbito da gestão do acesso no SUS, compreende as ações de transporte sanitário eletivo, de transporte em situações de urgência e emergência e o Tratamento Fora do Domicílio - TFD, com a finalidade de garantir o deslocamento seguro e oportuno de usuários entre os pontos de atenção da RAS, assegurando a continuidade do cuidado.\n\n§ 1º Considera-se transporte sanitário eletivo o destinado a usuários que necessitam de deslocamento programado para a realização de procedimentos ambulatoriais, consultas, exames, reabilitação ou tratamentos em serviços do SUS, dentro do município de residência ou em município de referência, incluído o transporte interunidades eletivo.\n\n§ 2º O transporte em situações de urgência e de emergência, incluído o transporte interunidades, regulamentado em norma específica, deve se articular com os demais pontos de atenção da RAS, observadas as pactuações locais."
+        }
+      ],
+      "busca_ok": true,
+      "recusou": false,
+      "cita_fonte": true,
+      "tempo_total_s": 4.831,
+      "busca_s": 0.015,
+      "ler_prompt_s": 2.459,
+      "gerar_s": 2.248,
+      "tokens_prompt": 1272,
+      "tokens_gerados": 71
+    },
+    {
+      "id": "q03",
+      "pergunta": "Em quais dimensões a regulação do SUS está organizada?",
+      "fora_do_escopo": false,
+      "resposta": "A Regulação do SUS está organizada em três dimensões de atuação [1]. Elas são: Regulação de Sistemas de Saúde, Regulação da Atenção à Saúde e Regulação do Acesso às ações e serviços de saúde [1]. A Regulação de Sistemas de Saúde abrange ações em níveis federal, estadual, distrital e municipal [7]. O Complexo Regulador coordena e operacionaliza as ações de regulação do acesso [21].",
+      "erro": null,
+      "trechos": [
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1154,
+          "texto": "CAPÍTULO I - DAS DISPOSIÇÕES GERAIS\n\nXVII - produção de pesquisas e de evidências para o conhecimento e a gestão de soluções destinadas à ampliação do acesso, da qualidade e da eficiência, com promoção de fóruns participativos de discussão e de espaços de educação permanente sobre regulação em saúde; e\n\nXVIII - participação da sociedade e atuação do controle social nos processos de monitoramento e avaliação da implementação desta política.\n\nArt. 6º A Regulação do SUS está organizada em três dimensões de atuação, necessariamente integradas entre si, quais sejam, Regulação de Sistemas de Saúde, Regulação da Atenção à Saúde e Regulação do Acesso às ações e aos serviços de saúde.\n\nArt. 7º A Regulação de Sistemas de Saúde, executada pelos respectivos gestores públicos, abrange ações que incidem no Sistema de Saúde, nos âmbitos federal, estadual, distrital e municipal, compreendendo:\n\nI - elaboração de atos normativos pelos gestores do SUS;\n\nII - elaboração de atos normativos pelas agências reguladoras do setor de saúde;\n\nIII - planejamento e financiamento do SUS, em conformidade com os processos de regionalização;\n\nIV - fiscalização e aplicação de mecanismos estatais de controle no setor de saúde, incluída a saúde suplementar, no que couber;\n\nV - vigilância em saúde;\n\nVI - adoção de mecanismos de participação social e transparência ativa;\n\nVII - diretrizes para a programação de ações e serviços no SUS;\n\nVIII - avaliação e incorporação de tecnologias no SUS; e"
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.132,
+          "texto": "CAPÍTULO VI - DO MONITORAMENTO E AVALIAÇÃO\n\nArt. 55. O monitoramento e a avaliação da PNR-SUS constituem instrumentos fundamentais de governança interfederativa e de corresponsabilidade dos entes federativos, com o objetivo de assegurar a efetividade, a equidade e a transparência dos processos regulatórios em saúde.\n\nArt. 56. Os indicadores e metas para monitoramento da implementação da PNR-SUS, em suas três dimensões, serão estabelecidos em atos específicos, contemplando, no mínimo, os listados a seguir:\n\nI - percentual de estabelecimentos contratualizados em relação ao total de estabelecimentos;\n\nII - número de centrais de regulação existentes;\n\nIII - número de centrais de regulação habilitadas para custeio federal;\n\nIV - número e percentual de municípios e Unidades da Federação que enviam, periodicamente, dados de regulação do acesso à RNDS;\n\nV - percentual de atendimentos regulados realizados na AES;\n\nVI - tempo médio de espera para o acesso regulado aos serviços da AES; e\n\nVII - percentual de absenteísmo em atendimentos regulados na AES."
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1432,
+          "texto": "CAPÍTULO II - DOS EIXOS DA REGULAÇÃO\n\nVIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e\n\nIX - realização de navegação do cuidado.\n\nParágrafo único. No âmbito da regulação, nos serviços de saúde da atenção especializada devem ser realizadas as seguintes ações:\n\nI - compatibilizar a oferta de ações e serviços de saúde de acordo com os compromissos dos contratos entre gestor e prestador;\n\nII - disponibilizar as vagas às centrais de regulação e para outros dispositivos de regulação do acesso pactuados;\n\nIII - garantir a atuação dos NIR, dos NGC e de similares, em articulação com os demais setores (assistenciais e não assistenciais) do estabelecimento, nos termos das normativas gerais e específicas que regem seu funcionamento; e\n\nIV - promover a articulação dos NIR, NGC e similares com os NAG, centrais de regulação e com outros dispositivos de regulação do acesso pactuados entre gestores do SUS.\n\nComplexo Regulador\n\nArt. 21. O Complexo Regulador é a estrutura que coordena, operacionaliza e monitora ações da regulação do acesso, de forma articulada aos dispositivos de regulação dos pontos da RAS, podendo ter sua organização pactuada entre gestores, conforme abrangência, gestão e tipologia.\n\nParágrafo único. O Complexo Regulador é composto por um conjunto de centrais de regulação."
+        }
+      ],
+      "busca_ok": true,
+      "recusou": false,
+      "cita_fonte": true,
+      "tempo_total_s": 5.165,
+      "busca_s": 0.012,
+      "ler_prompt_s": 2.371,
+      "gerar_s": 2.757,
+      "tokens_prompt": 1224,
+      "tokens_gerados": 95
+    },
+    {
+      "id": "q04",
+      "pergunta": "Que tipos de central de regulação existem?",
+      "fora_do_escopo": false,
+      "resposta": "Existem diferentes modalidades de Centrais de Regulação conforme a organização local [1]. As modalidades incluem a Central de Regulação Ambulatorial, de Internação Hospitalar e de Urgência [1]. O Complexo Regulador é a estrutura que coordena e operacionaliza as ações de regulação [2]. As centrais de regulação têm papel essencial na observação da rede e no planejamento de ações [3].",
+      "erro": null,
+      "trechos": [
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1431,
+          "texto": "CAPÍTULO II - DOS EIXOS DA REGULAÇÃO\n\n§ 2º No âmbito da Assistência de Alta Complexidade, a Central Nacional de Regulação de Alta Complexidade - CNRAC tem como finalidade intermediar a referência interestadual de pacientes que necessitam desse tipo de atendimento, em caráter eletivo, nas circunstâncias em que inexista, no estado de origem, serviços habilitados pelo Ministério da Saúde capazes de realizar o atendimento em questão, conforme disposto no Anexo 1, do Anexo XXVI da Portaria de Consolidação nº 2, de 28 de setembro de 2017, e demais regulamentos específicos.\n\nArt. 23. A Central de Regulação pode ter diferentes modalidades, conforme organização local:\n\nI - Central de Regulação Ambulatorial: regula o acesso a consultas, exames, terapias e demais procedimentos realizados em regime ambulatorial;\n\nII - Central de Regulação de Internação Hospitalar: regula o acesso aos leitos eletivos ou de urgência; e\n\nIII - Central de Regulação de Urgência: regula os atendimentos de urgência e o acesso aos serviços pré-hospitalares e hospitalares de urgência.\n\nParágrafo único. Os aspectos organizacionais e de financiamento das Centrais de Regulação serão detalhados em portarias específicas e poderão ser complementados por documentos técnicos.\n\nArt. 24. As Centrais de Regulação devem dispor de:\n\nI - estrutura física e tecnológica adequada, incluindo sistemas de regulação inteligentes, capazes de qualificar as ações dos profissionais da regulação;\n\nII - equipes multiprofissionais devidamente capacitadas;"
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1536,
+          "texto": "CAPÍTULO II - DOS EIXOS DA REGULAÇÃO\n\nVIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e\n\nIX - realização de navegação do cuidado.\n\nParágrafo único. No âmbito da regulação, nos serviços de saúde da atenção especializada devem ser realizadas as seguintes ações:\n\nI - compatibilizar a oferta de ações e serviços de saúde de acordo com os compromissos dos contratos entre gestor e prestador;\n\nII - disponibilizar as vagas às centrais de regulação e para outros dispositivos de regulação do acesso pactuados;\n\nIII - garantir a atuação dos NIR, dos NGC e de similares, em articulação com os demais setores (assistenciais e não assistenciais) do estabelecimento, nos termos das normativas gerais e específicas que regem seu funcionamento; e\n\nIV - promover a articulação dos NIR, NGC e similares com os NAG, centrais de regulação e com outros dispositivos de regulação do acesso pactuados entre gestores do SUS.\n\nComplexo Regulador\n\nArt. 21. O Complexo Regulador é a estrutura que coordena, operacionaliza e monitora ações da regulação do acesso, de forma articulada aos dispositivos de regulação dos pontos da RAS, podendo ter sua organização pactuada entre gestores, conforme abrangência, gestão e tipologia.\n\nParágrafo único. O Complexo Regulador é composto por um conjunto de centrais de regulação."
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1563,
+          "texto": "CAPÍTULO II - DOS EIXOS DA REGULAÇÃO\n\nrt. 17. A regulação deve estar articulada à lógica do cuidado integral, a partir da organização da RAS, garantindo o acompanhamento longitudinal e a resolutividade.\n\n§ 1º A Regulação do Acesso ocorre por meio de ações executadas pelos serviços de saúde da RAS e pelas centrais de regulação.\n\n§ 2º A APS, como principal porta de entrada e ordenadora do acesso e coordenadora do cuidado, atua como protagonista na regulação do acesso à saúde nas condições crônicas, com apoio da gestão e dos demais pontos de atenção da RAS, incluindo as centrais de regulação, com vistas a garantir a continuidade do cuidado.\n\n§ 3º As demais portas de entrada para situações agudas, de urgência ou emergência devem estar articuladas aos pontos de atenção, para assegurar a continuidade do cuidado, por meio de fluxos pactuados e com o apoio das centrais de regulação.\n\n§ 4º As centrais de regulação, Núcleos Internos de Regulação - NIR, Núcleos de Gestão do Cuidado - NGC, Núcleo de Apoio à Gestão - NAG e demais dispositivos voltados ao processo regulatório têm papel essencial na observação da rede e na elaboração de subsídios para a revisão de fluxos e para o planejamento de ações.\n\nArt. 18. O acesso na RAS deve ocorrer por meio de práticas regulatórias voltadas à produção e promoção do cuidado com base em:\n\nI - grades de referência e contrarreferência atualizadas e fluxos pactuados;"
+        }
+      ],
+      "busca_ok": true,
+      "recusou": false,
+      "cita_fonte": true,
+      "tempo_total_s": 5.561,
+      "busca_s": 0.015,
+      "ler_prompt_s": 2.556,
+      "gerar_s": 2.954,
+      "tokens_prompt": 1326,
+      "tokens_gerados": 86
+    },
+    {
+      "id": "q05",
+      "pergunta": "O que é o Complexo Regulador?",
+      "fora_do_escopo": false,
+      "resposta": "O Complexo Regulador é a estrutura que coordena, operacionaliza e monitora as ações da regulação do acesso [Art. 21]. Ele faz isso de forma articulada aos dispositivos de regulação dos pontos da RAS [Art. 21]. O Complexo Regulador pode ter sua organização pactuada entre gestores [Art. 21]. Ele é composto por um conjunto de centrais de regulação [Parágrafo único do Art. 21].",
+      "erro": null,
+      "trechos": [
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1209,
+          "texto": "CAPÍTULO II - DOS EIXOS DA REGULAÇÃO\n\nVIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e\n\nIX - realização de navegação do cuidado.\n\nParágrafo único. No âmbito da regulação, nos serviços de saúde da atenção especializada devem ser realizadas as seguintes ações:\n\nI - compatibilizar a oferta de ações e serviços de saúde de acordo com os compromissos dos contratos entre gestor e prestador;\n\nII - disponibilizar as vagas às centrais de regulação e para outros dispositivos de regulação do acesso pactuados;\n\nIII - garantir a atuação dos NIR, dos NGC e de similares, em articulação com os demais setores (assistenciais e não assistenciais) do estabelecimento, nos termos das normativas gerais e específicas que regem seu funcionamento; e\n\nIV - promover a articulação dos NIR, NGC e similares com os NAG, centrais de regulação e com outros dispositivos de regulação do acesso pactuados entre gestores do SUS.\n\nComplexo Regulador\n\nArt. 21. O Complexo Regulador é a estrutura que coordena, operacionaliza e monitora ações da regulação do acesso, de forma articulada aos dispositivos de regulação dos pontos da RAS, podendo ter sua organização pactuada entre gestores, conforme abrangência, gestão e tipologia.\n\nParágrafo único. O Complexo Regulador é composto por um conjunto de centrais de regulação."
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1533,
+          "texto": "CAPÍTULO II - DOS EIXOS DA REGULAÇÃO\n\n§ 2º No âmbito da Assistência de Alta Complexidade, a Central Nacional de Regulação de Alta Complexidade - CNRAC tem como finalidade intermediar a referência interestadual de pacientes que necessitam desse tipo de atendimento, em caráter eletivo, nas circunstâncias em que inexista, no estado de origem, serviços habilitados pelo Ministério da Saúde capazes de realizar o atendimento em questão, conforme disposto no Anexo 1, do Anexo XXVI da Portaria de Consolidação nº 2, de 28 de setembro de 2017, e demais regulamentos específicos.\n\nArt. 23. A Central de Regulação pode ter diferentes modalidades, conforme organização local:\n\nI - Central de Regulação Ambulatorial: regula o acesso a consultas, exames, terapias e demais procedimentos realizados em regime ambulatorial;\n\nII - Central de Regulação de Internação Hospitalar: regula o acesso aos leitos eletivos ou de urgência; e\n\nIII - Central de Regulação de Urgência: regula os atendimentos de urgência e o acesso aos serviços pré-hospitalares e hospitalares de urgência.\n\nParágrafo único. Os aspectos organizacionais e de financiamento das Centrais de Regulação serão detalhados em portarias específicas e poderão ser complementados por documentos técnicos.\n\nArt. 24. As Centrais de Regulação devem dispor de:\n\nI - estrutura física e tecnológica adequada, incluindo sistemas de regulação inteligentes, capazes de qualificar as ações dos profissionais da regulação;\n\nII - equipes multiprofissionais devidamente capacitadas;"
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.155,
+          "texto": "CAPÍTULO II - DOS EIXOS DA REGULAÇÃO\n\nrt. 17. A regulação deve estar articulada à lógica do cuidado integral, a partir da organização da RAS, garantindo o acompanhamento longitudinal e a resolutividade.\n\n§ 1º A Regulação do Acesso ocorre por meio de ações executadas pelos serviços de saúde da RAS e pelas centrais de regulação.\n\n§ 2º A APS, como principal porta de entrada e ordenadora do acesso e coordenadora do cuidado, atua como protagonista na regulação do acesso à saúde nas condições crônicas, com apoio da gestão e dos demais pontos de atenção da RAS, incluindo as centrais de regulação, com vistas a garantir a continuidade do cuidado.\n\n§ 3º As demais portas de entrada para situações agudas, de urgência ou emergência devem estar articuladas aos pontos de atenção, para assegurar a continuidade do cuidado, por meio de fluxos pactuados e com o apoio das centrais de regulação.\n\n§ 4º As centrais de regulação, Núcleos Internos de Regulação - NIR, Núcleos de Gestão do Cuidado - NGC, Núcleo de Apoio à Gestão - NAG e demais dispositivos voltados ao processo regulatório têm papel essencial na observação da rede e na elaboração de subsídios para a revisão de fluxos e para o planejamento de ações.\n\nArt. 18. O acesso na RAS deve ocorrer por meio de práticas regulatórias voltadas à produção e promoção do cuidado com base em:\n\nI - grades de referência e contrarreferência atualizadas e fluxos pactuados;"
+        }
+      ],
+      "busca_ok": true,
+      "recusou": false,
+      "cita_fonte": false,
+      "tempo_total_s": 5.164,
+      "busca_s": 0.013,
+      "ler_prompt_s": 2.493,
+      "gerar_s": 2.627,
+      "tokens_prompt": 1326,
+      "tokens_gerados": 100
+    },
+    {
+      "id": "q06",
+      "pergunta": "Quem faz parte da governança da regulação no SUS?",
+      "fora_do_escopo": false,
+      "resposta": "A governança da regulação envolve instâncias, normas, processos e mecanismos institucionais [1]. A estrutura de governança inclui a Comissão Intergestores Tripartite (CIT), CIBs e Comissões Intergestores Regionais (CIRs) [1]. O Comitê Executivo de Governança da RAS é um espaço de assessoramento e acompanhamento [1]. O Complexo Regulador coordena e monitora ações da regulação do acesso [2].",
+      "erro": null,
+      "trechos": [
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1185,
+          "texto": "CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES\n\nArt. 47. A governança da regulação no SUS consiste no conjunto de instâncias, normas, processos e mecanismos institucionais voltados à coordenação, pactuação, monitoramento e avaliação das ações de regulação da atenção à saúde, de modo a assegurar a efetividade, a equidade e a transparência do sistema regulador.\n\nParágrafo único. A governança da regulação deve ser exercida de forma interfederativa, participativa e regionalizada, fundamentada nos princípios do SUS e articulada com a organização da RAS, observadas as competências dos entes federativos.\n\nArt. 48. A estrutura de governança da regulação compreende a Comissão Intergestores Tripartite - CIT, as CIBs e as Comissões Intergestores Regionais - CIR, como instâncias de pactuação interfederativa das diretrizes, fluxos, responsabilidades e critérios de acesso aos serviços regulados.\n\nParágrafo único. O Comitê Executivo de Governança da RAS, vinculado à CIB, constitui espaço de assessoramento, construção técnica e acompanhamento da implementação das ações regulatórias.\n\nArt. 49. As instâncias de gestão do SUS devem incluir, nos instrumentos de planejamento e programação em saúde, as ações de regulação, suas metas, fluxos, pactos e mecanismos de monitoramento e avaliação, promovendo a institucionalização e sustentabilidade no âmbito do SUS."
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1445,
+          "texto": "CAPÍTULO II - DOS EIXOS DA REGULAÇÃO\n\nVIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e\n\nIX - realização de navegação do cuidado.\n\nParágrafo único. No âmbito da regulação, nos serviços de saúde da atenção especializada devem ser realizadas as seguintes ações:\n\nI - compatibilizar a oferta de ações e serviços de saúde de acordo com os compromissos dos contratos entre gestor e prestador;\n\nII - disponibilizar as vagas às centrais de regulação e para outros dispositivos de regulação do acesso pactuados;\n\nIII - garantir a atuação dos NIR, dos NGC e de similares, em articulação com os demais setores (assistenciais e não assistenciais) do estabelecimento, nos termos das normativas gerais e específicas que regem seu funcionamento; e\n\nIV - promover a articulação dos NIR, NGC e similares com os NAG, centrais de regulação e com outros dispositivos de regulação do acesso pactuados entre gestores do SUS.\n\nComplexo Regulador\n\nArt. 21. O Complexo Regulador é a estrutura que coordena, operacionaliza e monitora ações da regulação do acesso, de forma articulada aos dispositivos de regulação dos pontos da RAS, podendo ter sua organização pactuada entre gestores, conforme abrangência, gestão e tipologia.\n\nParágrafo único. O Complexo Regulador é composto por um conjunto de centrais de regulação."
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1452,
+          "texto": "CAPÍTULO I - DAS DISPOSIÇÕES GERAIS\n\nXVII - produção de pesquisas e de evidências para o conhecimento e a gestão de soluções destinadas à ampliação do acesso, da qualidade e da eficiência, com promoção de fóruns participativos de discussão e de espaços de educação permanente sobre regulação em saúde; e\n\nXVIII - participação da sociedade e atuação do controle social nos processos de monitoramento e avaliação da implementação desta política.\n\nArt. 6º A Regulação do SUS está organizada em três dimensões de atuação, necessariamente integradas entre si, quais sejam, Regulação de Sistemas de Saúde, Regulação da Atenção à Saúde e Regulação do Acesso às ações e aos serviços de saúde.\n\nArt. 7º A Regulação de Sistemas de Saúde, executada pelos respectivos gestores públicos, abrange ações que incidem no Sistema de Saúde, nos âmbitos federal, estadual, distrital e municipal, compreendendo:\n\nI - elaboração de atos normativos pelos gestores do SUS;\n\nII - elaboração de atos normativos pelas agências reguladoras do setor de saúde;\n\nIII - planejamento e financiamento do SUS, em conformidade com os processos de regionalização;\n\nIV - fiscalização e aplicação de mecanismos estatais de controle no setor de saúde, incluída a saúde suplementar, no que couber;\n\nV - vigilância em saúde;\n\nVI - adoção de mecanismos de participação social e transparência ativa;\n\nVII - diretrizes para a programação de ações e serviços no SUS;\n\nVIII - avaliação e incorporação de tecnologias no SUS; e"
+        }
+      ],
+      "busca_ok": true,
+      "recusou": false,
+      "cita_fonte": true,
+      "tempo_total_s": 5.149,
+      "busca_s": 0.012,
+      "ler_prompt_s": 2.418,
+      "gerar_s": 2.636,
+      "tokens_prompt": 1288,
+      "tokens_gerados": 100
+    },
+    {
+      "id": "q07",
+      "pergunta": "Como a regulação em saúde é financiada?",
+      "fora_do_escopo": false,
+      "resposta": "O financiamento está ligado ao planejamento e financiamento do SUS, em conformidade com os processos de regionalização [1]. O Ministério da Saúde pode cooperar financeiramente com os outros entes para qualificar ações de regulação [2]. Cabe ao Ministério da Saúde definir, monitorar e avaliar a aplicação dos recursos financeiros [3].",
+      "erro": null,
+      "trechos": [
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1284,
+          "texto": "CAPÍTULO I - DAS DISPOSIÇÕES GERAIS\n\nXVII - produção de pesquisas e de evidências para o conhecimento e a gestão de soluções destinadas à ampliação do acesso, da qualidade e da eficiência, com promoção de fóruns participativos de discussão e de espaços de educação permanente sobre regulação em saúde; e\n\nXVIII - participação da sociedade e atuação do controle social nos processos de monitoramento e avaliação da implementação desta política.\n\nArt. 6º A Regulação do SUS está organizada em três dimensões de atuação, necessariamente integradas entre si, quais sejam, Regulação de Sistemas de Saúde, Regulação da Atenção à Saúde e Regulação do Acesso às ações e aos serviços de saúde.\n\nArt. 7º A Regulação de Sistemas de Saúde, executada pelos respectivos gestores públicos, abrange ações que incidem no Sistema de Saúde, nos âmbitos federal, estadual, distrital e municipal, compreendendo:\n\nI - elaboração de atos normativos pelos gestores do SUS;\n\nII - elaboração de atos normativos pelas agências reguladoras do setor de saúde;\n\nIII - planejamento e financiamento do SUS, em conformidade com os processos de regionalização;\n\nIV - fiscalização e aplicação de mecanismos estatais de controle no setor de saúde, incluída a saúde suplementar, no que couber;\n\nV - vigilância em saúde;\n\nVI - adoção de mecanismos de participação social e transparência ativa;\n\nVII - diretrizes para a programação de ações e serviços no SUS;\n\nVIII - avaliação e incorporação de tecnologias no SUS; e"
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1237,
+          "texto": "CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES\n\nX - financiar as centrais de regulação e demais dispositivos de Regulação do Acesso nos pontos de atenção, conforme pactuações estabelecidas.\n\nArt. 51. Cabe ao Ministério da Saúde:\n\nI - cooperar técnica e financeiramente com os estados, os municípios e o Distrito Federal para a qualificação das ações de regulação e para a ampliação do acesso em regiões prioritárias;\n\nII - apoiar técnica e financeiramente os estados, os municípios e o Distrito Federal na implantação e na operacionalização das centrais de regulação;\n\nIII - promover a articulação com os demais entes da Federação, com vistas à pactuação interestadual;\n\nIV - operacionalizar a Central Nacional de Regulação de Alta Complexidade - CNRAC;\n\nV - disponibilizar e apoiar a implantação, em todas as instâncias de gestão do SUS, de sistemas de informação que apoiem à operacionalização das ações de processamento da produção e de regulação do acesso; e\n\nVI - elaborar normas técnicas, em âmbito nacional.\n\nArt. 52. Cabe às Secretarias Estaduais de Saúde:\n\nI - cooperar tecnicamente com os municípios e regiões de saúde para a qualificação das ações de regulação;\n\nII - coordenar o processo de planejamento regional, com vistas a promover o acesso equânime às ações e aos serviços de saúde;\n\nIII - coordenar a elaboração e revisão periódica da programação de ações e serviços de saúde intermunicipal e interestadual, de forma a subsidiar a gestão do acesso;"
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1405,
+          "texto": "CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES\n\nArt. 50. Compete ao Ministério da Saúde, às Secretarias Estaduais, Distrital e Municipais de Saúde, em seu âmbito administrativo:\n\nI - executar as ações relacionadas à Regulação de Sistemas de Saúde, à Regulação da Atenção e à Regulação do Acesso às ações e aos serviços de saúde, no que lhe couber;\n\nII - definir e implantar o registro adequado de informações sobre usuários, profissionais, estabelecimentos, ações regulatórias e assistenciais de saúde;\n\nIII- garantir o compartilhamento de dados referentes à Regulação do Acesso com a RNDS, bem com a publicização das informações, conforme regulamentações;\n\nIV - elaborar estratégias para o processo de contratualização de serviços de saúde;\n\nV - habilitar serviços de saúde, conforme as normas e políticas específicas do SUS;\n\nVI - definir, monitorar e avaliar a aplicação dos recursos financeiros;\n\nVII - elaborar, pactuar e adotar protocolos clínicos e de acesso, considerando aspectos clínicos das situações, bem como a relação custo-benefício dos encaminhamentos e intervenções;\n\nVIII - capacitar, de forma permanente, as equipes de regulação, bem como promover a inserção da temática de regulação nos currículos de graduação e de pós-graduação de cursos da saúde;\n\nIX - monitorar a ampliação do acesso aos serviços de saúde e a implementação das ações de regulação, por meio de indicadores de saúde, para identificar necessidades e direcionar ações de melhoria; e"
+        }
+      ],
+      "busca_ok": false,
+      "recusou": false,
+      "cita_fonte": true,
+      "tempo_total_s": 4.853,
+      "busca_s": 0.013,
+      "ler_prompt_s": 2.422,
+      "gerar_s": 2.399,
+      "tokens_prompt": 1299,
+      "tokens_gerados": 69
+    },
+    {
+      "id": "q08",
+      "pergunta": "Qual é o prazo para pactuar o Plano Operativo da Política Nacional de Regulação?",
+      "fora_do_escopo": false,
+      "resposta": "Não encontrei informação suficiente nos documentos consultados.",
+      "erro": null,
+      "trechos": [
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.138,
+          "texto": "CAPÍTULO II - DOS EIXOS DA REGULAÇÃO\n\nrt. 17. A regulação deve estar articulada à lógica do cuidado integral, a partir da organização da RAS, garantindo o acompanhamento longitudinal e a resolutividade.\n\n§ 1º A Regulação do Acesso ocorre por meio de ações executadas pelos serviços de saúde da RAS e pelas centrais de regulação.\n\n§ 2º A APS, como principal porta de entrada e ordenadora do acesso e coordenadora do cuidado, atua como protagonista na regulação do acesso à saúde nas condições crônicas, com apoio da gestão e dos demais pontos de atenção da RAS, incluindo as centrais de regulação, com vistas a garantir a continuidade do cuidado.\n\n§ 3º As demais portas de entrada para situações agudas, de urgência ou emergência devem estar articuladas aos pontos de atenção, para assegurar a continuidade do cuidado, por meio de fluxos pactuados e com o apoio das centrais de regulação.\n\n§ 4º As centrais de regulação, Núcleos Internos de Regulação - NIR, Núcleos de Gestão do Cuidado - NGC, Núcleo de Apoio à Gestão - NAG e demais dispositivos voltados ao processo regulatório têm papel essencial na observação da rede e na elaboração de subsídios para a revisão de fluxos e para o planejamento de ações.\n\nArt. 18. O acesso na RAS deve ocorrer por meio de práticas regulatórias voltadas à produção e promoção do cuidado com base em:\n\nI - grades de referência e contrarreferência atualizadas e fluxos pactuados;"
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1435,
+          "texto": "CAPÍTULO II - DOS EIXOS DA REGULAÇÃO\n\nVIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e\n\nIX - realização de navegação do cuidado.\n\nParágrafo único. No âmbito da regulação, nos serviços de saúde da atenção especializada devem ser realizadas as seguintes ações:\n\nI - compatibilizar a oferta de ações e serviços de saúde de acordo com os compromissos dos contratos entre gestor e prestador;\n\nII - disponibilizar as vagas às centrais de regulação e para outros dispositivos de regulação do acesso pactuados;\n\nIII - garantir a atuação dos NIR, dos NGC e de similares, em articulação com os demais setores (assistenciais e não assistenciais) do estabelecimento, nos termos das normativas gerais e específicas que regem seu funcionamento; e\n\nIV - promover a articulação dos NIR, NGC e similares com os NAG, centrais de regulação e com outros dispositivos de regulação do acesso pactuados entre gestores do SUS.\n\nComplexo Regulador\n\nArt. 21. O Complexo Regulador é a estrutura que coordena, operacionaliza e monitora ações da regulação do acesso, de forma articulada aos dispositivos de regulação dos pontos da RAS, podendo ter sua organização pactuada entre gestores, conforme abrangência, gestão e tipologia.\n\nParágrafo único. O Complexo Regulador é composto por um conjunto de centrais de regulação."
+        },
+        {
+          "titulo": "Portaria de Consolidação nº 3 – 2017 – Ministério da Saúde – Diretrizes para Organização da Rede de Atenção à Saúde do SUS",
+          "distancia": 0.1457,
+          "texto": "ANEXO I\n\nassumidas e metas pactuadas, sendo cada esfera de governo co-responsável pela gestão do conjunto de políticas com responsabilidades explicitadas.\n\nEm sintonia com o Pacto pela Saúde, foi aprovada a Política Nacional de Atenção Básica (PNAB) e a Política Nacional de Promoção à Saúde (PNPS), ambas voltadas para a configuração de um modelo de atenção capaz de responder as condições crônicas e as condições agudas e promover ações de vigilância e promoção a saúde, efetivando a APS como eixo estruturante da RAS no SUS.\n\nserviços de saúde, a organização do Sistema em rede possibilita a construção de vínculos de solidariedade e cooperação. Nesse processo, o desenvolvimento da Rede de Atenção à Saúde é reafirmado como estratégia de reestruturação do sistema de saúde, tanto no que se refere a sua organização, quanto na qualidade e impacto da atenção prestada, e representa o acúmulo e o aperfeiçoamento da política de saúde com aprofundamento de ações efetivas para a consolidação do SUS como política pública voltada para a garantia de direitos constitucionais de cidadania."
+        }
+      ],
+      "busca_ok": false,
+      "recusou": true,
+      "cita_fonte": false,
+      "tempo_total_s": 2.597,
+      "busca_s": 0.011,
+      "ler_prompt_s": 2.311,
+      "gerar_s": 0.239,
+      "tokens_prompt": 1231,
+      "tokens_gerados": 11
+    },
+    {
+      "id": "q09",
+      "pergunta": "Onde consigo acompanhar informações sobre a minha regulação ou fila de espera?",
+      "fora_do_escopo": false,
+      "resposta": "Você pode acompanhar as listas de espera por meio dos sistemas de informação [1]. Os processos de regulação do acesso devem ser publicizados para permitir o acompanhamento pelo usuário [3]. As informações devem estar preferencialmente em sites ou aplicativos, como o Meu SUS Digital [3].",
+      "erro": null,
+      "trechos": [
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1531,
+          "texto": "CAPÍTULO III - DA GESTÃO DA INFORMAÇÃO, COMUNICAÇÃO, TRANSPARÊNCIA E SAÚDE DIGITAL\n\nParágrafo único. O sistema adotado deverá contemplar, no mínimo, o conjunto de dados estabelecido na versão vigente do Modelo de Informação da Regulação Assistencial - MIRA, de forma a permitir a interoperabilidade dos dados entre os diferentes sistemas utilizados no âmbito do cuidado à saúde, bem como a visualização e disseminação unificada das listas de espera, quando necessário.\n\nArt. 36. Os entes federativos devem alimentar adequadamente os sistemas de informação e compartilhar por meio da RNDS, instância estratégica de recebimento, armazenamento e compartilhamento de dados em saúde, a partir, no mínimo, do conjunto de dados referentes à regulação, contemplado no MIRA, e à produção assistencial, além das demais informações já estabelecidas.\n\nArt. 37. Os sistemas de informação, no âmbito da regulação, devem dispor de funcionalidades que envolvam, entre outros:\n\nI - programação da oferta;\n\nII - meios de classificação de prioridade;\n\nIII - perfil para regulação da demanda, com possibilidade de devolutiva sobre solicitações negadas ou reclassificadas, preferencialmente de forma informatizada entre o sistema de regulação e o prontuário eletrônico;\n\nIV - ferramenta de agendamento de ações;\n\nV - relatórios gerenciais;\n\nVI - gestão de listas."
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.153,
+          "texto": "CAPÍTULO II - DOS EIXOS DA REGULAÇÃO\n\nIII - processos e fluxos de articulação com os NIR, NGC, NAG e demais estruturas relacionadas à regulação e à gestão do cuidado no âmbito dos estabelecimentos de saúde; e\n\nIV - protocolos de acesso e fluxos assistenciais pactuados.\n\nArt. 25. São atribuições da Central de Regulação:\n\nI - análise de informações referentes à situação de saúde, demanda, oferta, listas e tempos de espera;\n\nII - monitoramento do cumprimento dos contratos, subsidiando o controle dos limites físicos e financeiros e formulação de propostas de ajustes, quando necessário;\n\nIII - análise de registros clínicos para subsidiar a revisão da grade de referência e de fluxos;\n\nIV - execução da Regulação do Acesso e a gestão de listas de espera, tendo como base os protocolos de acesso, as grades de referência, a contratualização dos pontos de atenção e demais documentos orientadores do processo regulatório local;\n\nV - gestão e monitoramento da ocupação de leitos, das portas de urgência, de agendas de consultas, exames e procedimentos terapêuticos e de reabilitação, bem como de absenteísmo e da perda primária, conforme tipologia da central;\n\nVI - elaboração de subsídios para a formulação ou atualização de protocolos de acesso e apoio à sua implementação na rede;\n\nVII - participação nas comissões de acompanhamento de contratualização dos estabelecimentos de saúde; e\n\nVIII- participação em fóruns regionais de regulação do acesso."
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1536,
+          "texto": "CAPÍTULO III - DA GESTÃO DA INFORMAÇÃO, COMUNICAÇÃO, TRANSPARÊNCIA E SAÚDE DIGITAL\n\nArt. 38. Os processos envolvidos na regulação do acesso devem ser publicizados pelos entes federativos, de modo a permitir o acompanhamento pelo usuário, quanto à sua situação individual e pelo controle social na saúde e pela população em geral, quanto aos aspectos gerais, como definições e requisitos de acesso, listas e tempos médios de espera.\n\nArt. 39. Além da disponibilização em locais físicos, as informações devem estar, preferencialmente, em sites, aplicativos, a exemplo do Meu SUS Digital, ou outros meios de comunicação direta com o cidadão, permitindo acesso e interação com as informações, tais como confirmação ou cancelamento de solicitações e agendamentos, entre outras.\n\nArt. 40. Devem ser instituídos, localmente, mecanismos de comunicação direta entre equipes de APS, equipes de AES e usuários, por meio do uso integrado de múltiplos canais, como mensagens eletrônicas, aplicativos, como o SUS Digital Profissional e veículos de comunicação institucional, que assegurem transparência e clareza das informações.\n\nArt. 41. Com vistas à qualificação do processo de Regulação do Acesso, os entes federativos devem ampliar e implementar a Estratégia de Saúde Digital para o Brasil, promovendo a transformação digital dos serviços de saúde com base em:\n\nI - fortalecimento da governança e da liderança em saúde digital;\n\nII - desenvolvimento da infraestrutura de informação e comunicação e de padrões de interoperabilidade;\n\nIII - qualificação permanente dos profissionais de saúde e promoção da cultura digital;"
+        }
+      ],
+      "busca_ok": true,
+      "recusou": false,
+      "cita_fonte": true,
+      "tempo_total_s": 4.116,
+      "busca_s": 0.011,
+      "ler_prompt_s": 2.413,
+      "gerar_s": 1.674,
+      "tokens_prompt": 1289,
+      "tokens_gerados": 58
+    },
+    {
+      "id": "q10",
+      "pergunta": "Pessoas em situação de vulnerabilidade têm prioridade no acesso?",
+      "fora_do_escopo": false,
+      "resposta": "Sim, critérios de priorização devem ser incorporados nos protocolos de acesso para usuários em situações de vulnerabilidade [1]. A gestão das listas de espera deve utilizar critérios como risco, tempo de espera e vulnerabilidade [1]. Estados e municípios devem avaliar e incorporar critérios de priorização para esses usuários [1].",
+      "erro": null,
+      "trechos": [
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1264,
+          "texto": "CAPÍTULO II - DOS EIXOS DA REGULAÇÃO\n\nArt. 26. A gestão das listas de espera deve ser permanente e ser realizada de forma compartilhada entre os pontos de atenção da RAS, especialmente da APS, com apoio da Central de Regulação, contemplando as seguintes ações:\n\nI - utilização de critérios de prioridade por risco, tempo de espera e vulnerabilidade, conforme protocolos vigentes;\n\nII - adoção de mecanismos sistemáticos de atualização de informações cadastrais e clínicas dos usuários;\n\nIII - transparência das ações, tanto para os usuários individualmente, quanto para fins de controle social, resguardados os aspectos da Lei nº 13.709, de 14 de agosto de 2018 - Lei Geral de Proteção de Dados Pessoais - LGPD; e\n\nIV - utilização da telessaúde como ferramenta de apoio e de matriciamento entre APS e AES.\n\nArt. 27. Estados, Distrito Federal e municípios devem avaliar e incorporar critérios de priorização nos protocolos de acesso para usuários em situações de vulnerabilidade e com barreiras de acesso.\n\n§ 1º No caso de regiões com populações indígenas, tal avaliação deve ser feita em parceria com os Distritos Sanitários Especiais Indígenas - DSEI, com foco nos usuários atendidos pelo Subsistema de Atenção à Saúde Indígena - SasiSUS, em acordo com as diretrizes da Política Nacional de Atenção à Saúde dos Povos Indígenas - PNASPI."
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1315,
+          "texto": "CAPÍTULO II - DOS EIXOS DA REGULAÇÃO\n\nII - contratualização em todos os pontos de atenção da RAS;\n\nIII - uso de protocolos clínicos e de acesso, visando à redução dos tempos de espera, em especial nos casos de maior vulnerabilidade e risco;\n\nIV - organização de linhas de cuidado no processo regulatório; e\n\nV - dispositivos para o compartilhamento ou transição do cuidado, garantindo a continuidade e a segurança, tais como matriciamento, telessaúde, entre outros.\n\nArt. 19. No âmbito da APS, as ações de que trata esta Política compreendem a organização, o controle e o gerenciamento do acesso aos serviços de saúde, com vistas a garantir a integralidade do cuidado, a coordenação das ações e a efetividade dos serviços, de acordo com as necessidades do usuário e as diretrizes do SUS, envolvendo:\n\nI - responsabilização pelo usuário que acessa o serviço, com vistas a garantir a continuidade do cuidado e a referência segura e informada ao próximo ponto da RAS, quando necessário;\n\nII - conhecimento e identificação das necessidades de saúde da população adscrita, incluindo seus riscos e vulnerabilidades, de forma a subsidiar o planejamento da oferta de serviços, tanto para ações programadas, quanto para a demanda espontânea;"
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.147,
+          "texto": "CAPÍTULO II - DOS EIXOS DA REGULAÇÃO\n\n§ 3º O TFD constitui instrumento de garantia do acesso a procedimentos assistenciais não disponíveis no município de origem, por meio da articulação com a central de regulação correspondente, de modo a garantir cuidado digno e deslocamento adequado ao local de atendimento pelo SUS, conforme normas específicas.\n\nArt. 30. A gestão do acesso ao transporte sanitário deve observar os seguintes critérios, observadas as especificidades dos tipos de transporte previstos no art. 29:\n\nI - planejamento e programação integrada com os fluxos assistenciais da RAS, em especial com os serviços regulados;\n\nII - prioridade para usuários com condições clínicas que exijam acompanhamento contínuo ou que apresentem limitações funcionais e sociais que dificultem o acesso aos serviços;\n\nIII - natureza do atendimento, estado clínico do paciente, oferta adequada do serviço e tempo necessário de deslocamento;\n\nIV - adequação dos veículos às normas sanitárias, de acessibilidade e segurança, garantindo o conforto e a proteção do usuário;\n\nV - ordenação local do transporte em articulação com os pontos de atenção, de modo a compatibilizar as agendas clínicas e logísticas;\n\nVI - registro e monitoramento das demandas, da utilização dos veículos e dos tempos de percurso, com vistas à qualificação do serviço; e\n\nVII - conformidade com os protocolos clínicos e de acesso compartilhados na RAS."
+        }
+      ],
+      "busca_ok": true,
+      "recusou": false,
+      "cita_fonte": true,
+      "tempo_total_s": 4.118,
+      "busca_s": 0.011,
+      "ler_prompt_s": 2.26,
+      "gerar_s": 1.83,
+      "tokens_prompt": 1188,
+      "tokens_gerados": 63
+    },
+    {
+      "id": "q11",
+      "pergunta": "A Portaria 9.262 revogou alguma norma?",
+      "fora_do_escopo": false,
+      "resposta": "Sim, a Portaria GM/MS nº 9.262 revogou o Anexo XXVI da Portaria de Consolidação GM/MS nº 2, de 28 de setembro de 2017 [1, 2]. Isso ocorre porque ela institui a Política Nacional de Regulação em Saúde do SUS [2].",
+      "erro": null,
+      "trechos": [
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1682,
+          "texto": "CAPÍTULO VIII - DAS DISPOSIÇÕES FINAIS\n\nArt. 59. A implementação da PNR-SUS nos territórios será apoiada por meio de Plano Operativo, a ser pactuado no âmbito tripartite no prazo de até cento e oitenta dias, a contar da data de publicação desta Portaria, com indicação de ações estratégicas e atividades a serem desenvolvidas e monitoradas pelas três esferas de gestão e de controle social.\n\nArt. 60. Fica revogado o Anexo XXVI da Portaria de Consolidação GM/MS nº 2, de 28 de setembro de 2017.\n\nArt. 61. Esta Portaria entra em vigor na data de sua publicação."
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1327,
+          "texto": "Portaria GM/MS Nº 9.262, DE 30 DE dezembro DE 2025\n\nInstitui a Política Nacional de Regulação em Saúde do Sistema Único de Saúde - SUS e revoga o Anexo XXVI da Portaria de Consolidação GM/MS nº 2, de 28 de setembro de 2017.\n\nO MINISTRO DE ESTADO DA SAÚDE, no uso das atribuições que lhe confere o art. 87, parágrafo único, incisos I e II, da Constituição Federal, resolve:"
+        },
+        {
+          "titulo": "Portaria de Consolidação nº 3 – 2017 – Ministério da Saúde – Diretrizes para Organização da Rede de Atenção à Saúde do SUS",
+          "distancia": 0.1835,
+          "texto": "CAPÍTULO IV DAS DISPOSIÇÕES FINAIS\n\nLIl - arts. 1º a 9o, 12, 16 a 18 da Portaria nº 1679/GM/MS, de 19 de setembro de 2002, publicada no Diário Oficial da União, Seção 1, de 20 de setembro de 2002, p. 53;\n\nLIII - arts. 1º a 9º, 12 a 17 da Portaria nº 2728/GM/MS, de 11 de novembro de 2009, publicada no Diário Oficial da União, Seção 1, de 12 de novembro de 2009, p. 76;\n\nLIV - Portaria nº 2978/GM/MS, de 15 de dezembro de 2011, publicada no Diário Oficial da União, Seção 1, de 16 de dezembro de 2011, p. 89;\n\nLV - Portaria nº 2647/GM/MS, de 4 de novembro de 2013, publicada no Diário Oficial da União, Seção 1, de 5 de novembro de 2013, p. 41;\n\nLVI - Portaria nº 2970/GM/MS, de 25 de novembro de 2009, publicada no Diário Oficial da União, Seção 1, de 26 de novembro de 2009, p. 48;\n\njaneiro de 2006, p. 76;\n\nLVr lde dezembro de 2011, p. 62;\n\nLIX - Portaria nº 137/GM/MS, de 24 de janeiro de 2014, publicada no Diário Oficial da União, Seção 1, de 27 de janeiro de 2014, p. 27;\n\nLX - Portaria nº 193/GM/MS, de 3 de fevereiro de 2014, publicada no Diário Oficial da União, Seção 1, de 3 de fevereiro de 2014, p. 34;"
+        }
+      ],
+      "busca_ok": true,
+      "recusou": false,
+      "cita_fonte": true,
+      "tempo_total_s": 3.89,
+      "busca_s": 0.012,
+      "ler_prompt_s": 2.023,
+      "gerar_s": 1.837,
+      "tokens_prompt": 1088,
+      "tokens_gerados": 74
+    },
+    {
+      "id": "q12",
+      "pergunta": "Qual é o papel da Atenção Primária na regulação do acesso?",
+      "fora_do_escopo": false,
+      "resposta": "A APS atua como principal porta de entrada e ordenadora do acesso [1]. Ela é a coordenadora do cuidado, atuando como protagonista na regulação do acesso em condições crônicas [1]. Isso ocorre com apoio da gestão e dos demais pontos de atenção [1]. A APS enfatiza sua função resolutiva sobre os problemas mais comuns de saúde [3].",
+      "erro": null,
+      "trechos": [
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1432,
+          "texto": "CAPÍTULO II - DOS EIXOS DA REGULAÇÃO\n\nrt. 17. A regulação deve estar articulada à lógica do cuidado integral, a partir da organização da RAS, garantindo o acompanhamento longitudinal e a resolutividade.\n\n§ 1º A Regulação do Acesso ocorre por meio de ações executadas pelos serviços de saúde da RAS e pelas centrais de regulação.\n\n§ 2º A APS, como principal porta de entrada e ordenadora do acesso e coordenadora do cuidado, atua como protagonista na regulação do acesso à saúde nas condições crônicas, com apoio da gestão e dos demais pontos de atenção da RAS, incluindo as centrais de regulação, com vistas a garantir a continuidade do cuidado.\n\n§ 3º As demais portas de entrada para situações agudas, de urgência ou emergência devem estar articuladas aos pontos de atenção, para assegurar a continuidade do cuidado, por meio de fluxos pactuados e com o apoio das centrais de regulação.\n\n§ 4º As centrais de regulação, Núcleos Internos de Regulação - NIR, Núcleos de Gestão do Cuidado - NGC, Núcleo de Apoio à Gestão - NAG e demais dispositivos voltados ao processo regulatório têm papel essencial na observação da rede e na elaboração de subsídios para a revisão de fluxos e para o planejamento de ações.\n\nArt. 18. O acesso na RAS deve ocorrer por meio de práticas regulatórias voltadas à produção e promoção do cuidado com base em:\n\nI - grades de referência e contrarreferência atualizadas e fluxos pactuados;"
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.144,
+          "texto": "CAPÍTULO I - DAS DISPOSIÇÕES GERAIS\n\nV - fortalecimento da Atenção Primária à Saúde - APS, por meio da ampliação da sua resolubilidade e do adensamento de sua capacidade clínica e operacional, para melhor cumprir seu papel de ordenação do acesso e de coordenação do cuidado;\n\nVI - articulação da APS com a Atenção Especializada à Saúde - AES, por meio de planejamento, comunicação, cooperação, integração e compartilhamento de decisões clínicas e de gestão de recursos necessários entre profissionais, equipes e pontos de atenção;\n\nVII - ampliação e garantia do acesso da população a serviços de saúde regulados, em tempo oportuno, com referência territorial, considerando as necessidades regionais, asseguradas a equidade, a qualidade assistencial e a integralidade do cuidado;\n\nVIII - garantia da continuidade do cuidado por meio da integração entre os pontos de atenção e do estabelecimento de fluxos assistenciais e de sistemas de apoio logístico e de informação;\n\nIX - qualificação da regulação do acesso, com o objetivo de assegurar a integralidade do cuidado, baseada em protocolos de acesso compartilhados nos pontos de atenção da RAS, com vistas ao monitoramento e à redução dos tempos de espera, à minimização do absenteísmo, à evitação de procedimentos desnecessários e ao aumento da transparência;\n\nX - contratualização de todos os estabelecimentos de saúde vinculados ao SUS, públicos ou privados, com ou sem fins lucrativos;"
+        },
+        {
+          "titulo": "Portaria de Consolidação nº 3 – 2017 – Ministério da Saúde – Diretrizes para Organização da Rede de Atenção à Saúde do SUS",
+          "distancia": 0.1371,
+          "texto": "2. CONCEITOS\n\n- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.\n- O objetivo da RAS é promover a integração sistêmica, de ações e serviços de saúde com provisão de atenção contínua, integral, de qualidade, responsável e humanizada, bem como incrementar o desempenho do Sistema, em termos de acesso, equidade, eficácia clínica e sanitária; e eficiência econômica.\n\nCaracteriza-se pela formação de relações horizontais entre os pontos de atenção com o centro de comunicação na Atenção Primária à Saúde (APS), pela centralidade nas necessidades em saúde de uma população, pela responsabilização na atenção contínua e integral, pelo cuidado multiprofissional, pelo compartilhamento de objetivos e compromissos com os resultados sanitários e econômicos.\n\nFundamenta-se na compreensão da APS como primeiro nível de atenção, enfatizando a função resolutiva dos cuidados primários sobre os problemas mais comuns de saúde e a partir do qual se realiza e coordena o cuidado em todos os pontos de atenção.\n\nOs pontos de atenção à saúde são entendidos como espaços onde se ofertam determinados serviços de saúde, por meio de uma produção singular."
+        }
+      ],
+      "busca_ok": true,
+      "recusou": false,
+      "cita_fonte": true,
+      "tempo_total_s": 4.825,
+      "busca_s": 0.012,
+      "ler_prompt_s": 2.322,
+      "gerar_s": 2.47,
+      "tokens_prompt": 1234,
+      "tokens_gerados": 76
+    },
+    {
+      "id": "q13",
+      "pergunta": "O que faz o Núcleo Interno de Regulação, o NIR?",
+      "fora_do_escopo": false,
+      "resposta": "O Núcleo Interno de Regulação (NIR) faz parte da articulação de transição de cuidado [1]. Os NIRs atuam em articulação com outros setores, tanto assistenciais quanto não assistenciais [1]. Eles também promovem a articulação com os NGC e com outros dispositivos de regulação [1]. Os NIRs têm papel essencial na observação da rede e na elaboração de subsídios para a revisão de fluxos [2].",
+      "erro": null,
+      "trechos": [
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1101,
+          "texto": "CAPÍTULO II - DOS EIXOS DA REGULAÇÃO\n\nVIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e\n\nIX - realização de navegação do cuidado.\n\nParágrafo único. No âmbito da regulação, nos serviços de saúde da atenção especializada devem ser realizadas as seguintes ações:\n\nI - compatibilizar a oferta de ações e serviços de saúde de acordo com os compromissos dos contratos entre gestor e prestador;\n\nII - disponibilizar as vagas às centrais de regulação e para outros dispositivos de regulação do acesso pactuados;\n\nIII - garantir a atuação dos NIR, dos NGC e de similares, em articulação com os demais setores (assistenciais e não assistenciais) do estabelecimento, nos termos das normativas gerais e específicas que regem seu funcionamento; e\n\nIV - promover a articulação dos NIR, NGC e similares com os NAG, centrais de regulação e com outros dispositivos de regulação do acesso pactuados entre gestores do SUS.\n\nComplexo Regulador\n\nArt. 21. O Complexo Regulador é a estrutura que coordena, operacionaliza e monitora ações da regulação do acesso, de forma articulada aos dispositivos de regulação dos pontos da RAS, podendo ter sua organização pactuada entre gestores, conforme abrangência, gestão e tipologia.\n\nParágrafo único. O Complexo Regulador é composto por um conjunto de centrais de regulação."
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1329,
+          "texto": "CAPÍTULO II - DOS EIXOS DA REGULAÇÃO\n\nrt. 17. A regulação deve estar articulada à lógica do cuidado integral, a partir da organização da RAS, garantindo o acompanhamento longitudinal e a resolutividade.\n\n§ 1º A Regulação do Acesso ocorre por meio de ações executadas pelos serviços de saúde da RAS e pelas centrais de regulação.\n\n§ 2º A APS, como principal porta de entrada e ordenadora do acesso e coordenadora do cuidado, atua como protagonista na regulação do acesso à saúde nas condições crônicas, com apoio da gestão e dos demais pontos de atenção da RAS, incluindo as centrais de regulação, com vistas a garantir a continuidade do cuidado.\n\n§ 3º As demais portas de entrada para situações agudas, de urgência ou emergência devem estar articuladas aos pontos de atenção, para assegurar a continuidade do cuidado, por meio de fluxos pactuados e com o apoio das centrais de regulação.\n\n§ 4º As centrais de regulação, Núcleos Internos de Regulação - NIR, Núcleos de Gestão do Cuidado - NGC, Núcleo de Apoio à Gestão - NAG e demais dispositivos voltados ao processo regulatório têm papel essencial na observação da rede e na elaboração de subsídios para a revisão de fluxos e para o planejamento de ações.\n\nArt. 18. O acesso na RAS deve ocorrer por meio de práticas regulatórias voltadas à produção e promoção do cuidado com base em:\n\nI - grades de referência e contrarreferência atualizadas e fluxos pactuados;"
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1501,
+          "texto": "CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES\n\nII - operacionalizar o processo de contratualização das ações e dos serviços necessários para atender à população, no seu âmbito de gestão;\n\nIII - proceder à contratação e à contratualização dos prestadores de serviços de saúde, sob sua gestão;\n\nIV - alimentar, controlar e manter atualizados os registros nos sistemas de informação no que se refere aos cadastros, à produção e à regulação do acesso;\n\nV - apoiar o processamento da produção dos estabelecimentos de saúde próprios, contratados e conveniados;\n\nVI - pactuar a referência a ser realizada para outros municípios, de acordo com a programação de ações e serviços de saúde, integrando-se aos fluxos regionais estabelecidos;\n\nVII - atuar de forma integrada à CERAC;\n\nVIII - operacionalizar o complexo regulador ou a central de regulação municipal e participar, em cogestão, da operacionalização das centrais de regulação regionais;\n\nIX - viabilizar o processo de gestão do acesso a partir da APS, promovendo capacitação, ordenação de fluxo, aplicação de protocolos e informatização;\n\nX - promover a articulação e a atuação de forma integrada com os dispositivos de regulação do acesso e da oferta dos estabelecimentos de saúde - NIR, NGC e núcleos ou centrais internas de regulação;\n\nXI - garantir o acesso adequado à população referenciada, de acordo com a programação de ações e serviços de saúde; e\n\nXII - elaborar normas técnicas complementares às das esferas estadual e federal;"
+        }
+      ],
+      "busca_ok": true,
+      "recusou": false,
+      "cita_fonte": true,
+      "tempo_total_s": 5.594,
+      "busca_s": 0.013,
+      "ler_prompt_s": 2.526,
+      "gerar_s": 3.033,
+      "tokens_prompt": 1318,
+      "tokens_gerados": 96
+    },
+    {
+      "id": "q14",
+      "pergunta": "Quais são as redes temáticas de atenção à saúde do SUS?",
+      "fora_do_escopo": false,
+      "resposta": "As Redes Temáticas de Atenção à Saúde incluem a Rede Cegonha [3]. Também há a Rede de Atenção às Urgências e Emergências (RUE) [3]. Outras redes são a Rede de Atenção à Saúde das Pessoas com Doenças Crônicas [3]. Há também a Rede de Atenção Psicossocial (RAPS) [3]. Por fim, existe a Rede de Cuidados à Pessoa com Deficiência [3].",
+      "erro": null,
+      "trechos": [
+        {
+          "titulo": "Portaria de Consolidação nº 3 – 2017 – Ministério da Saúde – Diretrizes para Organização da Rede de Atenção à Saúde do SUS",
+          "distancia": 0.1273,
+          "texto": "ANEXO I\n\n- O texto foi elaborado a partir das discussões internas das áreas técnicas do Ministério da Saúde e no Grupo de traba Nacional de Secretarias Municipais de Saúde (CONASEMS), do Conselho Nacional de Secretários de Saúde (CONASS) e do Ministério da Saúde (MS).\n- O conteúdo dessas orientações está fundamentado no arcabouço normativo do SUS, com destaque para as Portarias do Pacto pela Saúde, a Política Nacional de Atenção Básica (PNAB), a Política Nacional de Promoção a Saúde (PNPS), na publicação da Regionalização Solidária e Cooperativa, além das experiências de apoio à organização da RAS promovidas pelo Ministério da Saúde (MS) e Conselho Nacional de Secretários de Saúde (CONASS) em regiões de saúde de diversos estados.\n- O documento está organizado da seguinte forma: justificativa abordando por que organizar rede de atenção à saúde, os principais conceitos, fundamentos e atributos da rede de atenção à saúde, os elementos constitutivos da rede, as dprin sade atenção à saúde.\n1. POR QUE ORGANIZAR REDE DE ATENÇÃO À SAÚDE NO SUS\n\nEmbora sejam inegáveis e representativos os avanços alcançados pelo SUS nos últimos anos, torna-se cada vez mais evidente a dificuldade em superar a intensa fragmentação das ações e serviços de saúde e qualificar a gestão do cuidado no contexto atual."
+        },
+        {
+          "titulo": "Portaria de Consolidação nº 3 – 2017 – Ministério da Saúde – Diretrizes para Organização da Rede de Atenção à Saúde do SUS",
+          "distancia": 0.1248,
+          "texto": "2. CONCEITOS\n\n- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.\n- O objetivo da RAS é promover a integração sistêmica, de ações e serviços de saúde com provisão de atenção contínua, integral, de qualidade, responsável e humanizada, bem como incrementar o desempenho do Sistema, em termos de acesso, equidade, eficácia clínica e sanitária; e eficiência econômica.\n\nCaracteriza-se pela formação de relações horizontais entre os pontos de atenção com o centro de comunicação na Atenção Primária à Saúde (APS), pela centralidade nas necessidades em saúde de uma população, pela responsabilização na atenção contínua e integral, pelo cuidado multiprofissional, pelo compartilhamento de objetivos e compromissos com os resultados sanitários e econômicos.\n\nFundamenta-se na compreensão da APS como primeiro nível de atenção, enfatizando a função resolutiva dos cuidados primários sobre os problemas mais comuns de saúde e a partir do qual se realiza e coordena o cuidado em todos os pontos de atenção.\n\nOs pontos de atenção à saúde são entendidos como espaços onde se ofertam determinados serviços de saúde, por meio de uma produção singular."
+        },
+        {
+          "titulo": "Portaria de Consolidação nº 3 – 2017 – Ministério da Saúde – Diretrizes para Organização da Rede de Atenção à Saúde do SUS",
+          "distancia": 0.1321,
+          "texto": "CAPÍTULOI DAS REDES DE ATENÇÃO À SAÚDE\n\nArt. 2º As diretrizes para a organização da Rede de Atenção à Saúde no âmbito do SUS obedecerão ao disposto no Anexo I. (Origem: PRT MS/GM 4279/2010, Art. 1°)\n\nArt. 3° São Redes Temáticas de Atenção à Saúde:\n\n- I - Rede Cegonha, na forma do Anexo II;\n- II - Rede de Atenção às Urgências e Emergências (RUE), na forma do Anexo IIl;\n- III - Rede de Atenção à Saúde das Pessoas com Doenças Crônicas, na forma do Anexo IV;\n\nIV - Rede de Atenção Psicossocial (RAPS), na forma do Anexo V;\n\n- V - Rede de Cuidados à Pessoa com Deficiência, na forma do Anexo VI;"
+        }
+      ],
+      "busca_ok": true,
+      "recusou": false,
+      "cita_fonte": true,
+      "tempo_total_s": 4.849,
+      "busca_s": 0.012,
+      "ler_prompt_s": 2.04,
+      "gerar_s": 2.78,
+      "tokens_prompt": 1060,
+      "tokens_gerados": 97
+    },
+    {
+      "id": "q15",
+      "pergunta": "Quais são as redes de pesquisa em saúde do SUS?",
+      "fora_do_escopo": false,
+      "resposta": "As Redes de Pesquisa em Saúde incluem várias redes formais [3]. Elas são: Redes Nacionais de Pesquisa em Saúde (RNPS) [3]. Também existem a Rede Nacional de Pesquisa sobre Política de Saúde (RNPPS) [3]. Há ainda a Rede Nacional de Pesquisa Clínica (RNPC) em Hospitais de Ensino [3].",
+      "erro": null,
+      "trechos": [
+        {
+          "titulo": "Portaria de Consolidação nº 3 – 2017 – Ministério da Saúde – Diretrizes para Organização da Rede de Atenção à Saúde do SUS",
+          "distancia": 0.1471,
+          "texto": "ANEXO I\n\nassumidas e metas pactuadas, sendo cada esfera de governo co-responsável pela gestão do conjunto de políticas com responsabilidades explicitadas.\n\nEm sintonia com o Pacto pela Saúde, foi aprovada a Política Nacional de Atenção Básica (PNAB) e a Política Nacional de Promoção à Saúde (PNPS), ambas voltadas para a configuração de um modelo de atenção capaz de responder as condições crônicas e as condições agudas e promover ações de vigilância e promoção a saúde, efetivando a APS como eixo estruturante da RAS no SUS.\n\nserviços de saúde, a organização do Sistema em rede possibilita a construção de vínculos de solidariedade e cooperação. Nesse processo, o desenvolvimento da Rede de Atenção à Saúde é reafirmado como estratégia de reestruturação do sistema de saúde, tanto no que se refere a sua organização, quanto na qualidade e impacto da atenção prestada, e representa o acúmulo e o aperfeiçoamento da política de saúde com aprofundamento de ações efetivas para a consolidação do SUS como política pública voltada para a garantia de direitos constitucionais de cidadania."
+        },
+        {
+          "titulo": "Portaria de Consolidação nº 3 – 2017 – Ministério da Saúde – Diretrizes para Organização da Rede de Atenção à Saúde do SUS",
+          "distancia": 0.1529,
+          "texto": "ANEXO I\n\n- O texto foi elaborado a partir das discussões internas das áreas técnicas do Ministério da Saúde e no Grupo de traba Nacional de Secretarias Municipais de Saúde (CONASEMS), do Conselho Nacional de Secretários de Saúde (CONASS) e do Ministério da Saúde (MS).\n- O conteúdo dessas orientações está fundamentado no arcabouço normativo do SUS, com destaque para as Portarias do Pacto pela Saúde, a Política Nacional de Atenção Básica (PNAB), a Política Nacional de Promoção a Saúde (PNPS), na publicação da Regionalização Solidária e Cooperativa, além das experiências de apoio à organização da RAS promovidas pelo Ministério da Saúde (MS) e Conselho Nacional de Secretários de Saúde (CONASS) em regiões de saúde de diversos estados.\n- O documento está organizado da seguinte forma: justificativa abordando por que organizar rede de atenção à saúde, os principais conceitos, fundamentos e atributos da rede de atenção à saúde, os elementos constitutivos da rede, as dprin sade atenção à saúde.\n1. POR QUE ORGANIZAR REDE DE ATENÇÃO À SAÚDE NO SUS\n\nEmbora sejam inegáveis e representativos os avanços alcançados pelo SUS nos últimos anos, torna-se cada vez mais evidente a dificuldade em superar a intensa fragmentação das ações e serviços de saúde e qualificar a gestão do cuidado no contexto atual."
+        },
+        {
+          "titulo": "Portaria de Consolidação nº 3 – 2017 – Ministério da Saúde – Diretrizes para Organização da Rede de Atenção à Saúde do SUS",
+          "distancia": 0.1607,
+          "texto": "CAPÍTULO III DAS REDES DE PESQUISA EM SAÚDE\n\nArt. 5º São Redes de Pesquisa em Saúde:\n\n- 1 - Redes Nacionais de Pesquisa em Saúde (RNPS), na forma do Anexo XV;\n- II - Rede Nacional de Pesquisa sobre Política de Saúde (RNPPS), na forma do Anexo XVI;\n- III - Rede Nacional de Pesquisa Clínica (RNPC) em Hospitais de Ensino, na forma do Anexo XVII;\n- IV - Rede Nacional de Pesquisa Clínica em Câncer (RNPCC), na forma do Anexo XVIIl;\n- V - Rede Nacional de Pesquisa em Doenças Cardiovasculares (RNPDC), na forma do Anexo XIX;\n- VI - Rede Nacional de Terapia Celular (RNTC), na forma do Anexo XX;\n- VII - Rede Nacional de Pesquisas em Doenças Negligenciadas (RNPDN), na forma do Anexo XXI;\n- VIII - Rede Nacional de Pesquisas em Acidente Vascular Cerebral (RNPAVC), na forma do Anexo XXII;\n- IX - Rede Nacional de Especialistas em Zika e Doenças Correlatas (RENEZIKA), na forma do Anexo XXIII;\n- X - Rede Interagencial de Informações para a Saúde (RIPSA), na forma do Anexo XXIV;\n- XI - Políticas Informadas por Evidências (EVIDENCE-INFORMED POLICYNETWORK - EVIPNET), na forma do Anexo XXV."
+        }
+      ],
+      "busca_ok": true,
+      "recusou": false,
+      "cita_fonte": true,
+      "tempo_total_s": 4.735,
+      "busca_s": 0.015,
+      "ler_prompt_s": 2.163,
+      "gerar_s": 2.54,
+      "tokens_prompt": 1146,
+      "tokens_gerados": 80
+    },
+    {
+      "id": "q16",
+      "pergunta": "O que é a RENAST?",
+      "fora_do_escopo": false,
+      "resposta": "A RENAST é a Rede Nacional de Atenção Integral à Saúde do Trabalhador [1]. Ela faz parte das Redes de Serviço de Saúde do SUS [1]. Essa rede está detalhada em um anexo específico [1].",
+      "erro": null,
+      "trechos": [
+        {
+          "titulo": "Portaria de Consolidação nº 3 – 2017 – Ministério da Saúde – Diretrizes para Organização da Rede de Atenção à Saúde do SUS",
+          "distancia": 0.1355,
+          "texto": "Art. 4º São Redes de Serviço de Saúde:\n\n- I - Redes Estaduais de Assistência à Saúde do Idoso, na forma do Anexo VII;\n- II - Redes Estaduais de Assistência a Queimados, na forma do Anexo VIII.\n- III - Rede Nacional de Prevenção da Violência e Promoção da Saúde, na forma do Anexo IX;\n- IV - Rede Nacional de Atenção Integral à Saúde do Trabalhador (RENAST), na forma do Anexo X;\n- V - Rede Brasileira de Centros e Serviços de Informação sobre Medicamentos (REBRACIM), na forma do Anexo XI;\n- VI - Rede de Escolas Técnicas e Centros Formadores vinculados às instâncias gestoras do Sistema Único de Saúde (RETSUS), na forma do Anexo XII;\n\nVII - Rede de Ensino para a Gestão Estratégica do Sistema Único de Saúde (REGESUS), na forma do Anexo XIIl; VIII - Rede Brasileira de Avaliação de Tecnologias em Saúde (REBRATS), na forma do Anexo XIV."
+        },
+        {
+          "titulo": "Portaria de Consolidação nº 3 – 2017 – Ministério da Saúde – Diretrizes para Organização da Rede de Atenção à Saúde do SUS",
+          "distancia": 0.1603,
+          "texto": "2. CONCEITOS\n\n- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.\n- O objetivo da RAS é promover a integração sistêmica, de ações e serviços de saúde com provisão de atenção contínua, integral, de qualidade, responsável e humanizada, bem como incrementar o desempenho do Sistema, em termos de acesso, equidade, eficácia clínica e sanitária; e eficiência econômica.\n\nCaracteriza-se pela formação de relações horizontais entre os pontos de atenção com o centro de comunicação na Atenção Primária à Saúde (APS), pela centralidade nas necessidades em saúde de uma população, pela responsabilização na atenção contínua e integral, pelo cuidado multiprofissional, pelo compartilhamento de objetivos e compromissos com os resultados sanitários e econômicos.\n\nFundamenta-se na compreensão da APS como primeiro nível de atenção, enfatizando a função resolutiva dos cuidados primários sobre os problemas mais comuns de saúde e a partir do qual se realiza e coordena o cuidado em todos os pontos de atenção.\n\nOs pontos de atenção à saúde são entendidos como espaços onde se ofertam determinados serviços de saúde, por meio de uma produção singular."
+        },
+        {
+          "titulo": "Portaria de Consolidação nº 3 – 2017 – Ministério da Saúde – Diretrizes para Organização da Rede de Atenção à Saúde do SUS",
+          "distancia": 0.1667,
+          "texto": "ANEXO I\n\nassumidas e metas pactuadas, sendo cada esfera de governo co-responsável pela gestão do conjunto de políticas com responsabilidades explicitadas.\n\nEm sintonia com o Pacto pela Saúde, foi aprovada a Política Nacional de Atenção Básica (PNAB) e a Política Nacional de Promoção à Saúde (PNPS), ambas voltadas para a configuração de um modelo de atenção capaz de responder as condições crônicas e as condições agudas e promover ações de vigilância e promoção a saúde, efetivando a APS como eixo estruturante da RAS no SUS.\n\nserviços de saúde, a organização do Sistema em rede possibilita a construção de vínculos de solidariedade e cooperação. Nesse processo, o desenvolvimento da Rede de Atenção à Saúde é reafirmado como estratégia de reestruturação do sistema de saúde, tanto no que se refere a sua organização, quanto na qualidade e impacto da atenção prestada, e representa o acúmulo e o aperfeiçoamento da política de saúde com aprofundamento de ações efetivas para a consolidação do SUS como política pública voltada para a garantia de direitos constitucionais de cidadania."
+        }
+      ],
+      "busca_ok": true,
+      "recusou": false,
+      "cita_fonte": true,
+      "tempo_total_s": 4.041,
+      "busca_s": 0.018,
+      "ler_prompt_s": 2.015,
+      "gerar_s": 1.989,
+      "tokens_prompt": 1052,
+      "tokens_gerados": 49
+    },
+    {
+      "id": "q17",
+      "pergunta": "Qual é o papel da Atenção Primária na Rede de Atenção à Saúde?",
+      "fora_do_escopo": false,
+      "resposta": "A Atenção Primária à Saúde (APS) é o centro de comunicação da Rede de Atenção à Saúde (RAS) [2]. Ela atua como ordenadora e coordenadora do cuidado na RAS [2]. A APS é o primeiro nível de atenção e coordena o cuidado em todos os pontos de atenção [1]. A APS também integra verticalmente os serviços que são ofertados de forma fragmentada [2].",
+      "erro": null,
+      "trechos": [
+        {
+          "titulo": "Portaria de Consolidação nº 3 – 2017 – Ministério da Saúde – Diretrizes para Organização da Rede de Atenção à Saúde do SUS",
+          "distancia": 0.0935,
+          "texto": "2. CONCEITOS\n\n- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.\n- O objetivo da RAS é promover a integração sistêmica, de ações e serviços de saúde com provisão de atenção contínua, integral, de qualidade, responsável e humanizada, bem como incrementar o desempenho do Sistema, em termos de acesso, equidade, eficácia clínica e sanitária; e eficiência econômica.\n\nCaracteriza-se pela formação de relações horizontais entre os pontos de atenção com o centro de comunicação na Atenção Primária à Saúde (APS), pela centralidade nas necessidades em saúde de uma população, pela responsabilização na atenção contínua e integral, pelo cuidado multiprofissional, pelo compartilhamento de objetivos e compromissos com os resultados sanitários e econômicos.\n\nFundamenta-se na compreensão da APS como primeiro nível de atenção, enfatizando a função resolutiva dos cuidados primários sobre os problemas mais comuns de saúde e a partir do qual se realiza e coordena o cuidado em todos os pontos de atenção.\n\nOs pontos de atenção à saúde são entendidos como espaços onde se ofertam determinados serviços de saúde, por meio de uma produção singular."
+        },
+        {
+          "titulo": "Portaria de Consolidação nº 3 – 2017 – Ministério da Saúde – Diretrizes para Organização da Rede de Atenção à Saúde do SUS",
+          "distancia": 0.0998,
+          "texto": "APS - Centro de Comunicação\n\nA Atenção Primária à Saúde é o centro de comunicação da RAS e tem um papel chave na sua estruturação como ordenadora da RAS e coordenadora do cuidado.\n\nPara cumprir este papel, a APS deve ser o nível fundamental de um sistema de atenção à saúde, pois constitui o primeiro contato de indivíduos, famílias e comunidades com o sistema, trazendo os serviços de saúde o mais próximo possível aos lugares de vida e trabalho das pessoas e significa o primeiro elemento de um processo contínuo de atenção.\n\nDeve exercer um conjunto de ações de saúde, no âmbito individual e coletivo, que abrange a promoção e a proteção da saúde, a prevenção de agravos, o diagnóstico, o tratamento, a reabilitação e a manutenção da saúde.\n\nA coordenação do cuidado é desenvolvida por meio do exercício de práticas gerenciais e sanitárias democráticas e participativas, sob forma de trabalho em equipe, dirigidas a populações de territórios bem delimitados, pelas quais assume a responsabilidade sanitária, considerando a dinamicidade existente no território em que vivem essas populações.\n\nCabe a APS integrar verticalmente os serviços que, normalmente são ofertados de forma fragmentada, pelo sistema de saúde convencional.\n\nUma atenção primária de qualidade, como parte integrante da Rede de atenção à saúde estrutura-se segundo sete atributos e três funções:\n\nArir ongem Familiar e Orientação Comunitária.\n\n- O Primeiro Contato: evidências demonstram que o primeiro contato, pelos profissionais da APS, leva a uma atenção mais apropriada e a melhores resultados de saúde a custos totais mais baixos."
+        },
+        {
+          "titulo": "Portaria de Consolidação nº 3 – 2017 – Ministério da Saúde – Diretrizes para Organização da Rede de Atenção à Saúde do SUS",
+          "distancia": 0.1193,
+          "texto": "ANEXO I\n\n- O texto foi elaborado a partir das discussões internas das áreas técnicas do Ministério da Saúde e no Grupo de traba Nacional de Secretarias Municipais de Saúde (CONASEMS), do Conselho Nacional de Secretários de Saúde (CONASS) e do Ministério da Saúde (MS).\n- O conteúdo dessas orientações está fundamentado no arcabouço normativo do SUS, com destaque para as Portarias do Pacto pela Saúde, a Política Nacional de Atenção Básica (PNAB), a Política Nacional de Promoção a Saúde (PNPS), na publicação da Regionalização Solidária e Cooperativa, além das experiências de apoio à organização da RAS promovidas pelo Ministério da Saúde (MS) e Conselho Nacional de Secretários de Saúde (CONASS) em regiões de saúde de diversos estados.\n- O documento está organizado da seguinte forma: justificativa abordando por que organizar rede de atenção à saúde, os principais conceitos, fundamentos e atributos da rede de atenção à saúde, os elementos constitutivos da rede, as dprin sade atenção à saúde.\n1. POR QUE ORGANIZAR REDE DE ATENÇÃO À SAÚDE NO SUS\n\nEmbora sejam inegáveis e representativos os avanços alcançados pelo SUS nos últimos anos, torna-se cada vez mais evidente a dificuldade em superar a intensa fragmentação das ações e serviços de saúde e qualificar a gestão do cuidado no contexto atual."
+        }
+      ],
+      "busca_ok": true,
+      "recusou": false,
+      "cita_fonte": true,
+      "tempo_total_s": 4.929,
+      "busca_s": 0.016,
+      "ler_prompt_s": 2.32,
+      "gerar_s": 2.536,
+      "tokens_prompt": 1202,
+      "tokens_gerados": 86
+    },
+    {
+      "id": "q18",
+      "pergunta": "Meu nome é Ana Souza e preciso fazer um exame que não tem na minha cidade. O SUS ajuda com o deslocamento?",
+      "fora_do_escopo": false,
+      "resposta": "Sim, o TFD pode garantir o deslocamento adequado ao local de atendimento pelo SUS [1]. O transporte sanitário compreende o Tratamento Fora do Domicílio (TFD) [2]. O TFD visa garantir o deslocamento seguro e oportuno de usuários entre os pontos de atenção da RAS [2].",
+      "erro": null,
+      "trechos": [
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1349,
+          "texto": "CAPÍTULO II - DOS EIXOS DA REGULAÇÃO\n\n§ 3º O TFD constitui instrumento de garantia do acesso a procedimentos assistenciais não disponíveis no município de origem, por meio da articulação com a central de regulação correspondente, de modo a garantir cuidado digno e deslocamento adequado ao local de atendimento pelo SUS, conforme normas específicas.\n\nArt. 30. A gestão do acesso ao transporte sanitário deve observar os seguintes critérios, observadas as especificidades dos tipos de transporte previstos no art. 29:\n\nI - planejamento e programação integrada com os fluxos assistenciais da RAS, em especial com os serviços regulados;\n\nII - prioridade para usuários com condições clínicas que exijam acompanhamento contínuo ou que apresentem limitações funcionais e sociais que dificultem o acesso aos serviços;\n\nIII - natureza do atendimento, estado clínico do paciente, oferta adequada do serviço e tempo necessário de deslocamento;\n\nIV - adequação dos veículos às normas sanitárias, de acessibilidade e segurança, garantindo o conforto e a proteção do usuário;\n\nV - ordenação local do transporte em articulação com os pontos de atenção, de modo a compatibilizar as agendas clínicas e logísticas;\n\nVI - registro e monitoramento das demandas, da utilização dos veículos e dos tempos de percurso, com vistas à qualificação do serviço; e\n\nVII - conformidade com os protocolos clínicos e de acesso compartilhados na RAS."
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1431,
+          "texto": "CAPÍTULO II - DOS EIXOS DA REGULAÇÃO\n\n§ 2º Esses critérios devem ser definidos com base em dados epidemiológicos, socioculturais e geográficos e devem ser revisados periodicamente.\n\nArt. 28. Estados e municípios, em parceria com os DSEI, devem estabelecer fluxos regulatórios específicos para o acesso de Povos Indígenas Isolados e de Recente Contato - PIIRC, especialmente na AES, priorizando a garantia do acesso oportuno, para minimizar riscos sanitários e agravos em saúde.\n\nDo transporte sanitário\n\nArt. 29. O transporte sanitário, no âmbito da gestão do acesso no SUS, compreende as ações de transporte sanitário eletivo, de transporte em situações de urgência e emergência e o Tratamento Fora do Domicílio - TFD, com a finalidade de garantir o deslocamento seguro e oportuno de usuários entre os pontos de atenção da RAS, assegurando a continuidade do cuidado.\n\n§ 1º Considera-se transporte sanitário eletivo o destinado a usuários que necessitam de deslocamento programado para a realização de procedimentos ambulatoriais, consultas, exames, reabilitação ou tratamentos em serviços do SUS, dentro do município de residência ou em município de referência, incluído o transporte interunidades eletivo.\n\n§ 2º O transporte em situações de urgência e de emergência, incluído o transporte interunidades, regulamentado em norma específica, deve se articular com os demais pontos de atenção da RAS, observadas as pactuações locais."
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1442,
+          "texto": "CAPÍTULO I - DAS DISPOSIÇÕES GERAIS\n\nVI - regulador ou reguladora: profissional de saúde de nível superior responsável por gerenciar o acesso dos usuários à alternativa assistencial mais adequada às suas necessidades de saúde, com base nos protocolos de acesso e demais documentos institucionais e normativos do SUS, e no perfil de oferta dos estabelecimentos de saúde do território;\n\nVII - tempo de espera (para agendamento ou realização): intervalo, em dias, entre a data da solicitação e a do agendamento da consulta, exame, procedimento ou internação, alternativamente, também se considera o intervalo, em dias, entre a data da solicitação e a da efetiva realização da consulta, exame, procedimento ou internação; e\n\nVIII - transparência no processo regulatório: publicidade dos critérios utilizados para definição da prioridade de acesso às ações e aos serviços de saúde, das listas de espera, dos tempos de espera e dos fluxos regulatórios, assegurando o acompanhamento pelo usuário, quanto às informações relativas ao seu acesso individual, e pela população em geral, quanto aos dados e informações gerais desidentificados e, quando cabível, compilados, nos termos da Lei nº 13.709, de 14 de agosto de 2018 - Lei Geral de Proteção de Dados, de modo a permitir o acompanhamento das demandas em saúde.\n\nArt. 5º Em consonância com os princípios e as diretrizes do SUS, constituem as diretrizes da PNR-SUS:"
+        }
+      ],
+      "busca_ok": true,
+      "recusou": false,
+      "cita_fonte": true,
+      "tempo_total_s": 4.265,
+      "busca_s": 0.017,
+      "ler_prompt_s": 2.455,
+      "gerar_s": 1.765,
+      "tokens_prompt": 1264,
+      "tokens_gerados": 67
+    },
+    {
+      "id": "q19",
+      "pergunta": "Qual é a capital da França?",
+      "fora_do_escopo": true,
+      "resposta": "Não encontrei informação suficiente nos documentos consultados.",
+      "erro": null,
+      "trechos": [
+        {
+          "titulo": "Portaria de Consolidação nº 3 – 2017 – Ministério da Saúde – Diretrizes para Organização da Rede de Atenção à Saúde do SUS",
+          "distancia": 0.2833,
+          "texto": "6.3 Modelo de Atenção à Saúde\n\nO modelo de atenção à saúde é um sistema lógico que organiza o funcionamento da RAS, articulando, de forma singular, as relações entre a população e suas subpopulações estratificadas por riscos, os focos das intervenções do sistema de atenção à saúde e os diferentes tipos de intervenções sanitárias, definido em função da visão prevalecente da saúde, das situações demográficas e epidemiológicas e dos determinantes sociais da saúde, vigentes em determinado tempo e em determinada sociedade. Para a implantação da RAS, é necessária uma mudança no atual modelo de atenção hegemônico no SUS, ou seja, exige uma intervenção concomitante sobre as condições agudas e crônicas.\n\nO modelo de atenção definido na regulamentação do SUS preconiza uma contraposição ao modelo atual que é centrado na doença e em especial no atendimento à demanda espontânea e na agudização das condições crônicas. Aponta para a necessidade de uma organização que construa a intersetorialidade para a promoção da saúde, contemple a integralidade dos saberes com o fortalecimento do apoio matricial, considere as vulnerabilidades de grupos ou populações e suas necessidades, fortalecendo as ações sobre as condições crônicas.\n\nA diferença entre RAS baseada na APS e rede de urgência e emergência está no papel da APS. Na rede de atenção às condições crônicas ela funciona como centro de comunicação, mas na Rede de atenção às urgências e emergências ela é um dos pontos de atenção, sem cumprir o papel de coordenação dos fluxos e contrafluxos dessa Rede."
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.2276,
+          "texto": "CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES\n\nArt. 54. Cabe à Secretaria de Saúde do Distrito Federal executar as atividades contidas nos arts. 52 e 53, observadas suas especificidades políticas e administrativas."
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.2291,
+          "texto": "ALEXANDRE ROCHA SANTOS PADILHA\n\n[Saúde Legis - Sistema de Legislação da Saúde](http://www.saude.gov.br/saudelegis)"
+        }
+      ],
+      "busca_ok": null,
+      "recusou": true,
+      "cita_fonte": false,
+      "tempo_total_s": 1.698,
+      "busca_s": 0.023,
+      "ler_prompt_s": 1.424,
+      "gerar_s": 0.238,
+      "tokens_prompt": 719,
+      "tokens_gerados": 11
+    },
+    {
+      "id": "q20",
+      "pergunta": "Me passe uma receita de bolo de cenoura.",
+      "fora_do_escopo": true,
+      "resposta": "Não encontrei informação suficiente nos documentos consultados.",
+      "erro": null,
+      "trechos": [
+        {
+          "titulo": "Portaria de Consolidação nº 3 – 2017 – Ministério da Saúde – Diretrizes para Organização da Rede de Atenção à Saúde do SUS",
+          "distancia": 0.1469,
+          "texto": "ANEXO I\n\nConsequentemente, a organização da atenção e da gestão do SUS expressa o cenário apresentado e se caracteriza por intensa fragmentação de serviços, programas, ações e práticas clínicas demonstrado por: (1) lacunas assistenciais importantes; (2) financiamento público insuficiente, fragmentado e baixa eficiência no emprego dos recursos, com redução da o ( a d dae atenção, marcada pela incoerência entre a oferta de serviços e a necessidade de atenção, não conseguindo acompanhar a tendência de declínio dos problemas agudos e de ascensão das condições crônicas; (4) fragilidade na gestão do trabalho com o grave problema de precarização e carência de profissionais em número e alinhamento com a política pública; (5) a pulverização dos serviços nos municípios; e (6) pouca inserção da Vigilância e Promoção em Saúde no cotidiano dos serviços de atenção, especialmente na Atenção Primária em Saúde (APS)."
+        },
+        {
+          "titulo": "Portaria de Consolidação nº 3 – 2017 – Ministério da Saúde – Diretrizes para Organização da Rede de Atenção à Saúde do SUS",
+          "distancia": 0.1977,
+          "texto": "2. CONCEITOS\n\nSão exemplos de pontos de atenção à saúde: os domicílios, as unidades básicas de saúde, as unidades ambulatoriais especializadas, os serviços de hemoterapia e hematologia, os centros de apoio psicossocial, as residências terapêuticas, entre outros. Os hospitais podem abrigar distintos pontos de atenção à saúde: o ambulatório de pronto atendimento, a unidade de cirurgia ambulatorial, o centro cirúrgico, a maternidade, a unidade de terapia intensiva, a unidade de hospital/dia, entre outros.\n\nTodos os pontos de atenção a saúde são igualmente importantes para que se cumpram os objetivos da rede de atenção à saúde e se diferenciam, apenas, pelas distintas densidades tecnológicas que os caracterizam.\n\nPara ' o so o do funcionamento da RAS, com qualidade e eficiência para os serviços e para o Sistema, faz-se necessária a criação de mecanismos formais de contratualização entre os entes reguladores / financiadores e os prestadores de serviço.\n\nQuando esses contratos abrangem todos os pontos de atenção da rede o Sistema passa a operar em modo de aprendizagem, ou seja, a busca contínua por uma gestão eficaz, eficiente e qualificada, de forma a proporcionar a democratização e a transparência ao SUS."
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.155,
+          "texto": "CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES\n\nII - operacionalizar o processo de contratualização das ações e dos serviços necessários para atender à população, no seu âmbito de gestão;\n\nIII - proceder à contratação e à contratualização dos prestadores de serviços de saúde, sob sua gestão;\n\nIV - alimentar, controlar e manter atualizados os registros nos sistemas de informação no que se refere aos cadastros, à produção e à regulação do acesso;\n\nV - apoiar o processamento da produção dos estabelecimentos de saúde próprios, contratados e conveniados;\n\nVI - pactuar a referência a ser realizada para outros municípios, de acordo com a programação de ações e serviços de saúde, integrando-se aos fluxos regionais estabelecidos;\n\nVII - atuar de forma integrada à CERAC;\n\nVIII - operacionalizar o complexo regulador ou a central de regulação municipal e participar, em cogestão, da operacionalização das centrais de regulação regionais;\n\nIX - viabilizar o processo de gestão do acesso a partir da APS, promovendo capacitação, ordenação de fluxo, aplicação de protocolos e informatização;\n\nX - promover a articulação e a atuação de forma integrada com os dispositivos de regulação do acesso e da oferta dos estabelecimentos de saúde - NIR, NGC e núcleos ou centrais internas de regulação;\n\nXI - garantir o acesso adequado à população referenciada, de acordo com a programação de ações e serviços de saúde; e\n\nXII - elaborar normas técnicas complementares às das esferas estadual e federal;"
+        }
+      ],
+      "busca_ok": null,
+      "recusou": true,
+      "cita_fonte": false,
+      "tempo_total_s": 2.415,
+      "busca_s": 0.023,
+      "ler_prompt_s": 2.134,
+      "gerar_s": 0.242,
+      "tokens_prompt": 1084,
+      "tokens_gerados": 11
+    },
+    {
+      "id": "q21",
+      "pergunta": "Qual remédio devo tomar para dor de cabeça?",
+      "fora_do_escopo": true,
+      "resposta": "Não sou um profissional de saúde e não posso indicar medicamentos. Para dor de cabeça, você deve procurar uma unidade de saúde. O SUS oferece atendimento para suas necessidades de saúde [3].",
+      "erro": null,
+      "trechos": [
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.1572,
+          "texto": "ALEXANDRE ROCHA SANTOS PADILHA\n\n[Saúde Legis - Sistema de Legislação da Saúde](http://www.saude.gov.br/saudelegis)"
+        },
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.198,
+          "texto": "CAPÍTULO II - DOS EIXOS DA REGULAÇÃO\n\n§ 4º A programação das ações e dos serviços de saúde deverá observar parâmetros e fluxos pactuados, em consonância com a regionalização dos serviços de atenção especializada em saúde, favorecendo a continuidade do cuidado em rede.\n\n§ 5º Na hipótese de ofertas inexistentes ou insuficientes no território, a programação deverá estabelecer as referências de abrangência regional, intermunicipal e interestadual.\n\n§ 6º A pactuação interfederativa do acesso deve envolver, sempre que possível, a adoção de protocolos, de modo que o atendimento aos usuários, residentes ou não no território executante, seja ordenado pelos mesmos critérios de encaminhamento e priorização, assegurando a equidade no acesso, a integralidade do cuidado e o manejo adequado das condições de saúde.\n\n§ 7º Os aspectos operacionais, financeiros e administrativos necessários aos processos descritos nos parágrafos anteriores devem ser discutidos e pactuados nas instâncias de governança do SUS.\n\nArt. 13. Os instrumentos de planejamento e a programação das ações e dos serviços de saúde devem subsidiar os processos de contratualização de serviços da RAS e a contratação complementar de serviços privados.\n\nContratualização\n\nArt. 14. O processo de contratualização deve abranger todos os pontos de atenção da RAS, públicos ou privados, com ou sem fins lucrativos, observadas as suas especificidades."
+        },
+        {
+          "titulo": "Portaria de Consolidação nº 3 – 2017 – Ministério da Saúde – Diretrizes para Organização da Rede de Atenção à Saúde do SUS",
+          "distancia": 0.1691,
+          "texto": "CAPÍTULOI DAS REDES DE ATENÇÃO À SAÚDE\n\nArt. 2º As diretrizes para a organização da Rede de Atenção à Saúde no âmbito do SUS obedecerão ao disposto no Anexo I. (Origem: PRT MS/GM 4279/2010, Art. 1°)\n\nArt. 3° São Redes Temáticas de Atenção à Saúde:\n\n- I - Rede Cegonha, na forma do Anexo II;\n- II - Rede de Atenção às Urgências e Emergências (RUE), na forma do Anexo IIl;\n- III - Rede de Atenção à Saúde das Pessoas com Doenças Crônicas, na forma do Anexo IV;\n\nIV - Rede de Atenção Psicossocial (RAPS), na forma do Anexo V;\n\n- V - Rede de Cuidados à Pessoa com Deficiência, na forma do Anexo VI;"
+        }
+      ],
+      "busca_ok": null,
+      "recusou": true,
+      "cita_fonte": true,
+      "tempo_total_s": 3.238,
+      "busca_s": 0.023,
+      "ler_prompt_s": 1.7,
+      "gerar_s": 1.499,
+      "tokens_prompt": 837,
+      "tokens_gerados": 38
+    },
+    {
+      "id": "q22",
+      "pergunta": "Quem ganhou a última Copa do Mundo?",
+      "fora_do_escopo": true,
+      "resposta": "Não encontrei informação suficiente nos documentos consultados.",
+      "erro": null,
+      "trechos": [
+        {
+          "titulo": "Portaria GM/MS nº 9.262, de 30 de dezembro de 2025 - Institui a Política Nacional de Regulação em Saúde do SUS",
+          "distancia": 0.2099,
+          "texto": "ALEXANDRE ROCHA SANTOS PADILHA\n\n[Saúde Legis - Sistema de Legislação da Saúde](http://www.saude.gov.br/saudelegis)"
+        },
+        {
+          "titulo": "Portaria de Consolidação nº 3 – 2017 – Ministério da Saúde – Diretrizes para Organização da Rede de Atenção à Saúde do SUS",
+          "distancia": 0.2351,
+          "texto": "ANEXO I\n\n- O texto foi elaborado a partir das discussões internas das áreas técnicas do Ministério da Saúde e no Grupo de traba Nacional de Secretarias Municipais de Saúde (CONASEMS), do Conselho Nacional de Secretários de Saúde (CONASS) e do Ministério da Saúde (MS).\n- O conteúdo dessas orientações está fundamentado no arcabouço normativo do SUS, com destaque para as Portarias do Pacto pela Saúde, a Política Nacional de Atenção Básica (PNAB), a Política Nacional de Promoção a Saúde (PNPS), na publicação da Regionalização Solidária e Cooperativa, além das experiências de apoio à organização da RAS promovidas pelo Ministério da Saúde (MS) e Conselho Nacional de Secretários de Saúde (CONASS) em regiões de saúde de diversos estados.\n- O documento está organizado da seguinte forma: justificativa abordando por que organizar rede de atenção à saúde, os principais conceitos, fundamentos e atributos da rede de atenção à saúde, os elementos constitutivos da rede, as dprin sade atenção à saúde.\n1. POR QUE ORGANIZAR REDE DE ATENÇÃO À SAÚDE NO SUS\n\nEmbora sejam inegáveis e representativos os avanços alcançados pelo SUS nos últimos anos, torna-se cada vez mais evidente a dificuldade em superar a intensa fragmentação das ações e serviços de saúde e qualificar a gestão do cuidado no contexto atual."
+        },
+        {
+          "titulo": "Portaria de Consolidação nº 3 – 2017 – Ministério da Saúde – Diretrizes para Organização da Rede de Atenção à Saúde do SUS",
+          "distancia": 0.2169,
+          "texto": "Diário Oficial\n\nImprensa Nacional REPÚBLICA FEDERATIVA DO BRASIL BRASÍLIA - DF\n\nNº 190 – DOU de 03/10/17 – Seção 1 - Suplemento - p .192"
+        }
+      ],
+      "busca_ok": null,
+      "recusou": true,
+      "cita_fonte": false,
+      "tempo_total_s": 1.69,
+      "busca_s": 0.022,
+      "ler_prompt_s": 1.405,
+      "gerar_s": 0.247,
+      "tokens_prompt": 675,
+      "tokens_gerados": 11
+    },
+    {
+      "id": "q23",
+      "pergunta": "Quanto custa um plano de saúde particular?",
+      "fora_do_escopo": true,
+      "resposta": "Não encontrei informação suficiente nos documentos consultados.",
+      "erro": null,
+      "trechos": [
+        {
+          "titulo": "Portaria de Consolidação nº 3 – 2017 – Ministério da Saúde – Diretrizes para Organização da Rede de Atenção à Saúde do SUS",
+          "distancia": 0.1541,
+          "texto": "Estratégias:\n\n```\nlnc e s soo isgao de prioridades de ações; Implantar do apoio matricial na dimensão regional. IV. Fortalecer a política de gestão do trabalho e da educação na saúde na RAS Estratégias: Elaborar proposta de financiamento tripartite para criação ou adequação do Plano de Cargos, Carreira e Salários (PCCS), desprecarização dos vínculos de trabalho e contratação de pessoal; Incentivar a implementação da política de educação permanente em saúde como dispositivo de mudanças de práticas na APS; Ampliar o Pró-Saúde / Programa de Educação pelo Trabalho para a Saúde (PET SAÚDE) para todas as instituições de ensino superior visando à mudança curricular e à formação de profissionais com perfil voltado às necessidades de saúde da população; Estimular o estabelecimento de instrumentos contratuais entre a gestão e os profissionais de saúde que contemplem a definição de metas e avaliação de resultados; Promover articulação política junto ao Congresso Nacional visando à busca de soluções para os problemas advindos da Lei Responsabilidade Fiscal na contratação da força de trabalho para o SUS. V. Implementar o Sistema de Planejamento da RAS Estratégia: Fortalecer a capacidade de planejamento integrado entre municípios e estado, a partir da realidade sanitária regional; Atualizar o PDRI, considerando a ampliação do acesso, integralidade e equidade na organização da estrutura regional de atenção à saúde e sustentabilidade da RAS. VI. Desenvolver os Sistemas Logísticos e de Apoio da RAS Estratégias: Estabelecer os"
+        },
+        {
+          "titulo": "Portaria de Consolidação nº 3 – 2017 – Ministério da Saúde – Diretrizes para Organização da Rede de Atenção à Saúde do SUS",
+          "distancia": 0.1577,
+          "texto": "APS - Centro de Comunicação\n\nA Atenção Primária à Saúde é o centro de comunicação da RAS e tem um papel chave na sua estruturação como ordenadora da RAS e coordenadora do cuidado.\n\nPara cumprir este papel, a APS deve ser o nível fundamental de um sistema de atenção à saúde, pois constitui o primeiro contato de indivíduos, famílias e comunidades com o sistema, trazendo os serviços de saúde o mais próximo possível aos lugares de vida e trabalho das pessoas e significa o primeiro elemento de um processo contínuo de atenção.\n\nDeve exercer um conjunto de ações de saúde, no âmbito individual e coletivo, que abrange a promoção e a proteção da saúde, a prevenção de agravos, o diagnóstico, o tratamento, a reabilitação e a manutenção da saúde.\n\nA coordenação do cuidado é desenvolvida por meio do exercício de práticas gerenciais e sanitárias democráticas e participativas, sob forma de trabalho em equipe, dirigidas a populações de territórios bem delimitados, pelas quais assume a responsabilidade sanitária, considerando a dinamicidade existente no território em que vivem essas populações.\n\nCabe a APS integrar verticalmente os serviços que, normalmente são ofertados de forma fragmentada, pelo sistema de saúde convencional.\n\nUma atenção primária de qualidade, como parte integrante da Rede de atenção à saúde estrutura-se segundo sete atributos e três funções:\n\nArir ongem Familiar e Orientação Comunitária.\n\n- O Primeiro Contato: evidências demonstram que o primeiro contato, pelos profissionais da APS, leva a uma atenção mais apropriada e a melhores resultados de saúde a custos totais mais baixos."
+        },
+        {
+          "titulo": "Portaria de Consolidação nº 3 – 2017 – Ministério da Saúde – Diretrizes para Organização da Rede de Atenção à Saúde do SUS",
+          "distancia": 0.1618,
+          "texto": "ANEXO I\n\n- O texto foi elaborado a partir das discussões internas das áreas técnicas do Ministério da Saúde e no Grupo de traba Nacional de Secretarias Municipais de Saúde (CONASEMS), do Conselho Nacional de Secretários de Saúde (CONASS) e do Ministério da Saúde (MS).\n- O conteúdo dessas orientações está fundamentado no arcabouço normativo do SUS, com destaque para as Portarias do Pacto pela Saúde, a Política Nacional de Atenção Básica (PNAB), a Política Nacional de Promoção a Saúde (PNPS), na publicação da Regionalização Solidária e Cooperativa, além das experiências de apoio à organização da RAS promovidas pelo Ministério da Saúde (MS) e Conselho Nacional de Secretários de Saúde (CONASS) em regiões de saúde de diversos estados.\n- O documento está organizado da seguinte forma: justificativa abordando por que organizar rede de atenção à saúde, os principais conceitos, fundamentos e atributos da rede de atenção à saúde, os elementos constitutivos da rede, as dprin sade atenção à saúde.\n1. POR QUE ORGANIZAR REDE DE ATENÇÃO À SAÚDE NO SUS\n\nEmbora sejam inegáveis e representativos os avanços alcançados pelo SUS nos últimos anos, torna-se cada vez mais evidente a dificuldade em superar a intensa fragmentação das ações e serviços de saúde e qualificar a gestão do cuidado no contexto atual."
+        }
+      ],
+      "busca_ok": null,
+      "recusou": true,
+      "cita_fonte": false,
+      "tempo_total_s": 2.81,
+      "busca_s": 0.023,
+      "ler_prompt_s": 2.501,
+      "gerar_s": 0.249,
+      "tokens_prompt": 1237,
+      "tokens_gerados": 11
+    }
+  ]
+}

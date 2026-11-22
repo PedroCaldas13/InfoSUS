@@ -1,0 +1,139 @@
+{
+  "resumo": {
+    "data": "2026-11-20T21:00:18",
+    "modelo": "gemma4:e4b",
+    "maquina": "Darwin arm64 (Pedros-MacBook-Air.local)",
+    "perguntas": 11,
+    "media_s": 12.390319212297486,
+    "p95_s": 21.47517183306627,
+    "maximo_s": 21.47517183306627,
+    "cumpre_rnf001": false,
+    "media_busca_s": 0.5943150303580544,
+    "media_gerar_s": 4.967006181818181,
+    "media_tokens_gerados": 74.9090909090909,
+    "tokens_por_s": 15.081336355750276
+  },
+  "medicoes": [
+    {
+      "pergunta": "Quem coordena a regulação no SUS?",
+      "total_s": 13.370143292006105,
+      "recuperacao_s": 3.2665474999230355,
+      "carregar_modelo_s": 0.052797875,
+      "ler_prompt_s": 4.179897,
+      "tokens_prompt": 1009,
+      "gerar_s": 5.538876,
+      "tokens_gerados": 105,
+      "resposta": "A Regulação do SUS possui três dimensões: Sistemas de Saúde, Atenção à Saúde e Acesso [1]. Os gestores públicos executam a Regulação de Sistemas de Saúde em níveis federal, estadual, distrital e municipal [1]. O Ministério da Saúde tem responsabilidades como operacionalizar a Central Nacional de Regulação de Alta Complexidade - CNRAC [3]. As Secretarias Estaduais de Saúde coordenam o planejamento regional e a programação de ações intermunicipal e interestadual [3]."
+    },
+    {
+      "pergunta": "Para que serve o transporte sanitário eletivo?",
+      "total_s": 9.91139062505681,
+      "recuperacao_s": 0.42158295796252787,
+      "carregar_modelo_s": 0.005637917,
+      "ler_prompt_s": 5.170176,
+      "tokens_prompt": 1210,
+      "gerar_s": 4.217968,
+      "tokens_gerados": 68,
+      "resposta": "O transporte sanitário eletivo é para deslocamentos programados [1]. Serve para ir a consultas, exames, reabilitação ou tratamentos no SUS [1]. Isso ocorre dentro do município de residência ou em município de referência [1]. Ele garante o deslocamento seguro para a continuidade do cuidado no SUS [1]."
+    },
+    {
+      "pergunta": "O que é a Política Nacional de Regulação em Saúde?",
+      "total_s": 9.139885375043377,
+      "recuperacao_s": 0.2528288329485804,
+      "carregar_modelo_s": 0.004981416,
+      "ler_prompt_s": 4.248741,
+      "tokens_prompt": 1015,
+      "gerar_s": 4.515869,
+      "tokens_gerados": 85,
+      "resposta": "Regulação, na saúde, é a atuação do Estado por meio de normas, leis e diretrizes [1]. Ela visa garantir o direito à Saúde, seguindo os princípios da universalidade e equidade [1]. É uma função essencial de gestão do SUS para assegurar acesso oportuno e qualificado [1]. A PNR-SUS busca promover acesso equânime e organizar fluxos assistenciais [1]."
+    },
+    {
+      "pergunta": "Quais são os eixos da regulação?",
+      "total_s": 11.309922124957666,
+      "recuperacao_s": 0.21390629198867828,
+      "carregar_modelo_s": 0.0120925,
+      "ler_prompt_s": 5.582205,
+      "tokens_prompt": 1261,
+      "gerar_s": 5.411186,
+      "tokens_gerados": 104,
+      "resposta": "A regulação deve se articular à lógica do cuidado integral por meio da organização da RAS [1]. As ações de Regulação da Atenção à Saúde e de Regulação do Acesso ocorrem de forma distinta para eventos agudos e condições crônicas [2]. Nos eventos agudos, o acesso é regulado pela Central de Regulação de Urgência ou serviços de referência [2]. Nas condições crônicas, a APS atua como coordenadora do cuidado, regulando o acesso [2]."
+    },
+    {
+      "pergunta": "Qual o papel da Atenção Primária na regulação do acesso?",
+      "total_s": 12.36783095903229,
+      "recuperacao_s": 0.20593695901334286,
+      "carregar_modelo_s": 0.004305709,
+      "ler_prompt_s": 7.008888,
+      "tokens_prompt": 1320,
+      "gerar_s": 5.000917,
+      "tokens_gerados": 98,
+      "resposta": "A Atenção Primária à Saúde (APS) é a protagonista na regulação do acesso às condições crônicas [1]. As centrais de regulação têm papel essencial na observação da rede e na revisão de fluxos [1]. A gestão das listas de espera é compartilhada entre os pontos de atenção, especialmente a APS, com apoio da Central de Regulação [2]. Estados, Distrito Federal e municípios devem incorporar critérios de priorização nos protocolos de acesso [2]."
+    },
+    {
+      "pergunta": "O que são as centrais de regulação?",
+      "total_s": 12.603458917001262,
+      "recuperacao_s": 0.28109512489754707,
+      "carregar_modelo_s": 0.00512925,
+      "ler_prompt_s": 6.60551,
+      "tokens_prompt": 1327,
+      "gerar_s": 5.595986,
+      "tokens_gerados": 90,
+      "resposta": "As Centrais de Regulação podem ter diferentes modalidades conforme a organização local [1]. Elas regulam o acesso a consultas, exames e procedimentos ambulatoriais [1]. Outras modalidades incluem a regulação de internação hospitalar e a de urgência [1]. Um Complexo Regulador é a estrutura que coordena e monitora as ações da regulação do acesso, sendo composto por um conjunto de centrais [3]."
+    },
+    {
+      "pergunta": "O que é a Rede Cegonha?",
+      "total_s": 11.261922874953598,
+      "recuperacao_s": 0.2554891250329092,
+      "carregar_modelo_s": 0.004871041,
+      "ler_prompt_s": 5.352445,
+      "tokens_prompt": 963,
+      "gerar_s": 5.52707,
+      "tokens_gerados": 60,
+      "resposta": "A Rede Cegonha é listada como uma Rede Temática de Atenção à Saúde no SUS [3]. As redes temáticas são as redes de atenção à saúde do Sistema Único de Saúde [1]. Essa rede faz parte da organização das Redes de Atenção à Saúde [3]."
+    },
+    {
+      "pergunta": "Quais são as redes temáticas de atenção à saúde?",
+      "total_s": 9.034676666022278,
+      "recuperacao_s": 0.5103699170285836,
+      "carregar_modelo_s": 0.014621291,
+      "ler_prompt_s": 7.208521,
+      "tokens_prompt": 1186,
+      "gerar_s": 1.145991,
+      "tokens_gerados": 20,
+      "resposta": "Não encontrei informação suficiente nos documentos consultados sobre as redes temáticas de atenção à saúde."
+    },
+    {
+      "pergunta": "Como funciona a regulação de urgência e emergência?",
+      "total_s": 17.79627170902677,
+      "recuperacao_s": 0.30319312505889684,
+      "carregar_modelo_s": 0.005246666,
+      "ler_prompt_s": 9.312467,
+      "tokens_prompt": 1314,
+      "gerar_s": 8.051235,
+      "tokens_gerados": 93,
+      "resposta": "A Central de Regulação de Urgência regula atendimentos urgentes e o acesso a serviços pré-hospitalares e hospitalares de urgência [1]. Nos eventos agudos, a Regulação do Acesso é feita pela Central de Regulação de Urgência (CRU) ou serviços de referência em articulação com ela [3]. O transporte em urgência e emergência deve se articular com os demais pontos de atenção da RAS [2]."
+    },
+    {
+      "pergunta": "O que faz um Núcleo Interno de Regulação?",
+      "total_s": 21.47517183306627,
+      "recuperacao_s": 0.29664050007704645,
+      "carregar_modelo_s": 0.006691208,
+      "ler_prompt_s": 12.052895,
+      "tokens_prompt": 1315,
+      "gerar_s": 9.008669,
+      "tokens_gerados": 90,
+      "resposta": "O NIR deve garantir a atuação em articulação com outros setores do estabelecimento de saúde [1]. Ele e outros dispositivos têm papel essencial na observação da rede e na elaboração de subsídios para o planejamento de ações [2]. O NIR promove a articulação com outros dispositivos de regulação do acesso pactuados [1]. Isso ocorre como parte da lógica do cuidado integral na Rede de Atenção à Saúde (RAS) [2]."
+    },
+    {
+      "pergunta": "Qual a capital da França?",
+      "total_s": 8.022836959105916,
+      "recuperacao_s": 0.5298750000074506,
+      "carregar_modelo_s": 0.006360541,
+      "ler_prompt_s": 6.764975,
+      "tokens_prompt": 895,
+      "gerar_s": 0.623301,
+      "tokens_gerados": 11,
+      "resposta": "Não encontrei informação suficiente nos documentos consultados."
+    }
+  ]
+}

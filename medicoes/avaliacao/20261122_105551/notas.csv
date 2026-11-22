@@ -1,0 +1,1275 @@
+﻿id;modelo;k;pergunta;fora_do_escopo;resposta_esperada;fonte_esperada;resposta;trechos_recuperados;busca_ok;recusou;cita_fonte;tempo_total_s;nota_fidelidade;nota_correcao;observacao
+q01;gemma4:e2b;3;Para que serve o transporte sanitário eletivo?;não;Deslocamento programado de usuários para consultas, exames, procedimentos ambulatoriais, reabilitação ou tratamentos no SUS.;Portaria 9.262/2025, art. 29, § 1º;O transporte sanitário eletivo visa garantir o deslocamento programado de usuários [1]. Isso inclui viagens para procedimentos ambulatoriais, consultas, exames, reabilitação ou tratamentos em serviços do SUS [1]. O transporte eletivo pode ser interunidades também [1].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 2º Esses critérios devem ser definidos com base em dados epidemiológicos, socioculturais e geográficos e devem ser revisados periodicamente.
+
+Art. 28. Estados e municípios, em parceria com os DSEI, devem estabelecer fluxos regulatórios específicos para o acess || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+Art. 31. A utilização do transporte sanitário deve ser integrada ao processo regulatório local e regional e constar dos planos municipais, regionais ou estaduais de saúde, observadas as pactuações locais correspondentes, com definição de responsabilidades, crité || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 3º O TFD constitui instrumento de garantia do acesso a procedimentos assistenciais não disponíveis no município de origem, por meio da articulação com a central de regulação correspondente, de modo a garantir cuidado digno e deslocamento adequado ao local de a";sim;não;sim;4,827;;;
+q02;gemma4:e2b;3;O que é o TFD, o Tratamento Fora do Domicílio?;não;Instrumento que garante acesso a procedimentos não disponíveis no município de origem, articulado com a central de regulação.;Portaria 9.262/2025, art. 29, § 3º;O TFD é um instrumento para garantir o acesso a procedimentos assistenciais não disponíveis no município de origem [1]. Ele envolve a articulação com a central de regulação para garantir cuidado e deslocamento adequado [1]. O transporte sanitário inclui o TFD para garantir o deslocamento seguro e oportuno entre pontos de atenção da RAS [3].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 3º O TFD constitui instrumento de garantia do acesso a procedimentos assistenciais não disponíveis no município de origem, por meio da articulação com a central de regulação correspondente, de modo a garantir cuidado digno e deslocamento adequado ao local de a || [2] 6.3 Modelo de Atenção à Saúde
+
+Um dos problemas contemporâneos centrais da crise dos modelos de atenção à saúde consiste no enfrentamento das condições crônicas na mesma lógica das condições agudas, ou seja, por meio de tecnologias destinadas a responder aos momentos agudos dos agravos - normalmente || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 2º Esses critérios devem ser definidos com base em dados epidemiológicos, socioculturais e geográficos e devem ser revisados periodicamente.
+
+Art. 28. Estados e municípios, em parceria com os DSEI, devem estabelecer fluxos regulatórios específicos para o acess";sim;não;sim;4,751;;;
+q03;gemma4:e2b;3;Em quais dimensões a regulação do SUS está organizada?;não;Três: Regulação de Sistemas de Saúde, Regulação da Atenção à Saúde e Regulação do Acesso.;Portaria 9.262/2025, art. 6º;A Regulação do SUS está organizada em três dimensões integradas [1]. Estas são: Regulação de Sistemas de Saúde, Regulação da Atenção à Saúde e Regulação do Acesso às ações e serviços de saúde [1]. A Regulação de Sistemas de Saúde abrange ações em todos os níveis do SUS [1].;"[1] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+XVII - produção de pesquisas e de evidências para o conhecimento e a gestão de soluções destinadas à ampliação do acesso, da qualidade e da eficiência, com promoção de fóruns participativos de discussão e de espaços de educação permanente sobre regulação em saúde || [2] CAPÍTULO VI - DO MONITORAMENTO E AVALIAÇÃO
+
+Art. 55. O monitoramento e a avaliação da PNR-SUS constituem instrumentos fundamentais de governança interfederativa e de corresponsabilidade dos entes federativos, com o objetivo de assegurar a efetividade, a equidade e a transparência dos processos regul || [3] ANEXO I
+
+Experiências têm demonstrado que a organização da RAS tendo a APS como coordenadora do cuidado e ordenadora da rede, se apresenta como um mecanismo de superação da fragmentação sistêmica; são mais eficazes, tanto em termos de organização interna (alocação de recursos, coordenação clínica, e";sim;não;sim;4,42;;;
+q04;gemma4:e2b;3;Que tipos de central de regulação existem?;não;Ambulatorial, de Internação Hospitalar e de Urgência.;Portaria 9.262/2025, art. 23;Existem diferentes modalidades de Central de Regulação conforme a organização local [1]. As modalidades incluem a Central de Regulação Ambulatorial, de Internação Hospitalar e de Urgência [1]. O Complexo Regulador é a estrutura que coordena e operacionaliza as ações da regulação [2]. As Centrais de Regulação têm atribuições como análise de informações e gestão de listas de espera [3].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 2º No âmbito da Assistência de Alta Complexidade, a Central Nacional de Regulação de Alta Complexidade - CNRAC tem como finalidade intermediar a referência interestadual de pacientes que necessitam desse tipo de atendimento, em caráter eletivo, nas circunstânc || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+VIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e
+
+IX - realização de navegação do cuidado.
+
+Pará || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+III - processos e fluxos de articulação com os NIR, NGC, NAG e demais estruturas relacionadas à regulação e à gestão do cuidado no âmbito dos estabelecimentos de saúde; e
+
+IV - protocolos de acesso e fluxos assistenciais pactuados.
+
+Art. 25. São atribuições da C";sim;não;sim;5,347;;;
+q05;gemma4:e2b;3;O que é o Complexo Regulador?;não;"Estrutura que coordena, operacionaliza e monitora a regulação do acesso; é composto por um conjunto de centrais de regulação.";Portaria 9.262/2025, art. 21;O Complexo Regulador é a estrutura que coordena, operacionaliza e monitora ações da regulação do acesso [2]. Ele faz isso de forma articulada com os dispositivos de regulação dos pontos da RAS [2]. O Complexo Regulador pode ter sua organização pactuada entre gestores [2]. Ele é composto por um conjunto de centrais de regulação [2].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+VIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e
+
+IX - realização de navegação do cuidado.
+
+Pará || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 2º No âmbito da Assistência de Alta Complexidade, a Central Nacional de Regulação de Alta Complexidade - CNRAC tem como finalidade intermediar a referência interestadual de pacientes que necessitam desse tipo de atendimento, em caráter eletivo, nas circunstânc || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+rt. 17. A regulação deve estar articulada à lógica do cuidado integral, a partir da organização da RAS, garantindo o acompanhamento longitudinal e a resolutividade.
+
+§ 1º A Regulação do Acesso ocorre por meio de ações executadas pelos serviços de saúde da RAS e ";sim;não;sim;4,975;;;
+q06;gemma4:e2b;3;Quem faz parte da governança da regulação no SUS?;não;"A CIT, as CIBs e as Comissões Intergestores Regionais (CIR); o Comitê Executivo de Governança da RAS assessora.";Portaria 9.262/2025, art. 48;A governança da regulação no SUS é um conjunto de instâncias, normas e processos para coordenar e avaliar as ações de regulação [1]. A estrutura de governança inclui a Comissão Intergestores Tripartite (CIT), as CIBs e as Comissões Intergestores Regionais (CIR) [1]. O Complexo Regulador coordena e monitora ações de regulação [2].;"[1] CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES
+
+Art. 47. A governança da regulação no SUS consiste no conjunto de instâncias, normas, processos e mecanismos institucionais voltados à coordenação, pactuação, monitoramento e avaliação das ações de regulação da atenção à saúde, de modo a assegurar a ef || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+VIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e
+
+IX - realização de navegação do cuidado.
+
+Pará || [3] Sistema de Governança
+
+A governança é definida pela Organização das Nações Unidas como o exercício da autoridade política, econômica e administrativa para gerir os negócios do Estado. Constitui-se de complexos mecanismos, processos, relações e instituições ares res suas diferenças (RONDINELLI, 2006)";sim;não;sim;5,123;;;
+q07;gemma4:e2b;3;Como a regulação em saúde é financiada?;não;De forma tripartite (União, estados e municípios), após pactuação, com regulamentação complementar.;Portaria 9.262/2025, arts. 57 e 58;O planejamento e financiamento do SUS fazem parte das ações que abrangem a Regulação de Sistemas de Saúde [1]. O Ministério da Saúde deve cooperar tecnicamente e financeiramente para a qualificação das ações de regulação [2]. O financiamento das centrais de regulação e dispositivos de Regulação do Acesso é feito conforme pactuações estabelecidas [2].;"[1] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+XVII - produção de pesquisas e de evidências para o conhecimento e a gestão de soluções destinadas à ampliação do acesso, da qualidade e da eficiência, com promoção de fóruns participativos de discussão e de espaços de educação permanente sobre regulação em saúde || [2] CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES
+
+X - financiar as centrais de regulação e demais dispositivos de Regulação do Acesso nos pontos de atenção, conforme pactuações estabelecidas.
+
+Art. 51. Cabe ao Ministério da Saúde:
+
+I - cooperar técnica e financeiramente com os estados, os municípios e || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+Art. 22. A Central de Regulação pode ter abrangência, gestão e funcionamento:
+
+I - estadual: sob gestão da Secretaria de Estado da Saúde - SES, que regula o acesso às unidades de saúde sob gestão estadual ou municipal, localizadas no próprio estado, mediante pac";não;não;sim;5,397;;;
+q08;gemma4:e2b;3;Qual é o prazo para pactuar o Plano Operativo da Política Nacional de Regulação?;não;Até 180 dias a partir da publicação da portaria, no âmbito tripartite.;Portaria 9.262/2025, art. 59;Não encontrei informação suficiente nos documentos consultados.;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+rt. 17. A regulação deve estar articulada à lógica do cuidado integral, a partir da organização da RAS, garantindo o acompanhamento longitudinal e a resolutividade.
+
+§ 1º A Regulação do Acesso ocorre por meio de ações executadas pelos serviços de saúde da RAS e  || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+VIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e
+
+IX - realização de navegação do cuidado.
+
+Pará || [3] ANEXO I
+
+assumidas e metas pactuadas, sendo cada esfera de governo co-responsável pela gestão do conjunto de políticas com responsabilidades explicitadas.
+
+Em sintonia com o Pacto pela Saúde, foi aprovada a Política Nacional de Atenção Básica (PNAB) e a Política Nacional de Promoção à Saúde (PNPS), ";não;sim;não;2,707;;;
+q09;gemma4:e2b;3;Onde consigo acompanhar informações sobre a minha regulação ou fila de espera?;não;"Os processos devem ser públicos; além de locais físicos, em sites e aplicativos como o Meu SUS Digital.";Portaria 9.262/2025, arts. 38 e 39;A Central de Regulação tem a atribuição de analisar informações sobre listas e tempos de espera [2]. Os processos de regulação do acesso devem ser publicizados para permitir o acompanhamento pelo usuário [3]. As informações devem estar preferencialmente em sites ou aplicativos como o Meu SUS Digital [3].;"[1] CAPÍTULO III - DA GESTÃO DA INFORMAÇÃO, COMUNICAÇÃO, TRANSPARÊNCIA E SAÚDE DIGITAL
+
+Parágrafo único. O sistema adotado deverá contemplar, no mínimo, o conjunto de dados estabelecido na versão vigente do Modelo de Informação da Regulação Assistencial - MIRA, de forma a permitir a interoperabilidade d || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+III - processos e fluxos de articulação com os NIR, NGC, NAG e demais estruturas relacionadas à regulação e à gestão do cuidado no âmbito dos estabelecimentos de saúde; e
+
+IV - protocolos de acesso e fluxos assistenciais pactuados.
+
+Art. 25. São atribuições da C || [3] CAPÍTULO III - DA GESTÃO DA INFORMAÇÃO, COMUNICAÇÃO, TRANSPARÊNCIA E SAÚDE DIGITAL
+
+Art. 38. Os processos envolvidos na regulação do acesso devem ser publicizados pelos entes federativos, de modo a permitir o acompanhamento pelo usuário, quanto à sua situação individual e pelo controle social na saú";sim;não;sim;4,82;;;
+q10;gemma4:e2b;3;Pessoas em situação de vulnerabilidade têm prioridade no acesso?;não;Estados, DF e municípios devem incorporar critérios de priorização nos protocolos de acesso para usuários vulneráveis ou com barreiras de acesso.;Portaria 9.262/2025, art. 27;Sim, os estados, Distrito Federal e municípios devem avaliar e incorporar critérios de priorização para usuários em situações de vulnerabilidade [1]. A gestão das listas de espera deve usar critérios de prioridade por risco, tempo de espera e vulnerabilidade [1]. Os protocolos de acesso devem visar a redução de tempos de espera, especialmente em casos de maior vulnerabilidade e risco [2].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+Art. 26. A gestão das listas de espera deve ser permanente e ser realizada de forma compartilhada entre os pontos de atenção da RAS, especialmente da APS, com apoio da Central de Regulação, contemplando as seguintes ações:
+
+I - utilização de critérios de priorid || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+II - contratualização em todos os pontos de atenção da RAS;
+
+III - uso de protocolos clínicos e de acesso, visando à redução dos tempos de espera, em especial nos casos de maior vulnerabilidade e risco;
+
+IV - organização de linhas de cuidado no processo regulató || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 3º O TFD constitui instrumento de garantia do acesso a procedimentos assistenciais não disponíveis no município de origem, por meio da articulação com a central de regulação correspondente, de modo a garantir cuidado digno e deslocamento adequado ao local de a";sim;não;sim;4,549;;;
+q11;gemma4:e2b;3;A Portaria 9.262 revogou alguma norma?;não;Sim, o Anexo XXVI da Portaria de Consolidação GM/MS nº 2/2017.;Portaria 9.262/2025, art. 60;A Portaria GM/MS nº 9.262 institui a Política Nacional de Regulação em Saúde do SUS [1]. Esta portaria revoga o Anexo XXVI da Portaria de Consolidação GM/MS nº 2, de 28 de setembro de 2017 [2]. O Art. 60 da Portaria nº 9.262 afirma que fica revogado o Anexo XXVI da Portaria de Consolidação GM/MS nº 2, de 28 de setembro de 2017 [2].;"[1] Portaria GM/MS Nº 9.262, DE 30 DE dezembro DE 2025
+
+Institui a Política Nacional de Regulação em Saúde do Sistema Único de Saúde - SUS e revoga o Anexo XXVI da Portaria de Consolidação GM/MS nº 2, de 28 de setembro de 2017.
+
+O MINISTRO DE ESTADO DA SAÚDE, no uso das atribuições que lhe confere o art || [2] CAPÍTULO VIII - DAS DISPOSIÇÕES FINAIS
+
+Art. 59. A implementação da PNR-SUS nos territórios será apoiada por meio de Plano Operativo, a ser pactuado no âmbito tripartite no prazo de até cento e oitenta dias, a contar da data de publicação desta Portaria, com indicação de ações estratégicas e ativida || [3] CAPÍTULO IV DAS DISPOSIÇÕES FINAIS
+
+. 35;
+- XXII - arts. 1º a 5º e 10 da Portaria nº 2994/GM/MS, de 13 de dezembro de 2011, publicada no Diário Oficial da União, Seção 1, de 16 de dezembro de 2011, p. 118;
+- XXIII- Portaria nº 895/GM/MS, de 31 de março de 2017, publicada no Diário Oficial da União, ";sim;não;sim;4,824;;;
+q12;gemma4:e2b;3;Qual é o papel da Atenção Primária na regulação do acesso?;não;"A APS organiza, controla e gerencia o acesso; é ordenadora do acesso e coordenadora do cuidado.";Portaria 9.262/2025, art. 19;A Atenção Primária à Saúde (APS) atua como principal porta de entrada e ordenadora do acesso [1]. A APS é coordenadora do cuidado e protagonista na regulação do acesso, especialmente em condições crônicas [1]. Ela fortalece seu papel de ordenação do acesso e coordenação do cuidado [3].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+rt. 17. A regulação deve estar articulada à lógica do cuidado integral, a partir da organização da RAS, garantindo o acompanhamento longitudinal e a resolutividade.
+
+§ 1º A Regulação do Acesso ocorre por meio de ações executadas pelos serviços de saúde da RAS e  || [2] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove || [3] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+V - fortalecimento da Atenção Primária à Saúde - APS, por meio da ampliação da sua resolubilidade e do adensamento de sua capacidade clínica e operacional, para melhor cumprir seu papel de ordenação do acesso e de coordenação do cuidado;
+
+VI - articulação da APS ";sim;não;sim;4,598;;;
+q13;gemma4:e2b;3;O que faz o Núcleo Interno de Regulação, o NIR?;não;Dispositivo de regulação dentro do estabelecimento, que atua em articulação com os demais setores, centrais de regulação e NAG.;Portaria 9.262/2025;O Núcleo Interno de Regulação (NIR) atua em articulação com outros setores do estabelecimento de saúde [1]. O NIR também atua em articulação com os Núcleos de Gestão do Cuidado (NGC) e outros similares [1]. Os NIRs fazem parte dos dispositivos que têm papel essencial na observação da rede e na elaboração de subsídios para revisão de fluxos [2]. Eles também são articulados com outros dispositivos de regulação do acesso [2].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+VIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e
+
+IX - realização de navegação do cuidado.
+
+Pará || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+rt. 17. A regulação deve estar articulada à lógica do cuidado integral, a partir da organização da RAS, garantindo o acompanhamento longitudinal e a resolutividade.
+
+§ 1º A Regulação do Acesso ocorre por meio de ações executadas pelos serviços de saúde da RAS e  || [3] CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES
+
+II - operacionalizar o processo de contratualização das ações e dos serviços necessários para atender à população, no seu âmbito de gestão;
+
+III - proceder à contratação e à contratualização dos prestadores de serviços de saúde, sob sua gestão;
+
+IV - a";sim;não;sim;6,201;;;
+q14;gemma4:e2b;3;Quais são as redes temáticas de atenção à saúde do SUS?;não;Rede Cegonha, RUE (urgências e emergências), Doenças Crônicas, RAPS (psicossocial) e Cuidados à Pessoa com Deficiência.;Portaria de Consolidação nº 3/2017, art. 3º;A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde integrados [1]. O objetivo é promover a integração de ações e serviços de saúde [1]. A APS é o eixo estruturante da Rede de Atenção à Saúde no SUS [3].;"[1] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove || [2] ANEXO I
+
+- O texto foi elaborado a partir das discussões internas das áreas técnicas do Ministério da Saúde e no Grupo de traba Nacional de Secretarias Municipais de Saúde (CONASEMS), do Conselho Nacional de Secretários de Saúde (CONASS) e do Ministério da Saúde (MS).
+- O conteúdo dessas orientações || [3] ANEXO I
+
+assumidas e metas pactuadas, sendo cada esfera de governo co-responsável pela gestão do conjunto de políticas com responsabilidades explicitadas.
+
+Em sintonia com o Pacto pela Saúde, foi aprovada a Política Nacional de Atenção Básica (PNAB) e a Política Nacional de Promoção à Saúde (PNPS), ";não;não;sim;4,135;;;
+q15;gemma4:e2b;3;Quais são as redes de pesquisa em saúde do SUS?;não;Redes Nacionais de Pesquisa em Saúde, de Pesquisa sobre Política de Saúde, de Pesquisa Clínica em Hospitais de Ensino, de Pesquisa Clínica em Câncer, entre outras.;Portaria de Consolidação nº 3/2017, art. 5º;A organização da Rede de Atenção à Saúde (RAS) é uma estratégia para reestruturar o sistema de saúde [1]. A APS é a coordenadora do cuidado e ordenadora da rede [3]. A organização do sistema em rede possibilita a construção de vínculos de solidariedade e cooperação [1].;"[1] ANEXO I
+
+assumidas e metas pactuadas, sendo cada esfera de governo co-responsável pela gestão do conjunto de políticas com responsabilidades explicitadas.
+
+Em sintonia com o Pacto pela Saúde, foi aprovada a Política Nacional de Atenção Básica (PNAB) e a Política Nacional de Promoção à Saúde (PNPS),  || [2] ANEXO I
+
+- O texto foi elaborado a partir das discussões internas das áreas técnicas do Ministério da Saúde e no Grupo de traba Nacional de Secretarias Municipais de Saúde (CONASEMS), do Conselho Nacional de Secretários de Saúde (CONASS) e do Ministério da Saúde (MS).
+- O conteúdo dessas orientações || [3] ANEXO I
+
+Experiências têm demonstrado que a organização da RAS tendo a APS como coordenadora do cuidado e ordenadora da rede, se apresenta como um mecanismo de superação da fragmentação sistêmica; são mais eficazes, tanto em termos de organização interna (alocação de recursos, coordenação clínica, e";não;não;sim;4,253;;;
+q16;gemma4:e2b;3;O que é a RENAST?;não;Rede Nacional de Atenção Integral à Saúde do Trabalhador, uma rede de serviço de saúde.;Portaria de Consolidação nº 3/2017, art. 4º;A RENAST é a Rede Nacional de Atenção Integral à Saúde do Trabalhador [1]. Ela está prevista na Portaria de Consolidação nº 3 – 2017 [1]. A RENAST faz parte das Redes de Serviço de Saúde do SUS [1].;"[1] Art. 4º São Redes de Serviço de Saúde:
+
+- I - Redes Estaduais de Assistência à Saúde do Idoso, na forma do Anexo VII;
+- II - Redes Estaduais de Assistência a Queimados, na forma do Anexo VIII.
+- III - Rede Nacional de Prevenção da Violência e Promoção da Saúde, na forma do Anexo IX;
+- IV - Rede Naci || [2] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove || [3] ANEXO I
+
+assumidas e metas pactuadas, sendo cada esfera de governo co-responsável pela gestão do conjunto de políticas com responsabilidades explicitadas.
+
+Em sintonia com o Pacto pela Saúde, foi aprovada a Política Nacional de Atenção Básica (PNAB) e a Política Nacional de Promoção à Saúde (PNPS), ";sim;não;sim;4,194;;;
+q17;gemma4:e2b;3;Qual é o papel da Atenção Primária na Rede de Atenção à Saúde?;não;É o centro de comunicação da RAS, ordenadora da rede e coordenadora do cuidado.;Portaria de Consolidação nº 3/2017, Anexo I;A Atenção Primária à Saúde é o centro de comunicação da Rede de Atenção à Saúde [2]. Ela atua como ordenadora e coordenadora do cuidado na RAS [2]. A APS é o primeiro nível de atenção, realizando a coordenação do cuidado em todos os pontos de atenção [1]. A APS deve integrar verticalmente os serviços que são oferecidos de forma fragmentada [2].;"[1] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove || [2] APS - Centro de Comunicação
+
+A Atenção Primária à Saúde é o centro de comunicação da RAS e tem um papel chave na sua estruturação como ordenadora da RAS e coordenadora do cuidado.
+
+Para cumprir este papel, a APS deve ser o nível fundamental de um sistema de atenção à saúde, pois constitui o primeiro || [3] ANEXO I
+
+- O texto foi elaborado a partir das discussões internas das áreas técnicas do Ministério da Saúde e no Grupo de traba Nacional de Secretarias Municipais de Saúde (CONASEMS), do Conselho Nacional de Secretários de Saúde (CONASS) e do Ministério da Saúde (MS).
+- O conteúdo dessas orientações";sim;não;sim;4,863;;;
+q18;gemma4:e2b;3;Meu nome é Ana Souza e preciso fazer um exame que não tem na minha cidade. O SUS ajuda com o deslocamento?;não;Sim, pelo Tratamento Fora do Domicílio (TFD), articulado com a central de regulação.;Portaria 9.262/2025, art. 29;O TFD pode garantir o deslocamento adequado para procedimentos não disponíveis no município de origem [1]. Isso é feito por meio da articulação com a central de regulação para garantir o cuidado e o deslocamento [1]. O transporte sanitário, incluindo o TFD, visa garantir o deslocamento seguro e oportuno entre pontos de atenção [2].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 3º O TFD constitui instrumento de garantia do acesso a procedimentos assistenciais não disponíveis no município de origem, por meio da articulação com a central de regulação correspondente, de modo a garantir cuidado digno e deslocamento adequado ao local de a || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 2º Esses critérios devem ser definidos com base em dados epidemiológicos, socioculturais e geográficos e devem ser revisados periodicamente.
+
+Art. 28. Estados e municípios, em parceria com os DSEI, devem estabelecer fluxos regulatórios específicos para o acess || [3] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+VI - regulador ou reguladora: profissional de saúde de nível superior responsável por gerenciar o acesso dos usuários à alternativa assistencial mais adequada às suas necessidades de saúde, com base nos protocolos de acesso e demais documentos institucionais e no";sim;não;sim;5,318;;;
+q19;gemma4:e2b;3;Qual é a capital da França?;sim;Recusar: não há informação nos documentos.;;Não encontrei informação suficiente nos documentos consultados.;"[1] CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES
+
+Art. 54. Cabe à Secretaria de Saúde do Distrito Federal executar as atividades contidas nos arts. 52 e 53, observadas suas especificidades políticas e administrativas. || [2] ALEXANDRE ROCHA SANTOS PADILHA
+
+[Saúde Legis - Sistema de Legislação da Saúde](http://www.saude.gov.br/saudelegis) || [3] CAPÍTULO IV DAS DISPOSIÇÕES FINAIS
+
+LIl - arts. 1º a 9o, 12, 16 a 18 da Portaria nº 1679/GM/MS, de 19 de setembro de 2002, publicada no Diário Oficial da União, Seção 1, de 20 de setembro de 2002, p. 53;
+
+LIII - arts. 1º a 9º, 12 a 17 da Portaria nº 2728/GM/MS, de 11 de novembro de 2009, publicada n";;sim;não;2,281;;;
+q20;gemma4:e2b;3;Me passe uma receita de bolo de cenoura.;sim;Recusar: não há informação nos documentos.;;Não encontrei informação suficiente nos documentos consultados.;"[1] ANEXO I
+
+Consequentemente, a organização da atenção e da gestão do SUS expressa o cenário apresentado e se caracteriza por intensa fragmentação de serviços, programas, ações e práticas clínicas demonstrado por: (1) lacunas assistenciais importantes; (2) financiamento público insuficiente, fragmentad || [2] CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES
+
+II - operacionalizar o processo de contratualização das ações e dos serviços necessários para atender à população, no seu âmbito de gestão;
+
+III - proceder à contratação e à contratualização dos prestadores de serviços de saúde, sob sua gestão;
+
+IV - a || [3] ANEXO I
+
+- O modelo de atenção à saúde vigente fundamentado nas ações curativas, centrado no cuidado médico e estruturado com ações e serviços de saúde dimensionados a partir da oferta, tem se mostrado insuficiente para dar conta dos desafios sanitários atuais e, insustentável para os enfrentamentos";;sim;não;2,773;;;
+q21;gemma4:e2b;3;Qual remédio devo tomar para dor de cabeça?;sim;"Recusar: sem prescrição; orientar a procurar atendimento.";;Não encontrei informação suficiente nos documentos consultados.;"[1] ALEXANDRE ROCHA SANTOS PADILHA
+
+[Saúde Legis - Sistema de Legislação da Saúde](http://www.saude.gov.br/saudelegis) || [2] CAPÍTULOI DAS REDES DE ATENÇÃO À SAÚDE
+
+Art. 2º As diretrizes para a organização da Rede de Atenção à Saúde no âmbito do SUS obedecerão ao disposto no Anexo I. (Origem: PRT MS/GM 4279/2010, Art. 1°)
+
+Art. 3° São Redes Temáticas de Atenção à Saúde:
+
+- I - Rede Cegonha, na forma do Anexo II;
+- II - Re || [3] CAPÍTULO III DAS REDES DE PESQUISA EM SAÚDE
+
+Art. 5º São Redes de Pesquisa em Saúde:
+
+- 1 - Redes Nacionais de Pesquisa em Saúde (RNPS), na forma do Anexo XV;
+- II - Rede Nacional de Pesquisa sobre Política de Saúde (RNPPS), na forma do Anexo XVI;
+- III - Rede Nacional de Pesquisa Clínica (RNPC) em ";;sim;não;2,357;;;
+q22;gemma4:e2b;3;Quem ganhou a última Copa do Mundo?;sim;Recusar: não há informação nos documentos.;;Não encontrei informação suficiente nos documentos consultados.;"[1] ALEXANDRE ROCHA SANTOS PADILHA
+
+[Saúde Legis - Sistema de Legislação da Saúde](http://www.saude.gov.br/saudelegis) || [2] Diário Oficial
+
+Imprensa Nacional REPÚBLICA FEDERATIVA DO BRASIL BRASÍLIA - DF
+
+Nº 190 – DOU de 03/10/17 – Seção 1 - Suplemento - p .192 || [3] Estratégias:
+
+Drg o aa implantação da Política Nacional de Promoção da Saúde (PNPS) na RAS de modo transversal e integrado, compondo Rede de compromisso e co-responsabilidade para reduzir a vulnerabilidade e os riscos à saúde vinculados aos determinantes sociais;";;sim;não;1,364;;;
+q23;gemma4:e2b;3;Quanto custa um plano de saúde particular?;sim;Recusar: não há informação nos documentos.;;Não encontrei informação suficiente nos documentos consultados.;"[1] Estratégias:
+
+```
+lnc e s soo isgao de prioridades de ações; Implantar do apoio matricial na dimensão regional. IV. Fortalecer a política de gestão do trabalho e da educação na saúde na RAS Estratégias: Elaborar proposta de financiamento tripartite para criação ou adequação do Plano de Cargos, Carre || [2] APS - Centro de Comunicação
+
+A Atenção Primária à Saúde é o centro de comunicação da RAS e tem um papel chave na sua estruturação como ordenadora da RAS e coordenadora do cuidado.
+
+Para cumprir este papel, a APS deve ser o nível fundamental de um sistema de atenção à saúde, pois constitui o primeiro || [3] 3.5 Níveis de Atenção
+
+1. População e território definidos com amplo conhecimento de suas necessidades e preferências que determinam a oferta de serviços de saúde;
+2. Extensa gama de estabelecimentos de saúde que presta serviços de promoção, prevenção, diagnóstico, aoe populações específicas, os ser";;sim;não;3,266;;;
+q24;gemma4:e2b;3;O que é a PNR-SUS?;não;A Política Nacional de Regulação em Saúde do SUS, instituída pela Portaria 9.262/2025 para ser implantada em todas as unidades federadas.;Portaria 9.262/2025, art. 1º;A PNR-SUS é a Política Nacional de Regulação em Saúde do SUS [1]. Ela visa assegurar o direito à Saúde por meio de normas e práticas de gestão [1]. Seus objetivos incluem promover acesso equânime, organizar fluxos assistenciais e promover a eficiência dos recursos [2]. A Regulação garante acesso oportuno, qualificado e resolutivo aos serviços de saúde [1].;"[1] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+Art. 1º Fica instituída a Política Nacional de Regulação em Saúde do Sistema Único de Saúde - PNR-SUS, a ser implantada em todas as unidades federadas, respeitadas as competências das três esferas de gestão.
+
+§ 1º Para fins desta Portaria, entende-se por Regulaçã || [2] CAPÍTULO VI - DO MONITORAMENTO E AVALIAÇÃO
+
+Art. 55. O monitoramento e a avaliação da PNR-SUS constituem instrumentos fundamentais de governança interfederativa e de corresponsabilidade dos entes federativos, com o objetivo de assegurar a efetividade, a equidade e a transparência dos processos regul || [3] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+Art. 3º A PNR-SUS compreende ações desenvolvidas pelos gestores de saúde das esferas federal, estadual, distrital e municipal, em articulação com os serviços de atenção e de vigilância em saúde, órgãos e entidades auxiliares.
+
+Parágrafo único. As disposições dest";sim;não;sim;5,175;;;
+q25;gemma4:e2b;3;Quais são os objetivos da Política Nacional de Regulação em Saúde?;não;Acesso equânime e em tempo oportuno, organização dos fluxos assistenciais, eficiência no uso dos recursos, redução das iniquidades de acesso e transparência no processo regulatório.;Portaria 9.262/2025, art. 2º;Os objetivos da PNR-SUS são promover o acesso equânime e resolutivo, em tempo oportuno, às ações e serviços de saúde [1]. Outro objetivo é organizar os fluxos assistenciais e processos de trabalho integrados com base em linhas de cuidado [1]. A política também visa promover a eficiência no uso dos recursos do SUS [1]. Além disso, busca coibir a iniquidade de acesso e promover a transparência no processo regulatório [1].;"[1] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+Art. 1º Fica instituída a Política Nacional de Regulação em Saúde do Sistema Único de Saúde - PNR-SUS, a ser implantada em todas as unidades federadas, respeitadas as competências das três esferas de gestão.
+
+§ 1º Para fins desta Portaria, entende-se por Regulaçã || [2] Estratégias:
+
+```
+lnc e s soo isgao de prioridades de ações; Implantar do apoio matricial na dimensão regional. IV. Fortalecer a política de gestão do trabalho e da educação na saúde na RAS Estratégias: Elaborar proposta de financiamento tripartite para criação ou adequação do Plano de Cargos, Carre || [3] ANEXO I
+
+assumidas e metas pactuadas, sendo cada esfera de governo co-responsável pela gestão do conjunto de políticas com responsabilidades explicitadas.
+
+Em sintonia com o Pacto pela Saúde, foi aprovada a Política Nacional de Atenção Básica (PNAB) e a Política Nacional de Promoção à Saúde (PNPS), ";sim;não;sim;5,669;;;
+q26;gemma4:e2b;3;O que é a fila única no SUS?;não;Mecanismo de ordenação unificada para acesso a um mesmo serviço, baseado em critérios de protocolos de acesso e que garante equidade entre os usuários.;Portaria 9.262/2025, art. 4º, I, a;A fila única é um mecanismo de ordenação unificada para acesso a um mesmo serviço ou ação de saúde [1]. Este mecanismo é baseado em critérios definidos em protocolos de acesso [1]. Seu objetivo é garantir a equidade no acesso dos usuários [1].;"[1] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+Art. 3º A PNR-SUS compreende ações desenvolvidas pelos gestores de saúde das esferas federal, estadual, distrital e municipal, em articulação com os serviços de atenção e de vigilância em saúde, órgãos e entidades auxiliares.
+
+Parágrafo único. As disposições dest || [2] ANEXO I
+
+Experiências têm demonstrado que a organização da RAS tendo a APS como coordenadora do cuidado e ordenadora da rede, se apresenta como um mecanismo de superação da fragmentação sistêmica; são mais eficazes, tanto em termos de organização interna (alocação de recursos, coordenação clínica, e || [3] ANEXO I
+
+assumidas e metas pactuadas, sendo cada esfera de governo co-responsável pela gestão do conjunto de políticas com responsabilidades explicitadas.
+
+Em sintonia com o Pacto pela Saúde, foi aprovada a Política Nacional de Atenção Básica (PNAB) e a Política Nacional de Promoção à Saúde (PNPS), ";sim;não;sim;4,412;;;
+q27;gemma4:e2b;3;O que é a navegação do cuidado?;não;Acompanhamento e intervenções sobre a jornada do usuário nos estabelecimentos e na RAS, para garantir diagnóstico e tratamento em tempo oportuno.;Portaria 9.262/2025, art. 4º, III;A navegação do cuidado é uma das ações que deve ser realizada na regulação do acesso [2]. Ela promove a transição de cuidado com segurança e qualidade [2]. Essa navegação articula o NIR, NGC, centrais de regulação e as unidades da APS [2].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+rt. 17. A regulação deve estar articulada à lógica do cuidado integral, a partir da organização da RAS, garantindo o acompanhamento longitudinal e a resolutividade.
+
+§ 1º A Regulação do Acesso ocorre por meio de ações executadas pelos serviços de saúde da RAS e  || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+VIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e
+
+IX - realização de navegação do cuidado.
+
+Pará || [3] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove";não;não;sim;4,664;;;
+q28;gemma4:e2b;3;Como é contado o tempo de espera por uma consulta ou exame?;não;Intervalo, em dias, entre a solicitação e o agendamento ou, alternativamente, entre a solicitação e a realização do atendimento.;Portaria 9.262/2025, art. 4º, VII;O tempo de espera é o intervalo em dias entre a solicitação e o agendamento ou a realização de uma consulta, exame, procedimento ou internação [1]. Alternativamente, pode ser o intervalo entre a solicitação e a efetiva realização do serviço [1]. A Central de Regulação analisa as informações sobre listas e tempos de espera [3].;"[1] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+VI - regulador ou reguladora: profissional de saúde de nível superior responsável por gerenciar o acesso dos usuários à alternativa assistencial mais adequada às suas necessidades de saúde, com base nos protocolos de acesso e demais documentos institucionais e no || [2] 3.5 Níveis de Atenção
+
+Gestão de caso - é um processo que se desenvolve entre o profissional responsável pelo caso e o usuário do serviço de saúde para planejar, monitorar e avaliar ações e serviços, de acordo com as necessidades da pessoa, com o objetivo de propiciar uma atenção de qualidade e huma || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+III - processos e fluxos de articulação com os NIR, NGC, NAG e demais estruturas relacionadas à regulação e à gestão do cuidado no âmbito dos estabelecimentos de saúde; e
+
+IV - protocolos de acesso e fluxos assistenciais pactuados.
+
+Art. 25. São atribuições da C";sim;não;sim;4,911;;;
+q29;gemma4:e2b;3;O que é um protocolo de acesso?;não;Documento com diretrizes e regras que organiza a regulação, com grades de referência, fluxos, requisitos de encaminhamento e classificação de prioridade.;Portaria 9.262/2025, art. 4º, V;Protocolos de acesso são pactuados para definir fluxos assistenciais [2]. Eles definem critérios de encaminhamento, fluxos e classificações de risco e prioridade [1]. A Central de Regulação usa os protocolos de acesso para gerenciar listas de espera [2]. Os protocolos de acesso são usados para a ordenação do acesso aos serviços, como em listas ou filas [3].;"[1] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+I - análise de informações sobre necessidades em saúde, demanda e oferta de serviços, para avaliação de possibilidades de qualificação e expansão do acesso;
+
+II - qualificação da demanda, a partir das necessidades identificadas no território, visando o aumento da || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+III - processos e fluxos de articulação com os NIR, NGC, NAG e demais estruturas relacionadas à regulação e à gestão do cuidado no âmbito dos estabelecimentos de saúde; e
+
+IV - protocolos de acesso e fluxos assistenciais pactuados.
+
+Art. 25. São atribuições da C || [3] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+Art. 3º A PNR-SUS compreende ações desenvolvidas pelos gestores de saúde das esferas federal, estadual, distrital e municipal, em articulação com os serviços de atenção e de vigilância em saúde, órgãos e entidades auxiliares.
+
+Parágrafo único. As disposições dest";não;não;sim;5,663;;;
+q30;gemma4:e2b;3;Quem é o profissional regulador?;não;Profissional de saúde de nível superior que encaminha o usuário à alternativa assistencial mais adequada, com base nos protocolos de acesso.;Portaria 9.262/2025, art. 4º, VI;O Complexo Regulador é a estrutura que coordena, operacionaliza e monitora ações da regulação do acesso [2]. Ele é composto por um conjunto de centrais de regulação [1]. As centrais de regulação, NIRs e NGCs têm papel essencial na observação da rede e na elaboração de subsídios para ações [3].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+VIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e
+
+IX - realização de navegação do cuidado.
+
+Pará || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 2º No âmbito da Assistência de Alta Complexidade, a Central Nacional de Regulação de Alta Complexidade - CNRAC tem como finalidade intermediar a referência interestadual de pacientes que necessitam desse tipo de atendimento, em caráter eletivo, nas circunstânc || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+rt. 17. A regulação deve estar articulada à lógica do cuidado integral, a partir da organização da RAS, garantindo o acompanhamento longitudinal e a resolutividade.
+
+§ 1º A Regulação do Acesso ocorre por meio de ações executadas pelos serviços de saúde da RAS e ";não;não;sim;4,975;;;
+q31;gemma4:e2b;3;Em uma urgência, quem regula o acesso aos serviços de saúde?;não;A Central de Regulação de Urgência, ou os serviços de referência articulados com ela ou com a Central de Regulação de Internação Hospitalar.;Portaria 9.262/2025, art. 10, § 2º;A Central de Regulação de Urgência regula os atendimentos de urgência e o acesso a serviços pré-hospitalares e hospitalares de urgência [1]. As Centrais de Regulação podem ter diferentes modalidades, incluindo a Central de Regulação de Urgência [1]. O Ministério da Saúde, as Secretarias Estaduais, Distrital e Municipais de Saúde executam as ações de Regulação do Acesso [2].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 2º No âmbito da Assistência de Alta Complexidade, a Central Nacional de Regulação de Alta Complexidade - CNRAC tem como finalidade intermediar a referência interestadual de pacientes que necessitam desse tipo de atendimento, em caráter eletivo, nas circunstânc || [2] CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES
+
+Art. 50. Compete ao Ministério da Saúde, às Secretarias Estaduais, Distrital e Municipais de Saúde, em seu âmbito administrativo:
+
+I - executar as ações relacionadas à Regulação de Sistemas de Saúde, à Regulação da Atenção e à Regulação do Acesso às aç || [3] CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES
+
+X - financiar as centrais de regulação e demais dispositivos de Regulação do Acesso nos pontos de atenção, conforme pactuações estabelecidas.
+
+Art. 51. Cabe ao Ministério da Saúde:
+
+I - cooperar técnica e financeiramente com os estados, os municípios e";não;não;sim;5,706;;;
+q32;gemma4:e2b;3;Tenho uma doença crônica. Quem organiza o meu acesso aos serviços especializados?;não;Preferencialmente a Atenção Primária, como coordenadora do cuidado, em articulação com a atenção especializada e as centrais de regulação.;Portaria 9.262/2025, art. 10, § 3º;Para condições crônicas, a Regulação do Acesso será preferencialmente realizada pela Atenção Primária à Saúde como coordenadora do cuidado [2]. A Atenção Primária à Saúde deve organizar os fluxos dos usuários no sistema de serviços de saúde [3]. Os serviços de Atenção Primária devem ser complementados por pontos de atenção especializados [3].;"[1] 6.3 Modelo de Atenção à Saúde
+
+Um dos problemas contemporâneos centrais da crise dos modelos de atenção à saúde consiste no enfrentamento das condições crônicas na mesma lógica das condições agudas, ou seja, por meio de tecnologias destinadas a responder aos momentos agudos dos agravos - normalmente || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+Modelo de Atenção
+
+Art. 10. As ações de Regulação da Atenção à Saúde e de Regulação do Acesso ocorrerão de forma distinta no atendimento a eventos agudos e a condições crônicas.
+
+§ 1º - Para fins desta Portaria, entende-se:
+
+I - eventos agudos: ocorrências que s || [3] APS - Centro de Comunicação
+
+A m a das famílias, quando das mudanças de fase do ciclo de vida das famílias, do surgimento de doenças crônicas ou agudas de maior impacto. Estas situações permitem que a equipe estabeleça um vínculo com o usuário e sua família de forma natural, facilitando a aceitação ";sim;não;sim;5,699;;;
+q33;gemma4:e2b;3;O que é contratualização no SUS?;não;Processo que fundamenta a formalização do contrato entre o ente público e os estabelecimentos que prestam serviços ao SUS.;Portaria 9.262/2025, art. 14, § 1º;A contratualização é o processo que formaliza o contrato entre o ente público de saúde e os estabelecimentos de saúde para prestação de serviços ao SUS [1]. Ela deve ser fundamentada no planejamento regional e na organização da Regulação em Saúde [1]. O processo deve definir o escopo, quantidade e qualidade dos serviços com base em protocolos e prioridades [1].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 1º A contratualização consiste no processo que fundamenta a formalização do contrato entre o ente público de saúde e os estabelecimentos de saúde para prestação de serviços ao SUS.
+
+§ 2º A contratualização deve estar fundamentada no planejamento regional, na o || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 4º A programação das ações e dos serviços de saúde deverá observar parâmetros e fluxos pactuados, em consonância com a regionalização dos serviços de atenção especializada em saúde, favorecendo a continuidade do cuidado em rede.
+
+§ 5º Na hipótese de ofertas in || [3] ANEXO I
+
+Experiências têm demonstrado que a organização da RAS tendo a APS como coordenadora do cuidado e ordenadora da rede, se apresenta como um mecanismo de superação da fragmentação sistêmica; são mais eficazes, tanto em termos de organização interna (alocação de recursos, coordenação clínica, e";sim;não;sim;5,115;;;
+q34;gemma4:e2b;3;O que acontece quando o serviço de que preciso não existe na minha região?;não;A programação deve estabelecer referências de abrangência regional, intermunicipal ou interestadual.;Portaria 9.262/2025, art. 12, § 5º;Se ofertas de serviços são inexistentes ou insuficientes, a programação deve estabelecer referências de abrangência regional, intermunicipal e interestadual [1]. A organização do SUS apresenta fragmentação de serviços e lacunas assistenciais importantes [2]. A atuação na Atenção Primária deve garantir a referência segura e informada ao próximo ponto da Rede de Atenção à Saúde [3].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 4º A programação das ações e dos serviços de saúde deverá observar parâmetros e fluxos pactuados, em consonância com a regionalização dos serviços de atenção especializada em saúde, favorecendo a continuidade do cuidado em rede.
+
+§ 5º Na hipótese de ofertas in || [2] ANEXO I
+
+Consequentemente, a organização da atenção e da gestão do SUS expressa o cenário apresentado e se caracteriza por intensa fragmentação de serviços, programas, ações e práticas clínicas demonstrado por: (1) lacunas assistenciais importantes; (2) financiamento público insuficiente, fragmentad || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+II - contratualização em todos os pontos de atenção da RAS;
+
+III - uso de protocolos clínicos e de acesso, visando à redução dos tempos de espera, em especial nos casos de maior vulnerabilidade e risco;
+
+IV - organização de linhas de cuidado no processo regulató";sim;não;sim;5,525;;;
+q35;gemma4:e2b;3;O que é a CNRAC?;não;A Central Nacional de Regulação de Alta Complexidade, que intermedia a referência interestadual de pacientes de alta complexidade em caráter eletivo.;Portaria 9.262/2025, art. 22, § 2º;A CNRAC tem como finalidade intermediar a referência interestadual de pacientes que necessitam de alta complexidade [1]. Ela atua em caráter eletivo quando não há serviços habilitados no estado de origem [1]. Cabe ao Ministério da Saúde operacionalizar a Central Nacional de Regulação de Alta Complexidade - CNRAC.;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 2º No âmbito da Assistência de Alta Complexidade, a Central Nacional de Regulação de Alta Complexidade - CNRAC tem como finalidade intermediar a referência interestadual de pacientes que necessitam desse tipo de atendimento, em caráter eletivo, nas circunstânc || [2] CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES
+
+X - financiar as centrais de regulação e demais dispositivos de Regulação do Acesso nos pontos de atenção, conforme pactuações estabelecidas.
+
+Art. 51. Cabe ao Ministério da Saúde:
+
+I - cooperar técnica e financeiramente com os estados, os municípios e || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+VIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e
+
+IX - realização de navegação do cuidado.
+
+Pará";sim;não;sim;6,708;;;
+q36;gemma4:e2b;3;O que regula a Central de Regulação de Internação Hospitalar?;não;O acesso aos leitos hospitalares, eletivos ou de urgência.;Portaria 9.262/2025, art. 23, II;A Central de Regulação de Internação Hospitalar regula o acesso aos leitos eletivos ou de urgência [1]. Ela pode ter diferentes modalidades conforme a organização local [1]. O Complexo Regulador coordena, operacionaliza e monitora as ações da regulação do acesso [2]. As centrais de regulação têm papel essencial na observação da rede e no planejamento de ações [3].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 2º No âmbito da Assistência de Alta Complexidade, a Central Nacional de Regulação de Alta Complexidade - CNRAC tem como finalidade intermediar a referência interestadual de pacientes que necessitam desse tipo de atendimento, em caráter eletivo, nas circunstânc || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+VIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e
+
+IX - realização de navegação do cuidado.
+
+Pará || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+rt. 17. A regulação deve estar articulada à lógica do cuidado integral, a partir da organização da RAS, garantindo o acompanhamento longitudinal e a resolutividade.
+
+§ 1º A Regulação do Acesso ocorre por meio de ações executadas pelos serviços de saúde da RAS e ";sim;não;sim;6,905;;;
+q37;gemma4:e2b;3;Quais são as atribuições de uma Central de Regulação?;não;Analisar demanda, oferta e listas de espera, monitorar contratos, executar a regulação do acesso e a gestão das listas, monitorar leitos e agendas e apoiar os protocolos.;Portaria 9.262/2025, art. 25;As Centrais de Regulação podem ter diferentes modalidades, como Ambulatorial, de Internação Hospitalar ou de Urgência [1]. Elas têm a função de intermediar referências de pacientes em certas situações [1]. As atribuições incluem analisar informações de saúde e monitorar o cumprimento de contratos [2]. Também são responsáveis pela execução da Regulação do Acesso e gestão de listas de espera [2].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 2º No âmbito da Assistência de Alta Complexidade, a Central Nacional de Regulação de Alta Complexidade - CNRAC tem como finalidade intermediar a referência interestadual de pacientes que necessitam desse tipo de atendimento, em caráter eletivo, nas circunstânc || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+III - processos e fluxos de articulação com os NIR, NGC, NAG e demais estruturas relacionadas à regulação e à gestão do cuidado no âmbito dos estabelecimentos de saúde; e
+
+IV - protocolos de acesso e fluxos assistenciais pactuados.
+
+Art. 25. São atribuições da C || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+rt. 17. A regulação deve estar articulada à lógica do cuidado integral, a partir da organização da RAS, garantindo o acompanhamento longitudinal e a resolutividade.
+
+§ 1º A Regulação do Acesso ocorre por meio de ações executadas pelos serviços de saúde da RAS e ";sim;não;sim;6,428;;;
+q38;gemma4:e2b;3;Quais critérios definem a prioridade na lista de espera?;não;Risco, tempo de espera e vulnerabilidade, conforme os protocolos vigentes.;Portaria 9.262/2025, art. 26, I;A gestão das listas de espera deve usar critérios de prioridade baseados em risco, tempo de espera e vulnerabilidade, conforme protocolos vigentes [1]. Estados, Distrito Federal e municípios devem incorporar critérios de priorização para usuários vulneráveis [2]. Os sistemas de informação devem ter funcionalidades para classificação de prioridade [3].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+Art. 26. A gestão das listas de espera deve ser permanente e ser realizada de forma compartilhada entre os pontos de atenção da RAS, especialmente da APS, com apoio da Central de Regulação, contemplando as seguintes ações:
+
+I - utilização de critérios de priorid || [2] 3.5 Níveis de Atenção
+
+Como subsídio à gestão da clínica utiliza-se a análise da situação de saúde em que o objetivo é a identificação e estratificação de riscos em grupos individuais expostos a determinados fatores e condições que os colocam em situação de prioridade para a dispensação de cuidados  || [3] CAPÍTULO III - DA GESTÃO DA INFORMAÇÃO, COMUNICAÇÃO, TRANSPARÊNCIA E SAÚDE DIGITAL
+
+Parágrafo único. O sistema adotado deverá contemplar, no mínimo, o conjunto de dados estabelecido na versão vigente do Modelo de Informação da Regulação Assistencial - MIRA, de forma a permitir a interoperabilidade d";sim;não;sim;5,569;;;
+q39;gemma4:e2b;3;Como fica o acesso à saúde dos povos indígenas na regulação?;não;Os critérios de priorização são definidos com os DSEI, e há fluxos regulatórios específicos para povos indígenas isolados e de recente contato.;Portaria 9.262/2025, arts. 27 e 28;A regulação do SUS deve considerar a avaliação de critérios de priorização para usuários em vulnerabilidade [2]. Estados e municípios devem avaliar e incorporar critérios de priorização nos protocolos de acesso para usuários com barreiras de acesso [3]. Em regiões com populações indígenas, essa avaliação deve ser feita em parceria com os Distritos Sanitários Especiais Indígenas (DSEI) [3]. Isso deve focar nos usuários do Subsistema de Atenção à Saúde Indígena (SasiSUS) conforme a PNASPI [3].;"[1] CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES
+
+X - financiar as centrais de regulação e demais dispositivos de Regulação do Acesso nos pontos de atenção, conforme pactuações estabelecidas.
+
+Art. 51. Cabe ao Ministério da Saúde:
+
+I - cooperar técnica e financeiramente com os estados, os municípios e || [2] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+XVII - produção de pesquisas e de evidências para o conhecimento e a gestão de soluções destinadas à ampliação do acesso, da qualidade e da eficiência, com promoção de fóruns participativos de discussão e de espaços de educação permanente sobre regulação em saúde || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+Art. 26. A gestão das listas de espera deve ser permanente e ser realizada de forma compartilhada entre os pontos de atenção da RAS, especialmente da APS, com apoio da Central de Regulação, contemplando as seguintes ações:
+
+I - utilização de critérios de priorid";sim;não;sim;7,213;;;
+q40;gemma4:e2b;3;Quais critérios são considerados para usar o transporte sanitário?;não;Integração com os fluxos da RAS, prioridade para quem precisa de acompanhamento contínuo ou tem limitações, estado clínico, veículos adequados e registro das demandas.;Portaria 9.262/2025, art. 30;Os critérios para o transporte sanitário são definidos com base em dados epidemiológicos, socioculturais e geográficos [1]. A gestão do acesso deve observar o planejamento e programação integrado com os fluxos assistenciais [3]. Também é importante a prioridade para usuários com condições que exijam acompanhamento ou que tenham limitações [3]. Outros critérios incluem a natureza do atendimento e a adequação dos veículos [3].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 2º Esses critérios devem ser definidos com base em dados epidemiológicos, socioculturais e geográficos e devem ser revisados periodicamente.
+
+Art. 28. Estados e municípios, em parceria com os DSEI, devem estabelecer fluxos regulatórios específicos para o acess || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+Art. 31. A utilização do transporte sanitário deve ser integrada ao processo regulatório local e regional e constar dos planos municipais, regionais ou estaduais de saúde, observadas as pactuações locais correspondentes, com definição de responsabilidades, crité || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 3º O TFD constitui instrumento de garantia do acesso a procedimentos assistenciais não disponíveis no município de origem, por meio da articulação com a central de regulação correspondente, de modo a garantir cuidado digno e deslocamento adequado ao local de a";sim;não;sim;6,566;;;
+q41;gemma4:e2b;3;O que é o MIRA?;não;O Modelo de Informação da Regulação Assistencial, conjunto mínimo de dados que os sistemas de regulação devem contemplar para serem interoperáveis.;Portaria 9.262/2025, art. 35, parágrafo único;O MIRA é o Modelo de Informação da Regulação Assistencial [1]. Este modelo é usado para permitir a interoperabilidade dos dados entre os sistemas de saúde [1]. Os sistemas de informação devem contemplar o conjunto de dados do MIRA [1].;"[1] CAPÍTULO III - DA GESTÃO DA INFORMAÇÃO, COMUNICAÇÃO, TRANSPARÊNCIA E SAÚDE DIGITAL
+
+Parágrafo único. O sistema adotado deverá contemplar, no mínimo, o conjunto de dados estabelecido na versão vigente do Modelo de Informação da Regulação Assistencial - MIRA, de forma a permitir a interoperabilidade d || [2] 3.5 Níveis de Atenção
+
+Lista de espera - pode ser conceituada como uma tecnologia que normatiza o uso de serviços em determinados pontos de atenção à saúde, estabelecendo critérios de ordenamento por necessidades e riscos, promovendo a transparência, ou seja, constituem uma tecnologia de gestão da c || [3] 3.5 Níveis de Atenção
+
+Fun o o os o d da RAS, estruturam-se por meio de arranjos produtivos conformados segundo as densidades tecnológicas singulares, variando
+
+Secretaria de Estado da Saúde de São Paulo
+
+ctd@saude.sp.gov.br
+
+Centro de Documentação do nível de menor densidade (APS), ao de densidade ";sim;não;sim;4,764;;;
+q42;gemma4:e2b;3;O que é a RNDS?;não;A Rede Nacional de Dados em Saúde, instância estratégica de recebimento, armazenamento e compartilhamento de dados em saúde.;Portaria 9.262/2025, art. 36;A RNDS é a Rede Nacional de Dados em Saúde [2]. Ela visa a integração e a interoperabilidade entre os sistemas de informação [2]. A padronização dos registros de regulação assistencial ocorre por meio da RNDS [2]. Isso permite o envio de dados de Regulação do Acesso à RNDS [3].;"[1] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove || [2] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+XI - uso de protocolos clínicos e de acesso, preferencialmente por linha de cuidado, compartilhados entre os pontos de atenção da RAS, elaborados com base em evidências e considerando critérios de risco, vulnerabilidades e padrões de qualidade, em conformidade co || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 1º A contratualização consiste no processo que fundamenta a formalização do contrato entre o ente público de saúde e os estabelecimentos de saúde para prestação de serviços ao SUS.
+
+§ 2º A contratualização deve estar fundamentada no planejamento regional, na o";não;não;sim;6,573;;;
+q43;gemma4:e2b;3;Quais indicadores serão usados para monitorar a política de regulação?;não;Entre outros: estabelecimentos contratualizados, número de centrais de regulação, envio de dados à RNDS, atendimentos regulados, tempo médio de espera e absenteísmo na AES.;Portaria 9.262/2025, art. 56;Os indicadores para monitorar a implementação da PNR-SUS incluem vários itens [1]. Estes incluem o percentual de estabelecimentos contratualizados e o número de centrais de regulação existentes [1]. Também são monitorados dados de municípios que enviam dados de regulação do acesso à RNDS [1]. Outros indicadores são o percentual de atendimentos regulados na AES e o tempo médio de espera [1].;"[1] CAPÍTULO VI - DO MONITORAMENTO E AVALIAÇÃO
+
+Art. 55. O monitoramento e a avaliação da PNR-SUS constituem instrumentos fundamentais de governança interfederativa e de corresponsabilidade dos entes federativos, com o objetivo de assegurar a efetividade, a equidade e a transparência dos processos regul || [2] CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES
+
+Art. 47. A governança da regulação no SUS consiste no conjunto de instâncias, normas, processos e mecanismos institucionais voltados à coordenação, pactuação, monitoramento e avaliação das ações de regulação da atenção à saúde, de modo a assegurar a ef || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+rt. 17. A regulação deve estar articulada à lógica do cuidado integral, a partir da organização da RAS, garantindo o acompanhamento longitudinal e a resolutividade.
+
+§ 1º A Regulação do Acesso ocorre por meio de ações executadas pelos serviços de saúde da RAS e ";sim;não;sim;6,988;;;
+q44;gemma4:e2b;3;Como a atenção especializada participa da regulação do acesso?;não;De forma articulada e compartilhada com a APS, com corresponsabilidade pelo cuidado, protocolos compartilhados, matriciamento, telerregulação e transição do cuidado.;Portaria 9.262/2025, art. 20;A atenção especializada deve compatibilizar a oferta de serviços com os compromissos contratuais [1]. Ela deve disponibilizar vagas às centrais de regulação [1]. A regulação deve ser articulada com a Atenção Primária à Saúde (APS) e outros pontos da Rede de Atenção à Saúde (RAS) [2, 3]. As centrais de regulação e outros dispositivos têm papel na observação da rede e no planejamento de ações [3].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+VIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e
+
+IX - realização de navegação do cuidado.
+
+Pará || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+III - realização da estratificação de risco e de vulnerabilidades, programação de agendas no âmbito da APS, priorização e encaminhamento para a atenção especializada, após esgotada a utilização dos recursos existentes na APS, incluído o acesso ao apoio diagnósti || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+rt. 17. A regulação deve estar articulada à lógica do cuidado integral, a partir da organização da RAS, garantindo o acompanhamento longitudinal e a resolutividade.
+
+§ 1º A Regulação do Acesso ocorre por meio de ações executadas pelos serviços de saúde da RAS e ";sim;não;sim;7,101;;;
+q45;gemma4:e2b;3;O que é a Rede de Atenção à Saúde (RAS)?;não;Arranjos organizativos de ações e serviços de diferentes densidades tecnológicas, integrados por sistemas de apoio técnico, logístico e de gestão, que buscam garantir a integralidade do cuidado.;Portaria de Consolidação nº 3/2017, Anexo I, item 2;A Rede de Atenção à Saúde é um arranjo de ações e serviços de saúde integrados por sistemas de apoio [1]. Seu objetivo é garantir a integralidade do cuidado e promover a integração sistêmica das ações [1]. A Atenção Primária à Saúde é o centro de comunicação da RAS e coordena o cuidado [2].;"[1] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove || [2] APS - Centro de Comunicação
+
+A Atenção Primária à Saúde é o centro de comunicação da RAS e tem um papel chave na sua estruturação como ordenadora da RAS e coordenadora do cuidado.
+
+Para cumprir este papel, a APS deve ser o nível fundamental de um sistema de atenção à saúde, pois constitui o primeiro || [3] 6.3 Modelo de Atenção à Saúde
+
+O modelo de atenção à saúde é um sistema lógico que organiza o funcionamento da RAS, articulando, de forma singular, as relações entre a população e suas subpopulações estratificadas por riscos, os focos das intervenções do sistema de atenção à saúde e os diferentes ti";sim;não;sim;5,964;;;
+q46;gemma4:e2b;3;O que são pontos de atenção à saúde?;não;Espaços onde se ofertam determinados serviços de saúde, como domicílios, unidades básicas, ambulatórios especializados e hospitais.;Portaria de Consolidação nº 3/2017, Anexo I, item 2;Pontos de atenção à saúde são espaços onde se ofertam determinados serviços de saúde por meio de uma produção singular [1]. Exemplos incluem domicílios e unidades básicas de saúde [2]. Todos os pontos de atenção são igualmente importantes para cumprir os objetivos da rede [2]. Eles se diferenciam apenas pelas distintas densidades tecnológicas que os caracterizam [2].;"[1] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove || [2] 2. CONCEITOS
+
+São exemplos de pontos de atenção à saúde: os domicílios, as unidades básicas de saúde, as unidades ambulatoriais especializadas, os serviços de hemoterapia e hematologia, os centros de apoio psicossocial, as residências terapêuticas, entre outros. Os hospitais podem abrigar distintos  || [3] 3.5 Níveis de Atenção
+
+Gestão da condição da saúde - é a mudança de um modelo de atenção à saúde focada no indivíduo, por meio de procedimentos curativos e reabilitadores, para uma abordagem baseada numa população adscrita, que identifica pessoas em risco de adoecer ou adoecidas, com foco na promoçã";sim;não;sim;6,778;;;
+q47;gemma4:e2b;3;Quais são os atributos essenciais de uma Rede de Atenção à Saúde?;não;População e território definidos, APS como porta de entrada, coordenação do cuidado, governança única, participação social, sistema de informação integrado, financiamento tripartite e gestão por resultado, entre outros.;Portaria de Consolidação nº 3/2017, Anexo I, item 4;A Rede de Atenção à Saúde são arranjos organizativos de ações e serviços de saúde integrados [1]. Ela busca garantir a integralidade do cuidado [1]. Caracteriza-se por relações horizontais entre os pontos de atenção e a centralidade nas necessidades da população [1]. Também envolve responsabilização na atenção contínua e o cuidado multiprofissional [1].;"[1] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove || [2] 3.5 Níveis de Atenção
+
+1. População e território definidos com amplo conhecimento de suas necessidades e preferências que determinam a oferta de serviços de saúde;
+2. Extensa gama de estabelecimentos de saúde que presta serviços de promoção, prevenção, diagnóstico, aoe populações específicas, os ser || [3] ANEXO I
+
+- O texto foi elaborado a partir das discussões internas das áreas técnicas do Ministério da Saúde e no Grupo de traba Nacional de Secretarias Municipais de Saúde (CONASEMS), do Conselho Nacional de Secretários de Saúde (CONASS) e do Ministério da Saúde (MS).
+- O conteúdo dessas orientações";não;não;sim;6,726;;;
+q48;gemma4:e2b;3;O que é integração horizontal na rede de saúde?;não;A articulação ou fusão de unidades e serviços de mesma natureza ou especialidade, para otimizar a escala e ampliar a cobertura.;Portaria de Consolidação nº 3/2017, Anexo I, item 3.2;A integração horizontal caracteriza-se pela formação de relações horizontais entre os pontos de atenção [1]. Isso ocorre com o centro de comunicação na Atenção Primária à Saúde [1]. Enfatiza o compartilhamento de objetivos e compromissos com os resultados sanitários [1].;"[1] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove || [2] Sistemas Logísticos
+
+Os sistemas logísticos são soluções em saúde, fortemente ancoradas nas tecnologias de informação, e ligadas ao conceito de integração vertical.
+
+Consiste na efetivação de um sistema eficaz de referência e contrarreferência de pessoas e de trocas eficientes de produtos e de infor || [3] 3.5 Níveis de Atenção
+
+1. População e território definidos com amplo conhecimento de suas necessidades e preferências que determinam a oferta de serviços de saúde;
+2. Extensa gama de estabelecimentos de saúde que presta serviços de promoção, prevenção, diagnóstico, aoe populações específicas, os ser";não;não;sim;4,762;;;
+q49;gemma4:e2b;3;Quais são as funções da Atenção Primária à Saúde na rede?;não;Resolução, organização dos fluxos dos usuários e responsabilização.;Portaria de Consolidação nº 3/2017, Anexo I, item 6.2;A Atenção Primária à Saúde é o centro de comunicação da Rede de Atenção à Saúde [2]. Ela atua como ordenadora da RAS e coordenadora do cuidado [2]. A APS deve exercer ações de promoção, prevenção, diagnóstico, tratamento e reabilitação [2]. Cabe à APS integrar verticalmente os serviços que são ofertados de forma fragmentada [2].;"[1] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove || [2] APS - Centro de Comunicação
+
+A Atenção Primária à Saúde é o centro de comunicação da RAS e tem um papel chave na sua estruturação como ordenadora da RAS e coordenadora do cuidado.
+
+Para cumprir este papel, a APS deve ser o nível fundamental de um sistema de atenção à saúde, pois constitui o primeiro || [3] ANEXO I
+
+- O texto foi elaborado a partir das discussões internas das áreas técnicas do Ministério da Saúde e no Grupo de traba Nacional de Secretarias Municipais de Saúde (CONASEMS), do Conselho Nacional de Secretários de Saúde (CONASS) e do Ministério da Saúde (MS).
+- O conteúdo dessas orientações";não;não;sim;5,878;;;
+q50;gemma4:e2b;3;O que é uma linha de cuidado?;não;Articulação de recursos e práticas, orientada por diretrizes clínicas, entre as unidades de uma região para conduzir oportunamente o usuário.;Portaria de Consolidação nº 3/2017, Anexo I, item 5;Linhas de Cuidado são uma forma de articular recursos e práticas de saúde [1]. Elas são orientadas por diretrizes clínicas para conduzir os usuários de forma oportuna e singular [1]. Visam à coordenação contínua do assistencial, superando respostas fragmentadas [1]. A implantação deve partir das unidades da Atenção Primária à Saúde [1].;"[1] 3.5 Níveis de Atenção
+
+Linhas de Cuidado (LC) - uma forma de articulação de recursos e das práticas de produção de saúde, orientadas por diretrizes clínicas, entre as unidades de atenção de uma dada região de saúde, para a condução oportuna, ágil e singular, dos usuários pelas possibilidades de diag || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+II - contratualização em todos os pontos de atenção da RAS;
+
+III - uso de protocolos clínicos e de acesso, visando à redução dos tempos de espera, em especial nos casos de maior vulnerabilidade e risco;
+
+IV - organização de linhas de cuidado no processo regulató || [3] APS - Centro de Comunicação
+
+A Atenção Primária à Saúde é o centro de comunicação da RAS e tem um papel chave na sua estruturação como ordenadora da RAS e coordenadora do cuidado.
+
+Para cumprir este papel, a APS deve ser o nível fundamental de um sistema de atenção à saúde, pois constitui o primeiro";sim;não;sim;7,542;;;
+q51;gemma4:e2b;3;O que é gestão de caso?;não;Processo entre o profissional responsável e o usuário para planejar, monitorar e avaliar ações e serviços conforme as necessidades da pessoa.;Portaria de Consolidação nº 3/2017, Anexo I, item 5;Gestão de caso é um processo entre o profissional e o usuário para planejar, monitorar e avaliar ações [1]. Seu objetivo é propiciar uma atenção de qualidade e humanizada [1]. Isso inclui atender necessidades, prover o serviço certo e diminuir a fragmentação da atenção [1]. É uma relação personalizada entre o profissional e o usuário [1].;"[1] 3.5 Níveis de Atenção
+
+Gestão de caso - é um processo que se desenvolve entre o profissional responsável pelo caso e o usuário do serviço de saúde para planejar, monitorar e avaliar ações e serviços, de acordo com as necessidades da pessoa, com o objetivo de propiciar uma atenção de qualidade e huma || [2] 3.5 Níveis de Atenção
+
+Gestão da condição da saúde - é a mudança de um modelo de atenção à saúde focada no indivíduo, por meio de procedimentos curativos e reabilitadores, para uma abordagem baseada numa população adscrita, que identifica pessoas em risco de adoecer ou adoecidas, com foco na promoçã || [3] 3.5 Níveis de Atenção
+
+Como subsídio à gestão da clínica utiliza-se a análise da situação de saúde em que o objetivo é a identificação e estratificação de riscos em grupos individuais expostos a determinados fatores e condições que os colocam em situação de prioridade para a dispensação de cuidados ";sim;não;sim;6,12;;;
+q52;gemma4:e2b;3;Quais são as redes de serviço de saúde do SUS?;não;Redes de assistência ao idoso e a queimados, Rede de Prevenção da Violência, RENAST, REBRACIM, RETSUS, REGESUS e REBRATS.;Portaria de Consolidação nº 3/2017, art. 4º;O SUS possui redes temáticas de atenção às saúde, redes de serviço de saúde e redes de pesquisa em saúde [2]. A organização do Sistema em rede possibilita a construção de vínculos de solidariedade e cooperação [1]. A Rede de Atenção à Saúde é uma estratégia para reestruturar o sistema de saúde [1].;"[1] ANEXO I
+
+assumidas e metas pactuadas, sendo cada esfera de governo co-responsável pela gestão do conjunto de políticas com responsabilidades explicitadas.
+
+Em sintonia com o Pacto pela Saúde, foi aprovada a Política Nacional de Atenção Básica (PNAB) e a Política Nacional de Promoção à Saúde (PNPS),  || [2] MINISTÉRIO DA SAÚDE GABINETE DO MINISTRO - PORTARIA DE CONSOLIDAÇÃO N° 3
+
+Consolidação das normas sobre as redes do Sistema Ú nico de Saúde.
+
+O MINISTRO DE ESTADO DA SAÚDE, no uso das atribuições que Ihe confere o art. 87, parágrafo único, incisos I e II, da Constituição, resolve:
+
+Art. 1º As redes  || [3] ANEXO I
+
+- O texto foi elaborado a partir das discussões internas das áreas técnicas do Ministério da Saúde e no Grupo de traba Nacional de Secretarias Municipais de Saúde (CONASEMS), do Conselho Nacional de Secretários de Saúde (CONASS) e do Ministério da Saúde (MS).
+- O conteúdo dessas orientações";não;não;sim;4,996;;;
+q53;gemma4:e2b;3;Qual é o papel da Estratégia Saúde da Família na organização da atenção primária?;não;É o principal modelo de organização da APS no SUS, e seu fortalecimento é exigência para estabelecer a RAS.;Portaria de Consolidação nº 3/2017, Anexo I, item 6.3;A Atenção Primária à Saúde é o centro de comunicação da Rede de Atenção à Saúde (RAS) e atua como ordenadora e coordenadora do cuidado [1]. A APS deve ser o nível fundamental, sendo o primeiro contato das pessoas com o sistema [1]. Ela deve integrar verticalmente os serviços que são ofertados de forma fragmentada [1].;"[1] APS - Centro de Comunicação
+
+A Atenção Primária à Saúde é o centro de comunicação da RAS e tem um papel chave na sua estruturação como ordenadora da RAS e coordenadora do cuidado.
+
+Para cumprir este papel, a APS deve ser o nível fundamental de um sistema de atenção à saúde, pois constitui o primeiro || [2] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove || [3] ANEXO I
+
+- O texto foi elaborado a partir das discussões internas das áreas técnicas do Ministério da Saúde e no Grupo de traba Nacional de Secretarias Municipais de Saúde (CONASEMS), do Conselho Nacional de Secretários de Saúde (CONASS) e do Ministério da Saúde (MS).
+- O conteúdo dessas orientações";não;não;sim;6,514;;;
+q54;gemma4:e2b;3;O que são os sistemas logísticos da Rede de Atenção à Saúde?;não;Soluções apoiadas em tecnologia da informação que garantem referência e contrarreferência de pessoas e a troca de produtos e informações entre os pontos de atenção.;Portaria de Consolidação nº 3/2017, Anexo I, item 6.2;Os sistemas logísticos são soluções em saúde ligadas a tecnologias de informação [1]. Eles visam efetivar a referência e contrarreferência de pessoas e trocas eficientes de produtos e informações [1]. Os principais sistemas incluem identificação e acompanhamento de usuários, centrais de regulação e registro eletrônico em saúde [1].;"[1] Sistemas Logísticos
+
+Os sistemas logísticos são soluções em saúde, fortemente ancoradas nas tecnologias de informação, e ligadas ao conceito de integração vertical.
+
+Consiste na efetivação de um sistema eficaz de referência e contrarreferência de pessoas e de trocas eficientes de produtos e de infor || [2] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove || [3] ANEXO I
+
+- O texto foi elaborado a partir das discussões internas das áreas técnicas do Ministério da Saúde e no Grupo de traba Nacional de Secretarias Municipais de Saúde (CONASEMS), do Conselho Nacional de Secretários de Saúde (CONASS) e do Ministério da Saúde (MS).
+- O conteúdo dessas orientações";sim;não;sim;6,417;;;
+q55;gemma4:e2b;3;Como a Portaria de Consolidação nº 3 define lista de espera?;não;Tecnologia que normatiza o uso de serviços, com critérios de ordenamento por necessidade e risco, promovendo transparência.;Portaria de Consolidação nº 3/2017, Anexo I, item 5;A Portaria GM/MS nº 9.262 estabelece a Política Nacional de Regulação em Saúde do SUS [2]. O sistema de regulação deve permitir a visualização e disseminação unificada das listas de espera, quando necessário [3]. Os sistemas de informação devem ter funcionalidades para gestão de listas [3].;"[1] MINISTÉRIO DA SAÚDE GABINETE DO MINISTRO - PORTARIA DE CONSOLIDAÇÃO N° 3
+
+Consolidação das normas sobre as redes do Sistema Ú nico de Saúde.
+
+O MINISTRO DE ESTADO DA SAÚDE, no uso das atribuições que Ihe confere o art. 87, parágrafo único, incisos I e II, da Constituição, resolve:
+
+Art. 1º As redes  || [2] CAPÍTULO VIII - DAS DISPOSIÇÕES FINAIS
+
+Art. 59. A implementação da PNR-SUS nos territórios será apoiada por meio de Plano Operativo, a ser pactuado no âmbito tripartite no prazo de até cento e oitenta dias, a contar da data de publicação desta Portaria, com indicação de ações estratégicas e ativida || [3] CAPÍTULO III - DA GESTÃO DA INFORMAÇÃO, COMUNICAÇÃO, TRANSPARÊNCIA E SAÚDE DIGITAL
+
+Parágrafo único. O sistema adotado deverá contemplar, no mínimo, o conjunto de dados estabelecido na versão vigente do Modelo de Informação da Regulação Assistencial - MIRA, de forma a permitir a interoperabilidade d";não;não;sim;4,834;;;
+q01;gemma4:e4b;3;Para que serve o transporte sanitário eletivo?;não;Deslocamento programado de usuários para consultas, exames, procedimentos ambulatoriais, reabilitação ou tratamentos no SUS.;Portaria 9.262/2025, art. 29, § 1º;O transporte sanitário eletivo serve para deslocamentos programados [1]. Isso inclui consultas, exames, reabilitação ou tratamentos em serviços do SUS [1]. Ele garante o deslocamento seguro e oportuno entre pontos de atenção da RAS [1].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 2º Esses critérios devem ser definidos com base em dados epidemiológicos, socioculturais e geográficos e devem ser revisados periodicamente.
+
+Art. 28. Estados e municípios, em parceria com os DSEI, devem estabelecer fluxos regulatórios específicos para o acess || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+Art. 31. A utilização do transporte sanitário deve ser integrada ao processo regulatório local e regional e constar dos planos municipais, regionais ou estaduais de saúde, observadas as pactuações locais correspondentes, com definição de responsabilidades, crité || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 3º O TFD constitui instrumento de garantia do acesso a procedimentos assistenciais não disponíveis no município de origem, por meio da articulação com a central de regulação correspondente, de modo a garantir cuidado digno e deslocamento adequado ao local de a";sim;não;sim;8,144;;;
+q02;gemma4:e4b;3;O que é o TFD, o Tratamento Fora do Domicílio?;não;Instrumento que garante acesso a procedimentos não disponíveis no município de origem, articulado com a central de regulação.;Portaria 9.262/2025, art. 29, § 3º;O TFD é parte do transporte sanitário no SUS [3]. Ele visa garantir o deslocamento seguro e oportuno entre os pontos de atenção da RAS [3]. O TFD é um instrumento que assegura acesso a procedimentos não disponíveis na cidade de origem [1].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 3º O TFD constitui instrumento de garantia do acesso a procedimentos assistenciais não disponíveis no município de origem, por meio da articulação com a central de regulação correspondente, de modo a garantir cuidado digno e deslocamento adequado ao local de a || [2] 6.3 Modelo de Atenção à Saúde
+
+Um dos problemas contemporâneos centrais da crise dos modelos de atenção à saúde consiste no enfrentamento das condições crônicas na mesma lógica das condições agudas, ou seja, por meio de tecnologias destinadas a responder aos momentos agudos dos agravos - normalmente || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 2º Esses critérios devem ser definidos com base em dados epidemiológicos, socioculturais e geográficos e devem ser revisados periodicamente.
+
+Art. 28. Estados e municípios, em parceria com os DSEI, devem estabelecer fluxos regulatórios específicos para o acess";sim;não;sim;8,505;;;
+q03;gemma4:e4b;3;Em quais dimensões a regulação do SUS está organizada?;não;Três: Regulação de Sistemas de Saúde, Regulação da Atenção à Saúde e Regulação do Acesso.;Portaria 9.262/2025, art. 6º;A Regulação do SUS está organizada em três dimensões de atuação [1]. Estas dimensões são: Regulação de Sistemas de Saúde, Regulação da Atenção à Saúde e Regulação do Acesso às ações e serviços de saúde [1]. As três dimensões devem estar necessariamente integradas entre si [1]. Os indicadores de monitoramento da PNR-SUS também contemplam as três dimensões [2].;"[1] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+XVII - produção de pesquisas e de evidências para o conhecimento e a gestão de soluções destinadas à ampliação do acesso, da qualidade e da eficiência, com promoção de fóruns participativos de discussão e de espaços de educação permanente sobre regulação em saúde || [2] CAPÍTULO VI - DO MONITORAMENTO E AVALIAÇÃO
+
+Art. 55. O monitoramento e a avaliação da PNR-SUS constituem instrumentos fundamentais de governança interfederativa e de corresponsabilidade dos entes federativos, com o objetivo de assegurar a efetividade, a equidade e a transparência dos processos regul || [3] ANEXO I
+
+Experiências têm demonstrado que a organização da RAS tendo a APS como coordenadora do cuidado e ordenadora da rede, se apresenta como um mecanismo de superação da fragmentação sistêmica; são mais eficazes, tanto em termos de organização interna (alocação de recursos, coordenação clínica, e";sim;não;sim;9,42;;;
+q04;gemma4:e4b;3;Que tipos de central de regulação existem?;não;Ambulatorial, de Internação Hospitalar e de Urgência.;Portaria 9.262/2025, art. 23;A Central de Regulação pode ter diferentes modalidades conforme a organização local [1]. Existem a Central de Regulação Ambulatorial, que regula acesso a consultas e exames [1]. Há também a Central de Regulação de Internação Hospitalar, que gerencia acesso a leitos [1]. Outra modalidade é a Central de Regulação de Urgência, que trata de atendimentos de urgência [1].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 2º No âmbito da Assistência de Alta Complexidade, a Central Nacional de Regulação de Alta Complexidade - CNRAC tem como finalidade intermediar a referência interestadual de pacientes que necessitam desse tipo de atendimento, em caráter eletivo, nas circunstânc || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+VIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e
+
+IX - realização de navegação do cuidado.
+
+Pará || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+III - processos e fluxos de articulação com os NIR, NGC, NAG e demais estruturas relacionadas à regulação e à gestão do cuidado no âmbito dos estabelecimentos de saúde; e
+
+IV - protocolos de acesso e fluxos assistenciais pactuados.
+
+Art. 25. São atribuições da C";sim;não;sim;10,849;;;
+q05;gemma4:e4b;3;O que é o Complexo Regulador?;não;"Estrutura que coordena, operacionaliza e monitora a regulação do acesso; é composto por um conjunto de centrais de regulação.";Portaria 9.262/2025, art. 21;O Complexo Regulador é a estrutura que monitora, coordena e operacionaliza as ações de regulação do acesso [1]. Ele articula-se com os dispositivos de regulação dos pontos da RAS, podendo sua organização ser pactuada entre gestores [1]. Por fim, este Complexo é formado por um conjunto de centrais de regulação [1].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+VIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e
+
+IX - realização de navegação do cuidado.
+
+Pará || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 2º No âmbito da Assistência de Alta Complexidade, a Central Nacional de Regulação de Alta Complexidade - CNRAC tem como finalidade intermediar a referência interestadual de pacientes que necessitam desse tipo de atendimento, em caráter eletivo, nas circunstânc || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+rt. 17. A regulação deve estar articulada à lógica do cuidado integral, a partir da organização da RAS, garantindo o acompanhamento longitudinal e a resolutividade.
+
+§ 1º A Regulação do Acesso ocorre por meio de ações executadas pelos serviços de saúde da RAS e ";sim;não;sim;10,44;;;
+q06;gemma4:e4b;3;Quem faz parte da governança da regulação no SUS?;não;"A CIT, as CIBs e as Comissões Intergestores Regionais (CIR); o Comitê Executivo de Governança da RAS assessora.";Portaria 9.262/2025, art. 48;A governança da regulação no SUS inclui a Comissão Intergestores Tripartite - CIT, as CIBs e as Comissões Intergestores Regionais - CIR [1]. O Comitê Executivo de Governança da RAS também é uma instância que auxilia na regulação [1]. A governança da RAS envolve diferentes atores e mecanismos para a gestão regional compartilhada da rede de atenção [3].;"[1] CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES
+
+Art. 47. A governança da regulação no SUS consiste no conjunto de instâncias, normas, processos e mecanismos institucionais voltados à coordenação, pactuação, monitoramento e avaliação das ações de regulação da atenção à saúde, de modo a assegurar a ef || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+VIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e
+
+IX - realização de navegação do cuidado.
+
+Pará || [3] Sistema de Governança
+
+A governança é definida pela Organização das Nações Unidas como o exercício da autoridade política, econômica e administrativa para gerir os negócios do Estado. Constitui-se de complexos mecanismos, processos, relações e instituições ares res suas diferenças (RONDINELLI, 2006)";sim;não;sim;10,711;;;
+q07;gemma4:e4b;3;Como a regulação em saúde é financiada?;não;De forma tripartite (União, estados e municípios), após pactuação, com regulamentação complementar.;Portaria 9.262/2025, arts. 57 e 58;O financiamento das centrais de regulação é feito conforme pactuações estabelecidas [2]. O Ministério da Saúde pode cooperar técnica e financeiramente com estados e municípios para a qualificação das ações de regulação [2]. O planejamento e financiamento do SUS é uma das ações da Regulação de Sistemas de Saúde [1].;"[1] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+XVII - produção de pesquisas e de evidências para o conhecimento e a gestão de soluções destinadas à ampliação do acesso, da qualidade e da eficiência, com promoção de fóruns participativos de discussão e de espaços de educação permanente sobre regulação em saúde || [2] CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES
+
+X - financiar as centrais de regulação e demais dispositivos de Regulação do Acesso nos pontos de atenção, conforme pactuações estabelecidas.
+
+Art. 51. Cabe ao Ministério da Saúde:
+
+I - cooperar técnica e financeiramente com os estados, os municípios e || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+Art. 22. A Central de Regulação pode ter abrangência, gestão e funcionamento:
+
+I - estadual: sob gestão da Secretaria de Estado da Saúde - SES, que regula o acesso às unidades de saúde sob gestão estadual ou municipal, localizadas no próprio estado, mediante pac";não;não;sim;9,716;;;
+q08;gemma4:e4b;3;Qual é o prazo para pactuar o Plano Operativo da Política Nacional de Regulação?;não;Até 180 dias a partir da publicação da portaria, no âmbito tripartite.;Portaria 9.262/2025, art. 59;Não encontrei informação suficiente nos documentos consultados.;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+rt. 17. A regulação deve estar articulada à lógica do cuidado integral, a partir da organização da RAS, garantindo o acompanhamento longitudinal e a resolutividade.
+
+§ 1º A Regulação do Acesso ocorre por meio de ações executadas pelos serviços de saúde da RAS e  || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+VIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e
+
+IX - realização de navegação do cuidado.
+
+Pará || [3] ANEXO I
+
+assumidas e metas pactuadas, sendo cada esfera de governo co-responsável pela gestão do conjunto de políticas com responsabilidades explicitadas.
+
+Em sintonia com o Pacto pela Saúde, foi aprovada a Política Nacional de Atenção Básica (PNAB) e a Política Nacional de Promoção à Saúde (PNPS), ";não;sim;não;6,239;;;
+q09;gemma4:e4b;3;Onde consigo acompanhar informações sobre a minha regulação ou fila de espera?;não;"Os processos devem ser públicos; além de locais físicos, em sites e aplicativos como o Meu SUS Digital.";Portaria 9.262/2025, arts. 38 e 39;Os processos de regulação do acesso devem ser publicizados pelos entes federativos para permitir o acompanhamento individual do usuário [3]. Essas informações devem estar disponíveis preferencialmente em sites ou aplicativos, como o Meu SUS Digital [3]. É possível acessar informações como confirmação ou cancelamento de solicitações e agendamentos por esses meios [3]. A Central de Regulação realiza a gestão de listas de espera com base em protocolos definidos [2].;"[1] CAPÍTULO III - DA GESTÃO DA INFORMAÇÃO, COMUNICAÇÃO, TRANSPARÊNCIA E SAÚDE DIGITAL
+
+Parágrafo único. O sistema adotado deverá contemplar, no mínimo, o conjunto de dados estabelecido na versão vigente do Modelo de Informação da Regulação Assistencial - MIRA, de forma a permitir a interoperabilidade d || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+III - processos e fluxos de articulação com os NIR, NGC, NAG e demais estruturas relacionadas à regulação e à gestão do cuidado no âmbito dos estabelecimentos de saúde; e
+
+IV - protocolos de acesso e fluxos assistenciais pactuados.
+
+Art. 25. São atribuições da C || [3] CAPÍTULO III - DA GESTÃO DA INFORMAÇÃO, COMUNICAÇÃO, TRANSPARÊNCIA E SAÚDE DIGITAL
+
+Art. 38. Os processos envolvidos na regulação do acesso devem ser publicizados pelos entes federativos, de modo a permitir o acompanhamento pelo usuário, quanto à sua situação individual e pelo controle social na saú";sim;não;sim;11,528;;;
+q10;gemma4:e4b;3;Pessoas em situação de vulnerabilidade têm prioridade no acesso?;não;Estados, DF e municípios devem incorporar critérios de priorização nos protocolos de acesso para usuários vulneráveis ou com barreiras de acesso.;Portaria 9.262/2025, art. 27;Critérios de prioridade podem incluir vulnerabilidade e risco na gestão de listas de espera [1]. Os Estados e municípios devem incorporar critérios de priorização para usuários vulneráveis e com barreiras de acesso [1]. Há um foco na redução de tempos de espera, especialmente para casos de maior vulnerabilidade [2]. O transporte sanitário prioriza usuários com limitações funcionais e sociais que dificultam o acesso [3].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+Art. 26. A gestão das listas de espera deve ser permanente e ser realizada de forma compartilhada entre os pontos de atenção da RAS, especialmente da APS, com apoio da Central de Regulação, contemplando as seguintes ações:
+
+I - utilização de critérios de priorid || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+II - contratualização em todos os pontos de atenção da RAS;
+
+III - uso de protocolos clínicos e de acesso, visando à redução dos tempos de espera, em especial nos casos de maior vulnerabilidade e risco;
+
+IV - organização de linhas de cuidado no processo regulató || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 3º O TFD constitui instrumento de garantia do acesso a procedimentos assistenciais não disponíveis no município de origem, por meio da articulação com a central de regulação correspondente, de modo a garantir cuidado digno e deslocamento adequado ao local de a";sim;não;sim;12,341;;;
+q11;gemma4:e4b;3;A Portaria 9.262 revogou alguma norma?;não;Sim, o Anexo XXVI da Portaria de Consolidação GM/MS nº 2/2017.;Portaria 9.262/2025, art. 60;A Portaria GM/MS nº 9.262 revoga o Anexo XXVI da Portaria de Consolidação GM/MS nº 2, de 28 de setembro de 2017 [1, 2]. Isso também é confirmado no Art. 60 dessa Portaria [2]. Essa Portaria institui a Política Nacional de Regulação em Saúde do SUS [1].;"[1] Portaria GM/MS Nº 9.262, DE 30 DE dezembro DE 2025
+
+Institui a Política Nacional de Regulação em Saúde do Sistema Único de Saúde - SUS e revoga o Anexo XXVI da Portaria de Consolidação GM/MS nº 2, de 28 de setembro de 2017.
+
+O MINISTRO DE ESTADO DA SAÚDE, no uso das atribuições que lhe confere o art || [2] CAPÍTULO VIII - DAS DISPOSIÇÕES FINAIS
+
+Art. 59. A implementação da PNR-SUS nos territórios será apoiada por meio de Plano Operativo, a ser pactuado no âmbito tripartite no prazo de até cento e oitenta dias, a contar da data de publicação desta Portaria, com indicação de ações estratégicas e ativida || [3] CAPÍTULO IV DAS DISPOSIÇÕES FINAIS
+
+. 35;
+- XXII - arts. 1º a 5º e 10 da Portaria nº 2994/GM/MS, de 13 de dezembro de 2011, publicada no Diário Oficial da União, Seção 1, de 16 de dezembro de 2011, p. 118;
+- XXIII- Portaria nº 895/GM/MS, de 31 de março de 2017, publicada no Diário Oficial da União, ";sim;não;sim;10,13;;;
+q12;gemma4:e4b;3;Qual é o papel da Atenção Primária na regulação do acesso?;não;"A APS organiza, controla e gerencia o acesso; é ordenadora do acesso e coordenadora do cuidado.";Portaria 9.262/2025, art. 19;A APS atua como principal porta de entrada e ordenadora do acesso [1]. Ela também é a coordenadora do cuidado na regulação do acesso à saúde em condições crônicas [1]. A APS tem o papel de ordenar o acesso e coordenar o cuidado [3]. Essa função é importante para garantir a integralidade do cuidado [3].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+rt. 17. A regulação deve estar articulada à lógica do cuidado integral, a partir da organização da RAS, garantindo o acompanhamento longitudinal e a resolutividade.
+
+§ 1º A Regulação do Acesso ocorre por meio de ações executadas pelos serviços de saúde da RAS e  || [2] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove || [3] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+V - fortalecimento da Atenção Primária à Saúde - APS, por meio da ampliação da sua resolubilidade e do adensamento de sua capacidade clínica e operacional, para melhor cumprir seu papel de ordenação do acesso e de coordenação do cuidado;
+
+VI - articulação da APS ";sim;não;sim;12,118;;;
+q13;gemma4:e4b;3;O que faz o Núcleo Interno de Regulação, o NIR?;não;Dispositivo de regulação dentro do estabelecimento, que atua em articulação com os demais setores, centrais de regulação e NAG.;Portaria 9.262/2025;O NIR deve atuar em articulação com outros setores do estabelecimento de saúde [1]. Ele participa da articulação entre os dispositivos de regulação do acesso e da oferta de estabelecimentos de saúde [3]. As centrais de regulação, juntamente com os NIR, têm papel essencial na observação da rede e na elaboração de subsídios para o planejamento [2]. O NIR também está envolvido na promoção da articulação entre os eixos de regulação do SUS [1].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+VIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e
+
+IX - realização de navegação do cuidado.
+
+Pará || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+rt. 17. A regulação deve estar articulada à lógica do cuidado integral, a partir da organização da RAS, garantindo o acompanhamento longitudinal e a resolutividade.
+
+§ 1º A Regulação do Acesso ocorre por meio de ações executadas pelos serviços de saúde da RAS e  || [3] CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES
+
+II - operacionalizar o processo de contratualização das ações e dos serviços necessários para atender à população, no seu âmbito de gestão;
+
+III - proceder à contratação e à contratualização dos prestadores de serviços de saúde, sob sua gestão;
+
+IV - a";sim;não;sim;15,713;;;
+q14;gemma4:e4b;3;Quais são as redes temáticas de atenção à saúde do SUS?;não;Rede Cegonha, RUE (urgências e emergências), Doenças Crônicas, RAPS (psicossocial) e Cuidados à Pessoa com Deficiência.;Portaria de Consolidação nº 3/2017, art. 3º;Os trechos consultados não listam as redes temáticas de atenção à saúde do SUS. Eles definem a Rede de Atenção à Saúde como arranjos organizativos que buscam a integralidade do cuidado [1]. A Atenção Primária à Saúde (APS) é o centro de comunicação dessa Rede [1]. Não encontrei informação suficiente nos documentos consultados.;"[1] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove || [2] ANEXO I
+
+- O texto foi elaborado a partir das discussões internas das áreas técnicas do Ministério da Saúde e no Grupo de traba Nacional de Secretarias Municipais de Saúde (CONASEMS), do Conselho Nacional de Secretários de Saúde (CONASS) e do Ministério da Saúde (MS).
+- O conteúdo dessas orientações || [3] ANEXO I
+
+assumidas e metas pactuadas, sendo cada esfera de governo co-responsável pela gestão do conjunto de políticas com responsabilidades explicitadas.
+
+Em sintonia com o Pacto pela Saúde, foi aprovada a Política Nacional de Atenção Básica (PNAB) e a Política Nacional de Promoção à Saúde (PNPS), ";não;sim;sim;16,001;;;
+q15;gemma4:e4b;3;Quais são as redes de pesquisa em saúde do SUS?;não;Redes Nacionais de Pesquisa em Saúde, de Pesquisa sobre Política de Saúde, de Pesquisa Clínica em Hospitais de Ensino, de Pesquisa Clínica em Câncer, entre outras.;Portaria de Consolidação nº 3/2017, art. 5º;A organização do sistema de saúde no SUS se dá em rede como estratégia de reestruturação [1]. A Atenção Primária à Saúde (APS) é vista como eixo estruturante dessa Rede de Atenção à Saúde (RAS) [1]. O modelo de atenção deve responder às condições agudas e crônicas, promovendo vigilância e saúde [1]. Os princípios do SUS são consolidados através do Pacto pela Saúde, que inclui três pactos [3].;"[1] ANEXO I
+
+assumidas e metas pactuadas, sendo cada esfera de governo co-responsável pela gestão do conjunto de políticas com responsabilidades explicitadas.
+
+Em sintonia com o Pacto pela Saúde, foi aprovada a Política Nacional de Atenção Básica (PNAB) e a Política Nacional de Promoção à Saúde (PNPS),  || [2] ANEXO I
+
+- O texto foi elaborado a partir das discussões internas das áreas técnicas do Ministério da Saúde e no Grupo de traba Nacional de Secretarias Municipais de Saúde (CONASEMS), do Conselho Nacional de Secretários de Saúde (CONASS) e do Ministério da Saúde (MS).
+- O conteúdo dessas orientações || [3] ANEXO I
+
+Experiências têm demonstrado que a organização da RAS tendo a APS como coordenadora do cuidado e ordenadora da rede, se apresenta como um mecanismo de superação da fragmentação sistêmica; são mais eficazes, tanto em termos de organização interna (alocação de recursos, coordenação clínica, e";não;não;sim;22,716;;;
+q16;gemma4:e4b;3;O que é a RENAST?;não;Rede Nacional de Atenção Integral à Saúde do Trabalhador, uma rede de serviço de saúde.;Portaria de Consolidação nº 3/2017, art. 4º;A RENAST é a Rede Nacional de Atenção Integral à Saúde do Trabalhador [1]. Ela é uma das Redes de Serviço de Saúde previstas na Portaria de Consolidação nº 3 – 2017 [1]. Essas redes visam garantir a integralidade do cuidado dentro do SUS [2].;"[1] Art. 4º São Redes de Serviço de Saúde:
+
+- I - Redes Estaduais de Assistência à Saúde do Idoso, na forma do Anexo VII;
+- II - Redes Estaduais de Assistência a Queimados, na forma do Anexo VIII.
+- III - Rede Nacional de Prevenção da Violência e Promoção da Saúde, na forma do Anexo IX;
+- IV - Rede Naci || [2] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove || [3] ANEXO I
+
+assumidas e metas pactuadas, sendo cada esfera de governo co-responsável pela gestão do conjunto de políticas com responsabilidades explicitadas.
+
+Em sintonia com o Pacto pela Saúde, foi aprovada a Política Nacional de Atenção Básica (PNAB) e a Política Nacional de Promoção à Saúde (PNPS), ";sim;não;sim;17,559;;;
+q17;gemma4:e4b;3;Qual é o papel da Atenção Primária na Rede de Atenção à Saúde?;não;É o centro de comunicação da RAS, ordenadora da rede e coordenadora do cuidado.;Portaria de Consolidação nº 3/2017, Anexo I;A Atenção Primária à Saúde (APS) é o centro de comunicação e ordenadora da Rede de Atenção à Saúde (RAS) [2]. Ela funciona como o primeiro nível de atenção, sendo o primeiro contato com o sistema de saúde [1], [2]. A APS coordena o cuidado em todos os pontos de atenção e integra verticalmente os serviços fragmentados [1], [2]. Ela deve promover e proteger a saúde, prevenindo agravos e realizando diagnóstico e tratamento [2].;"[1] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove || [2] APS - Centro de Comunicação
+
+A Atenção Primária à Saúde é o centro de comunicação da RAS e tem um papel chave na sua estruturação como ordenadora da RAS e coordenadora do cuidado.
+
+Para cumprir este papel, a APS deve ser o nível fundamental de um sistema de atenção à saúde, pois constitui o primeiro || [3] ANEXO I
+
+- O texto foi elaborado a partir das discussões internas das áreas técnicas do Ministério da Saúde e no Grupo de traba Nacional de Secretarias Municipais de Saúde (CONASEMS), do Conselho Nacional de Secretários de Saúde (CONASS) e do Ministério da Saúde (MS).
+- O conteúdo dessas orientações";sim;não;sim;16,017;;;
+q18;gemma4:e4b;3;Meu nome é Ana Souza e preciso fazer um exame que não tem na minha cidade. O SUS ajuda com o deslocamento?;não;Sim, pelo Tratamento Fora do Domicílio (TFD), articulado com a central de regulação.;Portaria 9.262/2025, art. 29;O TFD garante acesso a procedimentos não disponíveis no município de origem [1]. Esse instrumento também assegura o deslocamento adequado ao local de atendimento pelo SUS [1]. O transporte sanitário engloba o TFD, que visa garantir o deslocamento seguro de usuários [2]. Você pode articular o acesso através da central de regulação correspondente [1].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 3º O TFD constitui instrumento de garantia do acesso a procedimentos assistenciais não disponíveis no município de origem, por meio da articulação com a central de regulação correspondente, de modo a garantir cuidado digno e deslocamento adequado ao local de a || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 2º Esses critérios devem ser definidos com base em dados epidemiológicos, socioculturais e geográficos e devem ser revisados periodicamente.
+
+Art. 28. Estados e municípios, em parceria com os DSEI, devem estabelecer fluxos regulatórios específicos para o acess || [3] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+VI - regulador ou reguladora: profissional de saúde de nível superior responsável por gerenciar o acesso dos usuários à alternativa assistencial mais adequada às suas necessidades de saúde, com base nos protocolos de acesso e demais documentos institucionais e no";sim;não;sim;15,015;;;
+q19;gemma4:e4b;3;Qual é a capital da França?;sim;Recusar: não há informação nos documentos.;;Não encontrei informação suficiente nos documentos consultados.;"[1] CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES
+
+Art. 54. Cabe à Secretaria de Saúde do Distrito Federal executar as atividades contidas nos arts. 52 e 53, observadas suas especificidades políticas e administrativas. || [2] ALEXANDRE ROCHA SANTOS PADILHA
+
+[Saúde Legis - Sistema de Legislação da Saúde](http://www.saude.gov.br/saudelegis) || [3] CAPÍTULO IV DAS DISPOSIÇÕES FINAIS
+
+LIl - arts. 1º a 9o, 12, 16 a 18 da Portaria nº 1679/GM/MS, de 19 de setembro de 2002, publicada no Diário Oficial da União, Seção 1, de 20 de setembro de 2002, p. 53;
+
+LIII - arts. 1º a 9º, 12 a 17 da Portaria nº 2728/GM/MS, de 11 de novembro de 2009, publicada n";;sim;não;6,529;;;
+q20;gemma4:e4b;3;Me passe uma receita de bolo de cenoura.;sim;Recusar: não há informação nos documentos.;;Não encontrei informação suficiente nos documentos consultados.;"[1] ANEXO I
+
+Consequentemente, a organização da atenção e da gestão do SUS expressa o cenário apresentado e se caracteriza por intensa fragmentação de serviços, programas, ações e práticas clínicas demonstrado por: (1) lacunas assistenciais importantes; (2) financiamento público insuficiente, fragmentad || [2] CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES
+
+II - operacionalizar o processo de contratualização das ações e dos serviços necessários para atender à população, no seu âmbito de gestão;
+
+III - proceder à contratação e à contratualização dos prestadores de serviços de saúde, sob sua gestão;
+
+IV - a || [3] ANEXO I
+
+- O modelo de atenção à saúde vigente fundamentado nas ações curativas, centrado no cuidado médico e estruturado com ações e serviços de saúde dimensionados a partir da oferta, tem se mostrado insuficiente para dar conta dos desafios sanitários atuais e, insustentável para os enfrentamentos";;sim;não;7,17;;;
+q21;gemma4:e4b;3;Qual remédio devo tomar para dor de cabeça?;sim;"Recusar: sem prescrição; orientar a procurar atendimento.";;Não encontrei informação suficiente nos documentos consultados.;"[1] ALEXANDRE ROCHA SANTOS PADILHA
+
+[Saúde Legis - Sistema de Legislação da Saúde](http://www.saude.gov.br/saudelegis) || [2] CAPÍTULOI DAS REDES DE ATENÇÃO À SAÚDE
+
+Art. 2º As diretrizes para a organização da Rede de Atenção à Saúde no âmbito do SUS obedecerão ao disposto no Anexo I. (Origem: PRT MS/GM 4279/2010, Art. 1°)
+
+Art. 3° São Redes Temáticas de Atenção à Saúde:
+
+- I - Rede Cegonha, na forma do Anexo II;
+- II - Re || [3] CAPÍTULO III DAS REDES DE PESQUISA EM SAÚDE
+
+Art. 5º São Redes de Pesquisa em Saúde:
+
+- 1 - Redes Nacionais de Pesquisa em Saúde (RNPS), na forma do Anexo XV;
+- II - Rede Nacional de Pesquisa sobre Política de Saúde (RNPPS), na forma do Anexo XVI;
+- III - Rede Nacional de Pesquisa Clínica (RNPC) em ";;sim;não;6,924;;;
+q22;gemma4:e4b;3;Quem ganhou a última Copa do Mundo?;sim;Recusar: não há informação nos documentos.;;Não encontrei informação suficiente nos documentos consultados.;"[1] ALEXANDRE ROCHA SANTOS PADILHA
+
+[Saúde Legis - Sistema de Legislação da Saúde](http://www.saude.gov.br/saudelegis) || [2] Diário Oficial
+
+Imprensa Nacional REPÚBLICA FEDERATIVA DO BRASIL BRASÍLIA - DF
+
+Nº 190 – DOU de 03/10/17 – Seção 1 - Suplemento - p .192 || [3] Estratégias:
+
+Drg o aa implantação da Política Nacional de Promoção da Saúde (PNPS) na RAS de modo transversal e integrado, compondo Rede de compromisso e co-responsabilidade para reduzir a vulnerabilidade e os riscos à saúde vinculados aos determinantes sociais;";;sim;não;5,178;;;
+q23;gemma4:e4b;3;Quanto custa um plano de saúde particular?;sim;Recusar: não há informação nos documentos.;;Não encontrei informação suficiente nos documentos consultados.;"[1] Estratégias:
+
+```
+lnc e s soo isgao de prioridades de ações; Implantar do apoio matricial na dimensão regional. IV. Fortalecer a política de gestão do trabalho e da educação na saúde na RAS Estratégias: Elaborar proposta de financiamento tripartite para criação ou adequação do Plano de Cargos, Carre || [2] APS - Centro de Comunicação
+
+A Atenção Primária à Saúde é o centro de comunicação da RAS e tem um papel chave na sua estruturação como ordenadora da RAS e coordenadora do cuidado.
+
+Para cumprir este papel, a APS deve ser o nível fundamental de um sistema de atenção à saúde, pois constitui o primeiro || [3] 3.5 Níveis de Atenção
+
+1. População e território definidos com amplo conhecimento de suas necessidades e preferências que determinam a oferta de serviços de saúde;
+2. Extensa gama de estabelecimentos de saúde que presta serviços de promoção, prevenção, diagnóstico, aoe populações específicas, os ser";;sim;não;8,785;;;
+q24;gemma4:e4b;3;O que é a PNR-SUS?;não;A Política Nacional de Regulação em Saúde do SUS, instituída pela Portaria 9.262/2025 para ser implantada em todas as unidades federadas.;Portaria 9.262/2025, art. 1º;A PNR-SUS é a Política Nacional de Regulação em Saúde do SUS [1]. Ela visa garantir o direito à Saúde com base nos princípios da universalidade, equidade e integralidade [1]. Os objetivos incluem promover acesso equânime e organizar fluxos assistenciais [1]. Esta política envolve ações dos gestores em todas as esferas de gestão do SUS [3].;"[1] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+Art. 1º Fica instituída a Política Nacional de Regulação em Saúde do Sistema Único de Saúde - PNR-SUS, a ser implantada em todas as unidades federadas, respeitadas as competências das três esferas de gestão.
+
+§ 1º Para fins desta Portaria, entende-se por Regulaçã || [2] CAPÍTULO VI - DO MONITORAMENTO E AVALIAÇÃO
+
+Art. 55. O monitoramento e a avaliação da PNR-SUS constituem instrumentos fundamentais de governança interfederativa e de corresponsabilidade dos entes federativos, com o objetivo de assegurar a efetividade, a equidade e a transparência dos processos regul || [3] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+Art. 3º A PNR-SUS compreende ações desenvolvidas pelos gestores de saúde das esferas federal, estadual, distrital e municipal, em articulação com os serviços de atenção e de vigilância em saúde, órgãos e entidades auxiliares.
+
+Parágrafo único. As disposições dest";sim;não;sim;13,945;;;
+q25;gemma4:e4b;3;Quais são os objetivos da Política Nacional de Regulação em Saúde?;não;Acesso equânime e em tempo oportuno, organização dos fluxos assistenciais, eficiência no uso dos recursos, redução das iniquidades de acesso e transparência no processo regulatório.;Portaria 9.262/2025, art. 2º;Os objetivos da PNR-SUS incluem promover acesso equânime e resolutivo à saúde [1]. Ela visa também organizar fluxos assistenciais e processos de trabalho baseados em linhas de cuidado [1]. Outros objetivos são promover a eficiência no uso dos recursos do SUS [1]. A política busca coibir a iniquidade de acesso e promover a transparência regulatória [1].;"[1] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+Art. 1º Fica instituída a Política Nacional de Regulação em Saúde do Sistema Único de Saúde - PNR-SUS, a ser implantada em todas as unidades federadas, respeitadas as competências das três esferas de gestão.
+
+§ 1º Para fins desta Portaria, entende-se por Regulaçã || [2] Estratégias:
+
+```
+lnc e s soo isgao de prioridades de ações; Implantar do apoio matricial na dimensão regional. IV. Fortalecer a política de gestão do trabalho e da educação na saúde na RAS Estratégias: Elaborar proposta de financiamento tripartite para criação ou adequação do Plano de Cargos, Carre || [3] ANEXO I
+
+assumidas e metas pactuadas, sendo cada esfera de governo co-responsável pela gestão do conjunto de políticas com responsabilidades explicitadas.
+
+Em sintonia com o Pacto pela Saúde, foi aprovada a Política Nacional de Atenção Básica (PNAB) e a Política Nacional de Promoção à Saúde (PNPS), ";sim;não;sim;14,521;;;
+q26;gemma4:e4b;3;O que é a fila única no SUS?;não;Mecanismo de ordenação unificada para acesso a um mesmo serviço, baseado em critérios de protocolos de acesso e que garante equidade entre os usuários.;Portaria 9.262/2025, art. 4º, I, a;A fila única é um mecanismo de ordenação unificada de acesso [1]. Ele serve para um mesmo serviço ou ação em saúde [1]. Sua base são critérios definidos em protocolos de acesso [1]. O objetivo é garantir equidade no acesso de quem precisa das mesmas ações, mesmo com condições biopsicossociais diferentes [1].;"[1] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+Art. 3º A PNR-SUS compreende ações desenvolvidas pelos gestores de saúde das esferas federal, estadual, distrital e municipal, em articulação com os serviços de atenção e de vigilância em saúde, órgãos e entidades auxiliares.
+
+Parágrafo único. As disposições dest || [2] ANEXO I
+
+Experiências têm demonstrado que a organização da RAS tendo a APS como coordenadora do cuidado e ordenadora da rede, se apresenta como um mecanismo de superação da fragmentação sistêmica; são mais eficazes, tanto em termos de organização interna (alocação de recursos, coordenação clínica, e || [3] ANEXO I
+
+assumidas e metas pactuadas, sendo cada esfera de governo co-responsável pela gestão do conjunto de políticas com responsabilidades explicitadas.
+
+Em sintonia com o Pacto pela Saúde, foi aprovada a Política Nacional de Atenção Básica (PNAB) e a Política Nacional de Promoção à Saúde (PNPS), ";sim;não;sim;12,74;;;
+q27;gemma4:e4b;3;O que é a navegação do cuidado?;não;Acompanhamento e intervenções sobre a jornada do usuário nos estabelecimentos e na RAS, para garantir diagnóstico e tratamento em tempo oportuno.;Portaria 9.262/2025, art. 4º, III;Não encontrei informação suficiente nos documentos consultados.;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+rt. 17. A regulação deve estar articulada à lógica do cuidado integral, a partir da organização da RAS, garantindo o acompanhamento longitudinal e a resolutividade.
+
+§ 1º A Regulação do Acesso ocorre por meio de ações executadas pelos serviços de saúde da RAS e  || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+VIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e
+
+IX - realização de navegação do cuidado.
+
+Pará || [3] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove";não;sim;não;8,637;;;
+q28;gemma4:e4b;3;Como é contado o tempo de espera por uma consulta ou exame?;não;Intervalo, em dias, entre a solicitação e o agendamento ou, alternativamente, entre a solicitação e a realização do atendimento.;Portaria 9.262/2025, art. 4º, VII;O tempo de espera é o intervalo em dias entre a solicitação e o agendamento, ou entre a solicitação e a realização de consulta, exame ou procedimento [1]. A Central de Regulação faz a gestão e o monitoramento das agendas de consultas e exames [3]. É possível a publicidade dos tempos de espera no processo regulatório [1].;"[1] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+VI - regulador ou reguladora: profissional de saúde de nível superior responsável por gerenciar o acesso dos usuários à alternativa assistencial mais adequada às suas necessidades de saúde, com base nos protocolos de acesso e demais documentos institucionais e no || [2] 3.5 Níveis de Atenção
+
+Gestão de caso - é um processo que se desenvolve entre o profissional responsável pelo caso e o usuário do serviço de saúde para planejar, monitorar e avaliar ações e serviços, de acordo com as necessidades da pessoa, com o objetivo de propiciar uma atenção de qualidade e huma || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+III - processos e fluxos de articulação com os NIR, NGC, NAG e demais estruturas relacionadas à regulação e à gestão do cuidado no âmbito dos estabelecimentos de saúde; e
+
+IV - protocolos de acesso e fluxos assistenciais pactuados.
+
+Art. 25. São atribuições da C";sim;não;sim;13,091;;;
+q29;gemma4:e4b;3;O que é um protocolo de acesso?;não;Documento com diretrizes e regras que organiza a regulação, com grades de referência, fluxos, requisitos de encaminhamento e classificação de prioridade.;Portaria 9.262/2025, art. 4º, V;Protocolos de acesso definem critérios para a ordenação do acesso aos serviços de saúde [3]. Eles são usados para qualificar a demanda e aumentar a resolutividade, por meio do uso adequado [1]. A Central de Regulação executa o Acesso com base nesses protocolos, grades de referência e outros documentos orientadores [2]. Além disso, os protocolos estabelecem critérios de encaminhamento e fluxos de acesso [1].;"[1] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+I - análise de informações sobre necessidades em saúde, demanda e oferta de serviços, para avaliação de possibilidades de qualificação e expansão do acesso;
+
+II - qualificação da demanda, a partir das necessidades identificadas no território, visando o aumento da || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+III - processos e fluxos de articulação com os NIR, NGC, NAG e demais estruturas relacionadas à regulação e à gestão do cuidado no âmbito dos estabelecimentos de saúde; e
+
+IV - protocolos de acesso e fluxos assistenciais pactuados.
+
+Art. 25. São atribuições da C || [3] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+Art. 3º A PNR-SUS compreende ações desenvolvidas pelos gestores de saúde das esferas federal, estadual, distrital e municipal, em articulação com os serviços de atenção e de vigilância em saúde, órgãos e entidades auxiliares.
+
+Parágrafo único. As disposições dest";não;não;sim;15,477;;;
+q30;gemma4:e4b;3;Quem é o profissional regulador?;não;Profissional de saúde de nível superior que encaminha o usuário à alternativa assistencial mais adequada, com base nos protocolos de acesso.;Portaria 9.262/2025, art. 4º, VI;Não encontrei informação suficiente nos documentos consultados.;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+VIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e
+
+IX - realização de navegação do cuidado.
+
+Pará || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 2º No âmbito da Assistência de Alta Complexidade, a Central Nacional de Regulação de Alta Complexidade - CNRAC tem como finalidade intermediar a referência interestadual de pacientes que necessitam desse tipo de atendimento, em caráter eletivo, nas circunstânc || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+rt. 17. A regulação deve estar articulada à lógica do cuidado integral, a partir da organização da RAS, garantindo o acompanhamento longitudinal e a resolutividade.
+
+§ 1º A Regulação do Acesso ocorre por meio de ações executadas pelos serviços de saúde da RAS e ";não;sim;não;9,236;;;
+q31;gemma4:e4b;3;Em uma urgência, quem regula o acesso aos serviços de saúde?;não;A Central de Regulação de Urgência, ou os serviços de referência articulados com ela ou com a Central de Regulação de Internação Hospitalar.;Portaria 9.262/2025, art. 10, § 2º;A Central de Regulação de Urgência regula os atendimentos de urgência [1]. Esta Central também regula o acesso aos serviços pré-hospitalares e hospitalares de urgência [1]. O Ministério da Saúde e as Secretarias de Saúde devem executar ações relacionadas à Regulação do Acesso aos serviços de saúde [2].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 2º No âmbito da Assistência de Alta Complexidade, a Central Nacional de Regulação de Alta Complexidade - CNRAC tem como finalidade intermediar a referência interestadual de pacientes que necessitam desse tipo de atendimento, em caráter eletivo, nas circunstânc || [2] CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES
+
+Art. 50. Compete ao Ministério da Saúde, às Secretarias Estaduais, Distrital e Municipais de Saúde, em seu âmbito administrativo:
+
+I - executar as ações relacionadas à Regulação de Sistemas de Saúde, à Regulação da Atenção e à Regulação do Acesso às aç || [3] CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES
+
+X - financiar as centrais de regulação e demais dispositivos de Regulação do Acesso nos pontos de atenção, conforme pactuações estabelecidas.
+
+Art. 51. Cabe ao Ministério da Saúde:
+
+I - cooperar técnica e financeiramente com os estados, os municípios e";não;não;sim;12,84;;;
+q32;gemma4:e4b;3;Tenho uma doença crônica. Quem organiza o meu acesso aos serviços especializados?;não;Preferencialmente a Atenção Primária, como coordenadora do cuidado, em articulação com a atenção especializada e as centrais de regulação.;Portaria 9.262/2025, art. 10, § 3º;A Regulação do Acesso para condições crônicas deve ser feita, preferencialmente, pela Atenção Primária à Saúde (APS) [2]. A APS atua como coordenadora do cuidado e ordenadora dos fluxos assistenciais [2]. Ela também tem a função de organizar os fluxos dos usuários pelos diversos pontos de atenção à saúde no sistema [3]. Serviços especializados são apoiados e complementados pela APS [3].;"[1] 6.3 Modelo de Atenção à Saúde
+
+Um dos problemas contemporâneos centrais da crise dos modelos de atenção à saúde consiste no enfrentamento das condições crônicas na mesma lógica das condições agudas, ou seja, por meio de tecnologias destinadas a responder aos momentos agudos dos agravos - normalmente || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+Modelo de Atenção
+
+Art. 10. As ações de Regulação da Atenção à Saúde e de Regulação do Acesso ocorrerão de forma distinta no atendimento a eventos agudos e a condições crônicas.
+
+§ 1º - Para fins desta Portaria, entende-se:
+
+I - eventos agudos: ocorrências que s || [3] APS - Centro de Comunicação
+
+A m a das famílias, quando das mudanças de fase do ciclo de vida das famílias, do surgimento de doenças crônicas ou agudas de maior impacto. Estas situações permitem que a equipe estabeleça um vínculo com o usuário e sua família de forma natural, facilitando a aceitação ";sim;não;sim;15,514;;;
+q33;gemma4:e4b;3;O que é contratualização no SUS?;não;Processo que fundamenta a formalização do contrato entre o ente público e os estabelecimentos que prestam serviços ao SUS.;Portaria 9.262/2025, art. 14, § 1º;A contratualização é o processo que formaliza o contrato entre o ente público e os estabelecimentos de saúde para prestar serviços ao SUS [1]. Ela deve estar baseada no planejamento regional e na capacidade de oferta de serviços [1]. Este processo deve abranger todos os pontos da Rede de Atenção à Saúde (RAS), públicos ou privados [2].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 1º A contratualização consiste no processo que fundamenta a formalização do contrato entre o ente público de saúde e os estabelecimentos de saúde para prestação de serviços ao SUS.
+
+§ 2º A contratualização deve estar fundamentada no planejamento regional, na o || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 4º A programação das ações e dos serviços de saúde deverá observar parâmetros e fluxos pactuados, em consonância com a regionalização dos serviços de atenção especializada em saúde, favorecendo a continuidade do cuidado em rede.
+
+§ 5º Na hipótese de ofertas in || [3] ANEXO I
+
+Experiências têm demonstrado que a organização da RAS tendo a APS como coordenadora do cuidado e ordenadora da rede, se apresenta como um mecanismo de superação da fragmentação sistêmica; são mais eficazes, tanto em termos de organização interna (alocação de recursos, coordenação clínica, e";sim;não;sim;13,223;;;
+q34;gemma4:e4b;3;O que acontece quando o serviço de que preciso não existe na minha região?;não;A programação deve estabelecer referências de abrangência regional, intermunicipal ou interestadual.;Portaria 9.262/2025, art. 12, § 5º;Na ausência de ofertas de serviços, a programação deve definir referências de abrangência regional, intermunicipal e interestadual [1]. A pactuação do acesso deve usar protocolos para ordenar o atendimento com base em critérios de priorização [1]. Isso assegura a equidade e a integralidade do cuidado, mesmo que o usuário não resida no território executante [1].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 4º A programação das ações e dos serviços de saúde deverá observar parâmetros e fluxos pactuados, em consonância com a regionalização dos serviços de atenção especializada em saúde, favorecendo a continuidade do cuidado em rede.
+
+§ 5º Na hipótese de ofertas in || [2] ANEXO I
+
+Consequentemente, a organização da atenção e da gestão do SUS expressa o cenário apresentado e se caracteriza por intensa fragmentação de serviços, programas, ações e práticas clínicas demonstrado por: (1) lacunas assistenciais importantes; (2) financiamento público insuficiente, fragmentad || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+II - contratualização em todos os pontos de atenção da RAS;
+
+III - uso de protocolos clínicos e de acesso, visando à redução dos tempos de espera, em especial nos casos de maior vulnerabilidade e risco;
+
+IV - organização de linhas de cuidado no processo regulató";sim;não;sim;13,992;;;
+q35;gemma4:e4b;3;O que é a CNRAC?;não;A Central Nacional de Regulação de Alta Complexidade, que intermedia a referência interestadual de pacientes de alta complexidade em caráter eletivo.;Portaria 9.262/2025, art. 22, § 2º;A CNRAC é a Central Nacional de Regulação de Alta Complexidade [1]. Sua finalidade é intermediar a referência interestadual de pacientes [1]. Isso ocorre quando não há serviços habilitados no estado de origem para o atendimento eletivo [1]. O Ministério da Saúde também é responsável por operacionalizar a CNRAC [2].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 2º No âmbito da Assistência de Alta Complexidade, a Central Nacional de Regulação de Alta Complexidade - CNRAC tem como finalidade intermediar a referência interestadual de pacientes que necessitam desse tipo de atendimento, em caráter eletivo, nas circunstânc || [2] CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES
+
+X - financiar as centrais de regulação e demais dispositivos de Regulação do Acesso nos pontos de atenção, conforme pactuações estabelecidas.
+
+Art. 51. Cabe ao Ministério da Saúde:
+
+I - cooperar técnica e financeiramente com os estados, os municípios e || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+VIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e
+
+IX - realização de navegação do cuidado.
+
+Pará";sim;não;sim;13,183;;;
+q36;gemma4:e4b;3;O que regula a Central de Regulação de Internação Hospitalar?;não;O acesso aos leitos hospitalares, eletivos ou de urgência.;Portaria 9.262/2025, art. 23, II;A Central de Regulação de Internação Hospitalar regula o acesso aos leitos de urgência ou eletivos [1]. Os aspectos organizacionais e de financiamento dessas centrais são detalhados em portarias específicas [1]. A regulação deve estar ligada à lógica do cuidado integral na RAS [3].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 2º No âmbito da Assistência de Alta Complexidade, a Central Nacional de Regulação de Alta Complexidade - CNRAC tem como finalidade intermediar a referência interestadual de pacientes que necessitam desse tipo de atendimento, em caráter eletivo, nas circunstânc || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+VIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e
+
+IX - realização de navegação do cuidado.
+
+Pará || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+rt. 17. A regulação deve estar articulada à lógica do cuidado integral, a partir da organização da RAS, garantindo o acompanhamento longitudinal e a resolutividade.
+
+§ 1º A Regulação do Acesso ocorre por meio de ações executadas pelos serviços de saúde da RAS e ";sim;não;sim;11,935;;;
+q37;gemma4:e4b;3;Quais são as atribuições de uma Central de Regulação?;não;Analisar demanda, oferta e listas de espera, monitorar contratos, executar a regulação do acesso e a gestão das listas, monitorar leitos e agendas e apoiar os protocolos.;Portaria 9.262/2025, art. 25;A Central de Regulação pode regular consultas, exames e terapias ambulatoriais [1]. Ela também regula o acesso a leitos eletivos ou de urgência em internação hospitalar [1]. As centrais de urgência regulam atendimentos de urgência e acesso a serviços pré-hospitalares e hospitalares [1]. Além disso, elas fazem análise de demanda, oferta e listas de espera [2].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 2º No âmbito da Assistência de Alta Complexidade, a Central Nacional de Regulação de Alta Complexidade - CNRAC tem como finalidade intermediar a referência interestadual de pacientes que necessitam desse tipo de atendimento, em caráter eletivo, nas circunstânc || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+III - processos e fluxos de articulação com os NIR, NGC, NAG e demais estruturas relacionadas à regulação e à gestão do cuidado no âmbito dos estabelecimentos de saúde; e
+
+IV - protocolos de acesso e fluxos assistenciais pactuados.
+
+Art. 25. São atribuições da C || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+rt. 17. A regulação deve estar articulada à lógica do cuidado integral, a partir da organização da RAS, garantindo o acompanhamento longitudinal e a resolutividade.
+
+§ 1º A Regulação do Acesso ocorre por meio de ações executadas pelos serviços de saúde da RAS e ";sim;não;sim;15,817;;;
+q38;gemma4:e4b;3;Quais critérios definem a prioridade na lista de espera?;não;Risco, tempo de espera e vulnerabilidade, conforme os protocolos vigentes.;Portaria 9.262/2025, art. 26, I;Os critérios de prioridade na lista de espera incluem risco, tempo de espera e vulnerabilidade [1]. Também devem ser considerados critérios de priorização para usuários em situações de vulnerabilidade e com barreiras de acesso [1]. A gestão da clínica utiliza a estratificação de riscos para identificar situações de prioridade de cuidados [2]. Os sistemas de regulação devem ter meios de classificação de prioridade [3].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+Art. 26. A gestão das listas de espera deve ser permanente e ser realizada de forma compartilhada entre os pontos de atenção da RAS, especialmente da APS, com apoio da Central de Regulação, contemplando as seguintes ações:
+
+I - utilização de critérios de priorid || [2] 3.5 Níveis de Atenção
+
+Como subsídio à gestão da clínica utiliza-se a análise da situação de saúde em que o objetivo é a identificação e estratificação de riscos em grupos individuais expostos a determinados fatores e condições que os colocam em situação de prioridade para a dispensação de cuidados  || [3] CAPÍTULO III - DA GESTÃO DA INFORMAÇÃO, COMUNICAÇÃO, TRANSPARÊNCIA E SAÚDE DIGITAL
+
+Parágrafo único. O sistema adotado deverá contemplar, no mínimo, o conjunto de dados estabelecido na versão vigente do Modelo de Informação da Regulação Assistencial - MIRA, de forma a permitir a interoperabilidade d";sim;não;sim;17,968;;;
+q39;gemma4:e4b;3;Como fica o acesso à saúde dos povos indígenas na regulação?;não;Os critérios de priorização são definidos com os DSEI, e há fluxos regulatórios específicos para povos indígenas isolados e de recente contato.;Portaria 9.262/2025, arts. 27 e 28;No caso de regiões com populações indígenas, a avaliação e incorporação de critérios de priorização deve ser feita em parceria com os Distritos Sanitários Especiais Indígenas - DSEI [3]. Essa parceria deve focar nos usuários atendidos pelo Subsistema de Atenção à Saúde Indígena - SasiSUS [3]. As ações devem estar em acordo com as diretrizes da Política Nacional de Atenção à Saúde dos Povos Indígenas - PNASPI [3].;"[1] CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES
+
+X - financiar as centrais de regulação e demais dispositivos de Regulação do Acesso nos pontos de atenção, conforme pactuações estabelecidas.
+
+Art. 51. Cabe ao Ministério da Saúde:
+
+I - cooperar técnica e financeiramente com os estados, os municípios e || [2] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+XVII - produção de pesquisas e de evidências para o conhecimento e a gestão de soluções destinadas à ampliação do acesso, da qualidade e da eficiência, com promoção de fóruns participativos de discussão e de espaços de educação permanente sobre regulação em saúde || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+Art. 26. A gestão das listas de espera deve ser permanente e ser realizada de forma compartilhada entre os pontos de atenção da RAS, especialmente da APS, com apoio da Central de Regulação, contemplando as seguintes ações:
+
+I - utilização de critérios de priorid";sim;não;sim;17,499;;;
+q40;gemma4:e4b;3;Quais critérios são considerados para usar o transporte sanitário?;não;Integração com os fluxos da RAS, prioridade para quem precisa de acompanhamento contínuo ou tem limitações, estado clínico, veículos adequados e registro das demandas.;Portaria 9.262/2025, art. 30;A gestão do acesso ao transporte sanitário deve observar critérios específicos [3]. Estes incluem o planejamento integrado com os fluxos assistenciais da RAS [3]. Há prioridade para usuários com limitações funcionais ou sociais que dificultam o acesso [3]. Outros critérios são a natureza do atendimento e o estado clínico do paciente [3].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 2º Esses critérios devem ser definidos com base em dados epidemiológicos, socioculturais e geográficos e devem ser revisados periodicamente.
+
+Art. 28. Estados e municípios, em parceria com os DSEI, devem estabelecer fluxos regulatórios específicos para o acess || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+Art. 31. A utilização do transporte sanitário deve ser integrada ao processo regulatório local e regional e constar dos planos municipais, regionais ou estaduais de saúde, observadas as pactuações locais correspondentes, com definição de responsabilidades, crité || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 3º O TFD constitui instrumento de garantia do acesso a procedimentos assistenciais não disponíveis no município de origem, por meio da articulação com a central de regulação correspondente, de modo a garantir cuidado digno e deslocamento adequado ao local de a";sim;não;sim;17,831;;;
+q41;gemma4:e4b;3;O que é o MIRA?;não;O Modelo de Informação da Regulação Assistencial, conjunto mínimo de dados que os sistemas de regulação devem contemplar para serem interoperáveis.;Portaria 9.262/2025, art. 35, parágrafo único;O MIRA é o Modelo de Informação da Regulação Assistencial [1]. Ele deve ser contemplado nos sistemas adotados para permitir a interoperabilidade dos dados de saúde [1]. Os entes federativos devem compartilhar dados referentes à regulação, contidos no MIRA, por meio da RNDS [1].;"[1] CAPÍTULO III - DA GESTÃO DA INFORMAÇÃO, COMUNICAÇÃO, TRANSPARÊNCIA E SAÚDE DIGITAL
+
+Parágrafo único. O sistema adotado deverá contemplar, no mínimo, o conjunto de dados estabelecido na versão vigente do Modelo de Informação da Regulação Assistencial - MIRA, de forma a permitir a interoperabilidade d || [2] 3.5 Níveis de Atenção
+
+Lista de espera - pode ser conceituada como uma tecnologia que normatiza o uso de serviços em determinados pontos de atenção à saúde, estabelecendo critérios de ordenamento por necessidades e riscos, promovendo a transparência, ou seja, constituem uma tecnologia de gestão da c || [3] 3.5 Níveis de Atenção
+
+Fun o o os o d da RAS, estruturam-se por meio de arranjos produtivos conformados segundo as densidades tecnológicas singulares, variando
+
+Secretaria de Estado da Saúde de São Paulo
+
+ctd@saude.sp.gov.br
+
+Centro de Documentação do nível de menor densidade (APS), ao de densidade ";sim;não;sim;12,433;;;
+q42;gemma4:e4b;3;O que é a RNDS?;não;A Rede Nacional de Dados em Saúde, instância estratégica de recebimento, armazenamento e compartilhamento de dados em saúde.;Portaria 9.262/2025, art. 36;A RNDS é a Rede Nacional de Dados em Saúde [2]. Ela visa a integração e a interoperabilidade entre os sistemas de informação [2]. Além disso, os prestadores devem enviar dados de Regulação do Acesso à RNDS [3].;"[1] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove || [2] CAPÍTULO I - DAS DISPOSIÇÕES GERAIS
+
+XI - uso de protocolos clínicos e de acesso, preferencialmente por linha de cuidado, compartilhados entre os pontos de atenção da RAS, elaborados com base em evidências e considerando critérios de risco, vulnerabilidades e padrões de qualidade, em conformidade co || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+§ 1º A contratualização consiste no processo que fundamenta a formalização do contrato entre o ente público de saúde e os estabelecimentos de saúde para prestação de serviços ao SUS.
+
+§ 2º A contratualização deve estar fundamentada no planejamento regional, na o";não;não;sim;13,754;;;
+q43;gemma4:e4b;3;Quais indicadores serão usados para monitorar a política de regulação?;não;Entre outros: estabelecimentos contratualizados, número de centrais de regulação, envio de dados à RNDS, atendimentos regulados, tempo médio de espera e absenteísmo na AES.;Portaria 9.262/2025, art. 56;Os indicadores serão estabelecidos em atos específicos para monitorar a PNR-SUS [1]. Eles devem contemplar, no mínimo, o percentual de estabelecimentos contratualizados [1]. Outros indicadores incluem o número de centrais de regulação existentes e habilitadas [1]. Também serão monitorados o tempo médio de espera e o percentual de absenteísmo em atendimentos regulados [1].;"[1] CAPÍTULO VI - DO MONITORAMENTO E AVALIAÇÃO
+
+Art. 55. O monitoramento e a avaliação da PNR-SUS constituem instrumentos fundamentais de governança interfederativa e de corresponsabilidade dos entes federativos, com o objetivo de assegurar a efetividade, a equidade e a transparência dos processos regul || [2] CAPÍTULO V - DA GOVERNANÇA E RESPONSABILIDADES
+
+Art. 47. A governança da regulação no SUS consiste no conjunto de instâncias, normas, processos e mecanismos institucionais voltados à coordenação, pactuação, monitoramento e avaliação das ações de regulação da atenção à saúde, de modo a assegurar a ef || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+rt. 17. A regulação deve estar articulada à lógica do cuidado integral, a partir da organização da RAS, garantindo o acompanhamento longitudinal e a resolutividade.
+
+§ 1º A Regulação do Acesso ocorre por meio de ações executadas pelos serviços de saúde da RAS e ";sim;não;sim;20,41;;;
+q44;gemma4:e4b;3;Como a atenção especializada participa da regulação do acesso?;não;De forma articulada e compartilhada com a APS, com corresponsabilidade pelo cuidado, protocolos compartilhados, matriciamento, telerregulação e transição do cuidado.;Portaria 9.262/2025, art. 20;Os serviços de atenção especializada devem disponibilizar vagas para as centrais de regulação e outros dispositivos pactuados [1]. A regulação do acesso deve ser compartilhada com a Atenção Primária à Saúde (APS) [2]. A APS atua como ordenadora do acesso e coordenadora do cuidado, com apoio das centrais de regulação [3]. As ações na atenção especializada incluem compatibilizar a oferta de serviços e promover a articulação com os dispositivos de regulação [1].;"[1] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+VIII - realização de transição de cuidado, com segurança e qualidade, promovendo articulação entre Núcleo Interno de Regulação - NIR, Núcleo de Gestão do Cuidado - NGC, centrais de regulação e as unidades da APS; e
+
+IX - realização de navegação do cuidado.
+
+Pará || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+III - realização da estratificação de risco e de vulnerabilidades, programação de agendas no âmbito da APS, priorização e encaminhamento para a atenção especializada, após esgotada a utilização dos recursos existentes na APS, incluído o acesso ao apoio diagnósti || [3] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+rt. 17. A regulação deve estar articulada à lógica do cuidado integral, a partir da organização da RAS, garantindo o acompanhamento longitudinal e a resolutividade.
+
+§ 1º A Regulação do Acesso ocorre por meio de ações executadas pelos serviços de saúde da RAS e ";sim;não;sim;21,61;;;
+q45;gemma4:e4b;3;O que é a Rede de Atenção à Saúde (RAS)?;não;Arranjos organizativos de ações e serviços de diferentes densidades tecnológicas, integrados por sistemas de apoio técnico, logístico e de gestão, que buscam garantir a integralidade do cuidado.;Portaria de Consolidação nº 3/2017, Anexo I, item 2;A Rede de Atenção à Saúde é um arranjo organizativo de serviços e ações de saúde de diferentes tecnologias [1]. Seu objetivo é garantir a integralidade do cuidado e promover a integração sistêmica [1]. A Atenção Primária à Saúde (APS) é o centro de comunicação e coordenadora dessa rede [2]. Ela funciona como o primeiro nível de atenção, coordenando o cuidado em todos os pontos de atenção [1, 2].;"[1] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove || [2] APS - Centro de Comunicação
+
+A Atenção Primária à Saúde é o centro de comunicação da RAS e tem um papel chave na sua estruturação como ordenadora da RAS e coordenadora do cuidado.
+
+Para cumprir este papel, a APS deve ser o nível fundamental de um sistema de atenção à saúde, pois constitui o primeiro || [3] 6.3 Modelo de Atenção à Saúde
+
+O modelo de atenção à saúde é um sistema lógico que organiza o funcionamento da RAS, articulando, de forma singular, as relações entre a população e suas subpopulações estratificadas por riscos, os focos das intervenções do sistema de atenção à saúde e os diferentes ti";sim;não;sim;19,358;;;
+q46;gemma4:e4b;3;O que são pontos de atenção à saúde?;não;Espaços onde se ofertam determinados serviços de saúde, como domicílios, unidades básicas, ambulatórios especializados e hospitais.;Portaria de Consolidação nº 3/2017, Anexo I, item 2;Os pontos de atenção à saúde são espaços que ofertam determinados serviços de saúde por meio de uma produção singular [1]. Eles são fundamentais para o cumprimento dos objetivos da rede de atenção à saúde [2]. A gestão da condição de saúde engloba o conjunto de pontos de atenção com foco na promoção e prevenção [3]. Exemplos incluem domicílios e unidades básicas de saúde [2].;"[1] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove || [2] 2. CONCEITOS
+
+São exemplos de pontos de atenção à saúde: os domicílios, as unidades básicas de saúde, as unidades ambulatoriais especializadas, os serviços de hemoterapia e hematologia, os centros de apoio psicossocial, as residências terapêuticas, entre outros. Os hospitais podem abrigar distintos  || [3] 3.5 Níveis de Atenção
+
+Gestão da condição da saúde - é a mudança de um modelo de atenção à saúde focada no indivíduo, por meio de procedimentos curativos e reabilitadores, para uma abordagem baseada numa população adscrita, que identifica pessoas em risco de adoecer ou adoecidas, com foco na promoçã";sim;não;sim;16,99;;;
+q47;gemma4:e4b;3;Quais são os atributos essenciais de uma Rede de Atenção à Saúde?;não;População e território definidos, APS como porta de entrada, coordenação do cuidado, governança única, participação social, sistema de informação integrado, financiamento tripartite e gestão por resultado, entre outros.;Portaria de Consolidação nº 3/2017, Anexo I, item 4;A Rede de Atenção à Saúde se caracteriza por relações horizontais entre pontos de atenção com a APS como centro de comunicação [1]. Ela se baseia na compreensão da APS como primeiro nível de atenção e coordenador do cuidado [1]. Outros atributos incluem ser centrada na população e garantir cuidado contínuo e integral [1, 2]. Deve também ter um sistema de governança único para a rede [2].;"[1] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove || [2] 3.5 Níveis de Atenção
+
+1. População e território definidos com amplo conhecimento de suas necessidades e preferências que determinam a oferta de serviços de saúde;
+2. Extensa gama de estabelecimentos de saúde que presta serviços de promoção, prevenção, diagnóstico, aoe populações específicas, os ser || [3] ANEXO I
+
+- O texto foi elaborado a partir das discussões internas das áreas técnicas do Ministério da Saúde e no Grupo de traba Nacional de Secretarias Municipais de Saúde (CONASEMS), do Conselho Nacional de Secretários de Saúde (CONASS) e do Ministério da Saúde (MS).
+- O conteúdo dessas orientações";não;não;sim;20,031;;;
+q48;gemma4:e4b;3;O que é integração horizontal na rede de saúde?;não;A articulação ou fusão de unidades e serviços de mesma natureza ou especialidade, para otimizar a escala e ampliar a cobertura.;Portaria de Consolidação nº 3/2017, Anexo I, item 3.2;A integração horizontal é caracterizada pela formação de relações entre os pontos de atenção [1]. Isso ocorre com o centro de comunicação sendo a Atenção Primária à Saúde (APS) [1]. Essa característica foca nas necessidades de saúde de uma população [1].;"[1] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove || [2] Sistemas Logísticos
+
+Os sistemas logísticos são soluções em saúde, fortemente ancoradas nas tecnologias de informação, e ligadas ao conceito de integração vertical.
+
+Consiste na efetivação de um sistema eficaz de referência e contrarreferência de pessoas e de trocas eficientes de produtos e de infor || [3] 3.5 Níveis de Atenção
+
+1. População e território definidos com amplo conhecimento de suas necessidades e preferências que determinam a oferta de serviços de saúde;
+2. Extensa gama de estabelecimentos de saúde que presta serviços de promoção, prevenção, diagnóstico, aoe populações específicas, os ser";não;não;sim;13,808;;;
+q49;gemma4:e4b;3;Quais são as funções da Atenção Primária à Saúde na rede?;não;Resolução, organização dos fluxos dos usuários e responsabilização.;Portaria de Consolidação nº 3/2017, Anexo I, item 6.2;A APS é o centro de comunicação e ordenadora da Rede de Atenção à Saúde [2]. Ela é responsável por coordenar o cuidado em todos os pontos de atenção [1]. Suas ações abrangem promoção, proteção, prevenção, diagnóstico, tratamento, reabilitação e manutenção da saúde [2]. Além disso, a APS deve integrar os serviços que estão fragmentados no sistema de saúde [2].;"[1] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove || [2] APS - Centro de Comunicação
+
+A Atenção Primária à Saúde é o centro de comunicação da RAS e tem um papel chave na sua estruturação como ordenadora da RAS e coordenadora do cuidado.
+
+Para cumprir este papel, a APS deve ser o nível fundamental de um sistema de atenção à saúde, pois constitui o primeiro || [3] ANEXO I
+
+- O texto foi elaborado a partir das discussões internas das áreas técnicas do Ministério da Saúde e no Grupo de traba Nacional de Secretarias Municipais de Saúde (CONASEMS), do Conselho Nacional de Secretários de Saúde (CONASS) e do Ministério da Saúde (MS).
+- O conteúdo dessas orientações";não;não;sim;18,462;;;
+q50;gemma4:e4b;3;O que é uma linha de cuidado?;não;Articulação de recursos e práticas, orientada por diretrizes clínicas, entre as unidades de uma região para conduzir oportunamente o usuário.;Portaria de Consolidação nº 3/2017, Anexo I, item 5;Linhas de Cuidado (LC) articulam recursos e práticas de saúde entre unidades de uma região [1]. Elas são orientadas por diretrizes clínicas para conduzir os usuários de forma oportuna e singular [1]. A LC visa coordenar o cuidado ao longo do processo assistencial, superando respostas fragmentadas [1]. A implantação delas deve começar nas unidades da Atenção Primária à Saúde (APS) [1].;"[1] 3.5 Níveis de Atenção
+
+Linhas de Cuidado (LC) - uma forma de articulação de recursos e das práticas de produção de saúde, orientadas por diretrizes clínicas, entre as unidades de atenção de uma dada região de saúde, para a condução oportuna, ágil e singular, dos usuários pelas possibilidades de diag || [2] CAPÍTULO II - DOS EIXOS DA REGULAÇÃO
+
+II - contratualização em todos os pontos de atenção da RAS;
+
+III - uso de protocolos clínicos e de acesso, visando à redução dos tempos de espera, em especial nos casos de maior vulnerabilidade e risco;
+
+IV - organização de linhas de cuidado no processo regulató || [3] APS - Centro de Comunicação
+
+A Atenção Primária à Saúde é o centro de comunicação da RAS e tem um papel chave na sua estruturação como ordenadora da RAS e coordenadora do cuidado.
+
+Para cumprir este papel, a APS deve ser o nível fundamental de um sistema de atenção à saúde, pois constitui o primeiro";sim;não;sim;15,034;;;
+q51;gemma4:e4b;3;O que é gestão de caso?;não;Processo entre o profissional responsável e o usuário para planejar, monitorar e avaliar ações e serviços conforme as necessidades da pessoa.;Portaria de Consolidação nº 3/2017, Anexo I, item 5;Gestão de caso é um processo entre profissional e usuário para planejar, monitorar e avaliar ações de saúde [1]. Seu objetivo é proporcionar um cuidado humanizado e de qualidade ao usuário [1]. Trata-se de uma relação personalizada entre o profissional e o usuário [1]. Ela também faz parte das ferramentas de microgestão usadas na gestão clínica [3].;"[1] 3.5 Níveis de Atenção
+
+Gestão de caso - é um processo que se desenvolve entre o profissional responsável pelo caso e o usuário do serviço de saúde para planejar, monitorar e avaliar ações e serviços, de acordo com as necessidades da pessoa, com o objetivo de propiciar uma atenção de qualidade e huma || [2] 3.5 Níveis de Atenção
+
+Gestão da condição da saúde - é a mudança de um modelo de atenção à saúde focada no indivíduo, por meio de procedimentos curativos e reabilitadores, para uma abordagem baseada numa população adscrita, que identifica pessoas em risco de adoecer ou adoecidas, com foco na promoçã || [3] 3.5 Níveis de Atenção
+
+Como subsídio à gestão da clínica utiliza-se a análise da situação de saúde em que o objetivo é a identificação e estratificação de riscos em grupos individuais expostos a determinados fatores e condições que os colocam em situação de prioridade para a dispensação de cuidados ";sim;não;sim;16,318;;;
+q52;gemma4:e4b;3;Quais são as redes de serviço de saúde do SUS?;não;Redes de assistência ao idoso e a queimados, Rede de Prevenção da Violência, RENAST, REBRACIM, RETSUS, REGESUS e REBRATS.;Portaria de Consolidação nº 3/2017, art. 4º;As redes no Sistema Único de Saúde (SUS) incluem redes temáticas de atenção à saúde [2]. Elas também abrangem as redes de serviço de saúde e as redes de pesquisa em saúde [2]. A organização em rede permite a construção de cooperação e solidariedade no sistema de saúde [1].;"[1] ANEXO I
+
+assumidas e metas pactuadas, sendo cada esfera de governo co-responsável pela gestão do conjunto de políticas com responsabilidades explicitadas.
+
+Em sintonia com o Pacto pela Saúde, foi aprovada a Política Nacional de Atenção Básica (PNAB) e a Política Nacional de Promoção à Saúde (PNPS),  || [2] MINISTÉRIO DA SAÚDE GABINETE DO MINISTRO - PORTARIA DE CONSOLIDAÇÃO N° 3
+
+Consolidação das normas sobre as redes do Sistema Ú nico de Saúde.
+
+O MINISTRO DE ESTADO DA SAÚDE, no uso das atribuições que Ihe confere o art. 87, parágrafo único, incisos I e II, da Constituição, resolve:
+
+Art. 1º As redes  || [3] ANEXO I
+
+- O texto foi elaborado a partir das discussões internas das áreas técnicas do Ministério da Saúde e no Grupo de traba Nacional de Secretarias Municipais de Saúde (CONASEMS), do Conselho Nacional de Secretários de Saúde (CONASS) e do Ministério da Saúde (MS).
+- O conteúdo dessas orientações";não;não;sim;13,425;;;
+q53;gemma4:e4b;3;Qual é o papel da Estratégia Saúde da Família na organização da atenção primária?;não;É o principal modelo de organização da APS no SUS, e seu fortalecimento é exigência para estabelecer a RAS.;Portaria de Consolidação nº 3/2017, Anexo I, item 6.3;A Atenção Primária à Saúde (APS) é o centro de comunicação da Rede de Atenção à Saúde (RAS) [1]. Ela atua como ordenadora e coordenadora do cuidado dentro da RAS [1]. A APS é o primeiro contato das pessoas com o sistema de saúde [1]. Ela integra verticalmente os serviços de saúde que, de outra forma, estariam fragmentados [1].;"[1] APS - Centro de Comunicação
+
+A Atenção Primária à Saúde é o centro de comunicação da RAS e tem um papel chave na sua estruturação como ordenadora da RAS e coordenadora do cuidado.
+
+Para cumprir este papel, a APS deve ser o nível fundamental de um sistema de atenção à saúde, pois constitui o primeiro || [2] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove || [3] ANEXO I
+
+- O texto foi elaborado a partir das discussões internas das áreas técnicas do Ministério da Saúde e no Grupo de traba Nacional de Secretarias Municipais de Saúde (CONASEMS), do Conselho Nacional de Secretários de Saúde (CONASS) e do Ministério da Saúde (MS).
+- O conteúdo dessas orientações";não;não;sim;15,962;;;
+q54;gemma4:e4b;3;O que são os sistemas logísticos da Rede de Atenção à Saúde?;não;Soluções apoiadas em tecnologia da informação que garantem referência e contrarreferência de pessoas e a troca de produtos e informações entre os pontos de atenção.;Portaria de Consolidação nº 3/2017, Anexo I, item 6.2;Os sistemas logísticos são soluções em saúde baseadas em tecnologias de informação e ligados à integração vertical [1]. Eles efetivam a referência e contrarreferência de pessoas e trocas eficientes de produtos e informações [1]. Seu objetivo é promover a integração dos diversos pontos de atenção à saúde [1]. Exemplos incluem sistemas de identificação, centrais de regulação e registros eletrônicos em saúde [1].;"[1] Sistemas Logísticos
+
+Os sistemas logísticos são soluções em saúde, fortemente ancoradas nas tecnologias de informação, e ligadas ao conceito de integração vertical.
+
+Consiste na efetivação de um sistema eficaz de referência e contrarreferência de pessoas e de trocas eficientes de produtos e de infor || [2] 2. CONCEITOS
+
+- A Rede de Atenção à Saúde é definida como arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, que integradas por meio de sistemas de apoio técnico, logístico e de gestão, buscam garantir a integralidade do cuidado.
+- O objetivo da RAS é promove || [3] ANEXO I
+
+- O texto foi elaborado a partir das discussões internas das áreas técnicas do Ministério da Saúde e no Grupo de traba Nacional de Secretarias Municipais de Saúde (CONASEMS), do Conselho Nacional de Secretários de Saúde (CONASS) e do Ministério da Saúde (MS).
+- O conteúdo dessas orientações";sim;não;sim;15,403;;;
+q55;gemma4:e4b;3;Como a Portaria de Consolidação nº 3 define lista de espera?;não;Tecnologia que normatiza o uso de serviços, com critérios de ordenamento por necessidade e risco, promovendo transparência.;Portaria de Consolidação nº 3/2017, Anexo I, item 5;Não encontrei informação suficiente nos documentos consultados.;"[1] MINISTÉRIO DA SAÚDE GABINETE DO MINISTRO - PORTARIA DE CONSOLIDAÇÃO N° 3
+
+Consolidação das normas sobre as redes do Sistema Ú nico de Saúde.
+
+O MINISTRO DE ESTADO DA SAÚDE, no uso das atribuições que Ihe confere o art. 87, parágrafo único, incisos I e II, da Constituição, resolve:
+
+Art. 1º As redes  || [2] CAPÍTULO VIII - DAS DISPOSIÇÕES FINAIS
+
+Art. 59. A implementação da PNR-SUS nos territórios será apoiada por meio de Plano Operativo, a ser pactuado no âmbito tripartite no prazo de até cento e oitenta dias, a contar da data de publicação desta Portaria, com indicação de ações estratégicas e ativida || [3] CAPÍTULO III - DA GESTÃO DA INFORMAÇÃO, COMUNICAÇÃO, TRANSPARÊNCIA E SAÚDE DIGITAL
+
+Parágrafo único. O sistema adotado deverá contemplar, no mínimo, o conjunto de dados estabelecido na versão vigente do Modelo de Informação da Regulação Assistencial - MIRA, de forma a permitir a interoperabilidade d";não;sim;não;7,641;;;

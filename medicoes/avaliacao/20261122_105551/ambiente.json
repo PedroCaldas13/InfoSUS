@@ -1,0 +1,23 @@
+{
+  "inicio": "2026-11-22T10:55:51",
+  "maquina": {
+    "sistema": "Darwin 25.6.0",
+    "arquitetura": "arm64",
+    "cpu": "Apple M4",
+    "memoria_gb": 16
+  },
+  "commit": "d4c9f00",
+  "modelos": [
+    "gemma4:e2b",
+    "gemma4:e4b"
+  ],
+  "ks": [
+    3
+  ],
+  "gabarito": "avaliacao/gabarito.json",
+  "perguntas": 55,
+  "distancia_maxima": null,
+  "busca": "hibrida",
+  "peso_textual": 0.5,
+  "modelos_instalados_antes": "NAME              ID              SIZE      MODIFIED     \ndeepseek-r1:7b    755ced02ce7b    4.7 GB    8 months ago    \n"
+}
