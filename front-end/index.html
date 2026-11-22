@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InfoSUS</title>
+  <meta name="description" content="Tire suas dúvidas sobre saúde, direitos e serviços do SUS com base em documentos oficiais.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <!-- PT01 — Tela inicial -->
+  <main class="inicio">
+    <header class="inicio-topo">
+      <a class="marca marca-grande" href="index.html"><img src="img/logo.svg" alt="">InfoSUS</a>
+      <span class="selo" aria-label="Sistema Único de Saúde">SUS</span>
+    </header>
+
+    <section class="inicio-hero">
+      <div>
+        <h1>Informação confiável sobre o <em>SUS</em>, na palma da sua mão.</h1>
+        <p>Tire suas dúvidas sobre saúde, direitos e serviços do Sistema Único de Saúde de forma rápida, simples e segura.</p>
+
+        <div class="inicio-acoes">
+          <a class="btn btn-primario btn-pergunta" href="chat.html">
+            <span><i data-icone="conversa-duvida"></i>Faça uma pergunta</span>
+            <i data-icone="seta-dir"></i>
+          </a>
+          <div class="linha">
+            <a class="btn btn-contorno" href="entrar.html#login">Entrar</a>
+            <a class="btn btn-contorno-teal" href="entrar.html#cadastro">Cadastrar</a>
+          </div>
+          <a class="sem-login" href="chat.html">Ou continue sem login</a>
+        </div>
+      </div>
+
+      <div class="inicio-ilustra" aria-hidden="true">
+        <svg viewBox="0 0 320 300">
+          <defs>
+            <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#1b4f8f" stop-opacity=".9"/>
+              <stop offset="1" stop-color="#0b2647" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="160" cy="150" r="150" fill="url(#halo)"/>
+          <circle cx="160" cy="150" r="108" fill="none" stroke="#2b5c94" stroke-dasharray="4 8"/>
+          <circle cx="128" cy="104" r="28" fill="#5f8fcf"/>
+          <path d="M72 214c0-38 25-62 56-62s56 24 56 62z" fill="#5f8fcf"/>
+          <circle cx="196" cy="118" r="24" fill="#8fb6e8"/>
+          <path d="M150 220c0-34 21-55 46-55s46 21 46 55z" fill="#8fb6e8"/>
+          <rect x="178" y="170" width="68" height="68" rx="16" fill="#0b2647" stroke="#2fe0c4" stroke-width="3"/>
+          <path d="M212 186v36M194 204h36" stroke="#2fe0c4" stroke-width="10" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="inicio-beneficios" aria-label="Por que usar o InfoSUS">
+      <div class="beneficio"><i data-icone="oficial"></i>Informação oficial<br>e atualizada</div>
+      <div class="beneficio"><i data-icone="documento"></i>Baseada em<br>documentos do SUS</div>
+      <div class="beneficio"><i data-icone="escudo"></i>Seguro e<br>confiável</div>
+    </section>
+
+    <footer class="inicio-rodape">InfoSUS · Sua dúvida, nossa missão.</footer>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/icones.js"></script>
+  <script src="js/api.js"></script>
+</body>
+</html>

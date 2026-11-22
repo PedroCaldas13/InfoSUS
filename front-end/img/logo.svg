@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="InfoSUS">
+  <path d="M18 4h12a2 2 0 0 1 2 2v12H18z" fill="#2f6fd6"/>
+  <path d="M4 18h14v12H6a2 2 0 0 1-2-2z" fill="#2f6fd6"/>
+  <path d="M30 18h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H30z" fill="#2fe0c4"/>
+  <path d="M18 30h12v12a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2z" fill="#2fe0c4"/>
+  <rect x="18" y="18" width="12" height="12" fill="#5fa8ff"/>
+</svg>

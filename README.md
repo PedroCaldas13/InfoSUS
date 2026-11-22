@@ -46,6 +46,7 @@ aplique cada uma uma vez (instruções no próprio arquivo).
 | `knowledge/services/` | base documental: `leitor` (PDF/HTML → Markdown anonimizado), `separador` (chunking), `embeddings`, `ingestao` (grava no pgvector) |
 | `knowledge/tasks.py` | tarefa de indexação de um documento (separador + embeddings + ingestão) |
 | `accounts/`, `dashboard/`, `core/` | autenticação, indicadores e infraestrutura (ainda vazios) |
+| `front-end/` | telas PT01–PT12 em HTML/CSS/JS (modo demonstração até a API existir; ver `front-end/README.md`) |
 | `scripts/` | ferramentas de linha de comando: chat de teste, medição de tempo, avaliação, calibração |
 | `tests/` | testes automatizados (pytest) |
 

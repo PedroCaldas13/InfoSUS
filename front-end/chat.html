@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InfoSUS · Pergunta</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="btn-icone" href="index.html" aria-label="Voltar para a página inicial"><i data-icone="voltar"></i></a>
+    <a class="marca" href="index.html"><img src="img/logo.svg" alt="">InfoSUS</a>
+    <a class="topo-conta" href="entrar.html" data-conta="conversas.html"><span>Entrar / Cadastrar</span><i data-icone="usuario"></i></a>
+  </header>
+
+  <main class="chat">
+    <!-- PT02, PT03, PT04, PT07 -->
+    <section id="conversa" class="conversa" aria-live="polite" aria-label="Conversa com o InfoSUS">
+      <div class="msg">
+        <div class="avatar"><img src="img/assistente.svg" alt=""></div>
+        <div class="balao balao-bot">
+          <p>Olá! 👋</p>
+          <p>Pode me fazer uma pergunta sobre o SUS. Estou aqui para ajudar!</p>
+        </div>
+      </div>
+      <div class="aviso" role="note">
+        <i data-icone="info"></i>
+        <span>Não compartilhe dados pessoais, como nome, CPF, endereço, telefone ou informações de saúde individual. Isso é importante para a sua segurança.</span>
+      </div>
+    </section>
+
+    <!-- PT12 — Limite de requisições -->
+    <section id="limite" class="limite oculto" aria-live="assertive">
+      <i data-icone="relogio"></i>
+      <h2>Você atingiu o limite de requisições</h2>
+      <p>Para garantir a qualidade do serviço, seu acesso está temporariamente bloqueado.</p>
+      <p>Tente novamente em:</p>
+      <div class="contagem" id="contagem" role="timer">00:00:00</div>
+      <a class="btn btn-contorno btn-largo" href="index.html">Voltar para a página inicial</a>
+    </section>
+
+    <form id="form-pergunta" class="compositor" autocomplete="off">
+      <div class="compositor-caixa">
+        <label class="sr" for="campo-pergunta">Digite sua pergunta</label>
+        <textarea id="campo-pergunta" maxlength="500" rows="2" placeholder="Digite sua pergunta..."></textarea>
+        <div class="compositor-acoes">
+          <span></span>
+          <button class="btn-enviar" type="submit" aria-label="Enviar pergunta" disabled><i data-icone="enviar"></i></button>
+        </div>
+      </div>
+      <div class="contador" id="contador" aria-live="polite">0/500</div>
+    </form>
+  </main>
+
+  <!-- PT05 — Feedback positivo -->
+  <dialog id="modal-obrigado" aria-labelledby="obrigado-titulo">
+    <div class="modal modal-claro">
+      <div class="ok"><i data-icone="check"></i></div>
+      <h2 id="obrigado-titulo">Obrigado!</h2>
+      <p>Sua avaliação positiva foi registrada.</p>
+      <form method="dialog"><button class="btn btn-primario">Voltar para a conversa</button></form>
+    </div>
+  </dialog>
+
+  <!-- PT06 — Feedback negativo -->
+  <dialog id="modal-motivo" aria-labelledby="motivo-titulo">
+    <form class="modal modal-escuro" id="form-motivo" method="dialog">
+      <header>
+        <div>
+          <h2 id="motivo-titulo">O que houve com esta resposta?</h2>
+          <p>Selecione o motivo para nos ajudar a melhorar.</p>
+        </div>
+        <button class="btn-icone" type="button" data-fechar aria-label="Fechar"><i data-icone="fechar"></i></button>
+      </header>
+      <fieldset>
+        <legend class="sr">Motivo</legend>
+        <label class="opcao"><input type="radio" name="motivo" value="nao_respondeu" required autofocus>Não respondeu à pergunta</label>
+        <label class="opcao"><input type="radio" name="motivo" value="incorreta">Informação incorreta</label>
+        <label class="opcao"><input type="radio" name="motivo" value="dificil">Difícil de entender</label>
+        <label class="opcao"><input type="radio" name="motivo" value="outro">Outro</label>
+      </fieldset>
+      <div>
+        <label class="rotulo" for="comentario">Descreva (opcional)</label>
+        <textarea class="campo" id="comentario" name="comentario" maxlength="300" placeholder="Caso queira, conte mais sobre o problema..."></textarea>
+      </div>
+      <div class="acoes">
+        <button class="btn btn-contorno" type="button" data-fechar>Cancelar</button>
+        <button class="btn btn-primario" type="submit" disabled>Enviar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/icones.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>

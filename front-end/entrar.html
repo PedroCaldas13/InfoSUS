@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InfoSUS · Entrar</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <!-- PT08 — Login / Cadastro -->
+  <main class="contas">
+    <section class="cartao" id="login" aria-labelledby="titulo-login">
+      <a class="marca" href="index.html"><img src="img/logo.svg" alt="">InfoSUS</a>
+      <h1 id="titulo-login">Login</h1>
+      <p class="sub">Acesse sua conta para ver o histórico e mais funcionalidades.</p>
+      <form id="form-login" novalidate>
+        <div class="mensagem-form oculto" role="alert"></div>
+        <div class="grupo">
+          <label class="rotulo" for="login-usuario">E-mail ou CPF</label>
+          <input class="campo" id="login-usuario" name="login" autocomplete="username" placeholder="Digite seu e-mail ou CPF" required>
+          <div class="erro"></div>
+        </div>
+        <div class="grupo">
+          <label class="rotulo" for="login-senha">Senha</label>
+          <div class="campo-senha">
+            <input class="campo" id="login-senha" name="senha" type="password" autocomplete="current-password" placeholder="Digite sua senha" required>
+            <button class="btn-icone" type="button" data-mostrar aria-label="Mostrar senha"><i data-icone="olho"></i></button>
+          </div>
+          <div class="erro"></div>
+        </div>
+        <div class="alinha-dir"><button class="link" type="button" id="esqueci">Esqueceu a senha?</button></div>
+        <button class="btn btn-primario btn-largo" type="submit">Entrar</button>
+        <div class="ou">ou</div>
+        <a class="btn btn-contorno-teal btn-largo" href="#cadastro" data-ir-cadastro>Criar conta</a>
+        <p class="rodape-form"><a href="index.html">Voltar para a página inicial</a></p>
+      </form>
+    </section>
+
+    <section class="cartao" id="cadastro" aria-labelledby="titulo-cadastro">
+      <a class="marca" href="index.html"><img src="img/logo.svg" alt="">InfoSUS</a>
+      <h2 id="titulo-cadastro">Cadastro</h2>
+      <p class="sub">Crie sua conta para acessar o histórico de conversas e outras funcionalidades.</p>
+      <form id="form-cadastro" novalidate>
+        <div class="mensagem-form oculto" role="alert"></div>
+        <div class="grupo">
+          <label class="rotulo" for="cad-nome">Nome completo</label>
+          <input class="campo" id="cad-nome" name="nome" autocomplete="name" placeholder="Digite seu nome" required>
+          <div class="erro"></div>
+        </div>
+        <div class="grupo">
+          <label class="rotulo" for="cad-email">E-mail</label>
+          <input class="campo" id="cad-email" name="email" type="email" autocomplete="email" placeholder="Digite seu e-mail" required>
+          <div class="erro"></div>
+        </div>
+        <div class="grupo">
+          <label class="rotulo" for="cad-cpf">CPF</label>
+          <input class="campo" id="cad-cpf" name="cpf" inputmode="numeric" maxlength="14" placeholder="Digite seu CPF" required>
+          <div class="erro"></div>
+        </div>
+        <div class="grupo">
+          <label class="rotulo" for="cad-senha">Senha</label>
+          <div class="campo-senha">
+            <input class="campo" id="cad-senha" name="senha" type="password" autocomplete="new-password" placeholder="Crie uma senha" minlength="8" required>
+            <button class="btn-icone" type="button" data-mostrar aria-label="Mostrar senha"><i data-icone="olho"></i></button>
+          </div>
+          <div class="erro"></div>
+        </div>
+        <button class="btn btn-primario btn-largo" type="submit">Cadastrar</button>
+        <p class="rodape-form">Já tem uma conta? <a href="#login" data-ir-login>Entrar</a></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/icones.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/entrar.js"></script>
+</body>
+</html>

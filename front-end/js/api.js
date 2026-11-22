@@ -1,0 +1,312 @@
+// Camada de acesso ao backend.
+// Enquanto INFOSUS_API_URL não estiver definida (js/config.js), tudo roda em
+// MODO DEMONSTRAÇÃO: respostas, indicadores e documentos são simulados aqui,
+// e nada sai do navegador. O contrato esperado do backend está no README.
+
+const InfoSUSApi = (() => {
+  const BASE = (window.INFOSUS_API_URL || "").replace(/\/$/, "");
+  const DEMO = !BASE;
+
+  // ---------- armazenamento local (sessão/demonstração) ----------
+  const memoria = {};
+  const guardar = {
+    ler(chave, padrao) {
+      try {
+        const v = localStorage.getItem(chave);
+        return v ? JSON.parse(v) : padrao;
+      } catch { return chave in memoria ? memoria[chave] : padrao; }
+    },
+    gravar(chave, valor) {
+      memoria[chave] = valor;
+      try { localStorage.setItem(chave, JSON.stringify(valor)); } catch { /* sem storage */ }
+    },
+    apagar(chave) {
+      delete memoria[chave];
+      try { localStorage.removeItem(chave); } catch { /* sem storage */ }
+    },
+  };
+
+  async function http(metodo, caminho, corpo) {
+    const opcoes = { method: metodo, credentials: "include", headers: {} };
+    if (corpo instanceof FormData) opcoes.body = corpo;
+    else if (corpo !== undefined) {
+      opcoes.headers["Content-Type"] = "application/json";
+      opcoes.body = JSON.stringify(corpo);
+    }
+    const r = await fetch(BASE + caminho, opcoes);
+    const dados = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      const erro = new Error(dados.erro || `Erro ${r.status}`);
+      erro.status = r.status;
+      erro.dados = dados;
+      throw erro;
+    }
+    return dados;
+  }
+
+  const esperar = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  const novoId = () => Math.random().toString(36).slice(2, 10);
+
+  // ---------- simulação ----------
+  const LIMITE_DEMO = 5;            // perguntas por janela (o real fica em chat/services/limitador.py)
+  const JANELA_DEMO_S = 5 * 60;
+
+  const FONTE_LEI_8080 = {
+    numeros: [1],
+    titulo: "Lei nº 8.080/1990 – Lei Orgânica da Saúde",
+    descricao: "Documento oficial do Ministério da Saúde",
+    url: "https://www.planalto.gov.br/ccivil_03/leis/l8080.htm",
+  };
+
+  const RESPOSTAS_DEMO = [
+    {
+      chaves: ["direito", "paciente"],
+      resposta:
+        "Como paciente do SUS, você tem direito a atendimento integral, humanizado e igualitário, conforme a Constituição Federal e a Lei Orgânica da Saúde [1]. Isso inclui acesso a consultas, exames, tratamentos, medicamentos e ações de prevenção e promoção da saúde.",
+      fontes: [FONTE_LEI_8080],
+    },
+    {
+      chaves: ["princípio", "principio", "universal", "integral"],
+      resposta:
+        "Os princípios do SUS incluem a universalidade do acesso, a integralidade da assistência e a igualdade no atendimento, sem preconceitos ou privilégios [1].",
+      fontes: [FONTE_LEI_8080],
+    },
+  ];
+
+  const FORA_DO_ESCOPO = ["sintoma", "diagnóst", "diagnost", "dor de", "remédio para", "remedio para", "tratar minha", "estou com", "receita de", "futebol", "capital d"];
+
+  function simularResposta(pergunta) {
+    const p = pergunta.toLowerCase();
+    if (FORA_DO_ESCOPO.some((t) => p.includes(t))) {
+      return { tipo: "fora_escopo" };
+    }
+    const achada = RESPOSTAS_DEMO.find((r) => r.chaves.some((c) => p.includes(c)));
+    if (achada) return { tipo: "resposta", resposta: achada.resposta, fontes: achada.fontes };
+    return {
+      tipo: "resposta",
+      resposta:
+        "Esta é uma resposta de demonstração: o front-end ainda não está ligado ao servidor do InfoSUS. Quando estiver, a resposta virá dos documentos oficiais indexados, com a fonte citada abaixo [1].",
+      fontes: [FONTE_LEI_8080],
+    };
+  }
+
+  function controlarLimiteDemo() {
+    const agora = Date.now() / 1000;
+    const marcas = guardar.ler("infosus_demo_marcas", []).filter((t) => agora - t < JANELA_DEMO_S);
+    if (marcas.length >= LIMITE_DEMO) {
+      return Math.ceil(JANELA_DEMO_S - (agora - marcas[0]));
+    }
+    marcas.push(agora);
+    guardar.gravar("infosus_demo_marcas", marcas);
+    return 0;
+  }
+
+  function salvarNaConversa(conversaId, pergunta, resultado) {
+    const conversas = guardar.ler("infosus_conversas", []);
+    let conversa = conversas.find((c) => c.id === conversaId);
+    if (!conversa) {
+      conversa = { id: conversaId, titulo: pergunta.slice(0, 48), mensagens: [] };
+      conversas.unshift(conversa);
+    }
+    const quando = new Date().toISOString();
+    conversa.atualizada = quando;
+    conversa.mensagens.push({ autor: "usuario", texto: pergunta, quando });
+    conversa.mensagens.push({ autor: "bot", quando, ...resultado });
+    guardar.gravar("infosus_conversas", conversas);
+  }
+
+  function conversasExemplo() {
+    const dia = 24 * 3600 * 1000;
+    const base = Date.now();
+    const perguntas = [
+      ["Direitos do paciente no SUS", "Quais são os meus direitos como paciente do SUS?", 0],
+      ["Medicamentos gratuitos", "Como consigo medicamentos gratuitos pelo SUS?", dia],
+      ["Agendamento de consultas", "Como agendo uma consulta na UBS?", 2 * dia],
+      ["Vacinas do SUS", "Quais vacinas o SUS oferece para adultos?", 4 * dia],
+      ["Exames laboratoriais", "Como faço exames de sangue pelo SUS?", 6 * dia],
+    ];
+    return perguntas.map(([titulo, pergunta, atras]) => {
+      const quando = new Date(base - atras).toISOString();
+      return {
+        id: novoId(), titulo, atualizada: quando,
+        mensagens: [
+          { autor: "usuario", texto: pergunta, quando },
+          { autor: "bot", quando, ...simularResposta(pergunta) },
+        ],
+      };
+    });
+  }
+
+  const DOCUMENTOS_DEMO = [
+    { id: "d1", nome: "Manual de Vacinação.pdf", enviado: "2025-09-23", status: "processando" },
+    { id: "d2", nome: "Cartilha SUS.pdf", enviado: "2025-09-20", status: "indexado" },
+    { id: "d3", nome: "Portaria 1.234.pdf", enviado: "2025-09-18", status: "indexado" },
+  ];
+
+  // ---------- API pública ----------
+  return {
+    demo: DEMO,
+
+    usuario() { return guardar.ler("infosus_usuario", null); },
+
+    async perguntar(pergunta, conversaId) {
+      if (!DEMO) {
+        try {
+          return await http("POST", "/chat/perguntar", { pergunta, conversa_id: conversaId });
+        } catch (e) {
+          if (e.status === 429) return { tipo: "limite", esperar_s: e.dados.esperar_s || 60 };
+          throw e;
+        }
+      }
+      await esperar(1200 + Math.random() * 800);
+      const espera = controlarLimiteDemo();
+      if (espera) return { tipo: "limite", esperar_s: espera };
+      const id = conversaId || novoId();
+      const resultado = { id: novoId(), conversa_id: id, ...simularResposta(pergunta) };
+      salvarNaConversa(id, pergunta, resultado);
+      return resultado;
+    },
+
+    async avaliar(respostaId, util, motivo = null, comentario = "") {
+      if (!DEMO) return http("POST", "/chat/feedback", { resposta_id: respostaId, util, motivo, comentario });
+      await esperar(300);
+      return { ok: true };
+    },
+
+    async listarConversas() {
+      if (!DEMO) return http("GET", "/chat/conversas");
+      let conversas = guardar.ler("infosus_conversas", null);
+      if (!conversas || !conversas.length) {
+        conversas = conversasExemplo();
+        guardar.gravar("infosus_conversas", conversas);
+      }
+      return conversas;
+    },
+
+    async abrirConversa(id) {
+      if (!DEMO) return http("GET", `/chat/conversas/${encodeURIComponent(id)}`);
+      return (guardar.ler("infosus_conversas", []) || []).find((c) => c.id === id) || null;
+    },
+
+    async entrar(login, senha) {
+      let usuario;
+      if (!DEMO) usuario = await http("POST", "/contas/entrar", { login, senha });
+      else {
+        await esperar(400);
+        const nome = login.includes("@") ? login.split("@")[0] : "Usuário";
+        usuario = { nome, email: login.includes("@") ? login : "", admin: true };
+      }
+      guardar.gravar("infosus_usuario", usuario);
+      return usuario;
+    },
+
+    async cadastrar(dados) {
+      let usuario;
+      if (!DEMO) usuario = await http("POST", "/contas/cadastrar", dados);
+      else {
+        await esperar(500);
+        usuario = { nome: dados.nome.split(" ")[0], email: dados.email, admin: false };
+      }
+      guardar.gravar("infosus_usuario", usuario);
+      return usuario;
+    },
+
+    async sair() {
+      if (!DEMO) await http("POST", "/contas/sair").catch(() => {});
+      guardar.apagar("infosus_usuario");
+    },
+
+    async indicadores(dias = 7) {
+      if (!DEMO) return http("GET", `/painel/indicadores?dias=${dias}`);
+      await esperar(250);
+      const f = dias / 7;
+      const total = Math.round(1248 * f), pos = Math.round(892 * f), neg = Math.round(356 * f);
+      return {
+        total_perguntas: total,
+        variacao_percentual: 12,
+        avaliacoes_positivas: pos,
+        avaliacoes_negativas: neg,
+        perguntas_frequentes: [
+          ["Direitos do paciente no SUS", 342], ["Agendamento de consultas", 289],
+          ["Medicamentos gratuitos", 215], ["Exames e resultados", 176], ["Vacinas", 142],
+        ].map(([tema, qtd]) => ({ tema, quantidade: Math.round(qtd * f) })),
+      };
+    },
+
+    async listarDocumentos() {
+      if (!DEMO) return http("GET", "/documentos");
+      return guardar.ler("infosus_documentos", DOCUMENTOS_DEMO);
+    },
+
+    async enviarDocumento(arquivo) {
+      if (!DEMO) {
+        const corpo = new FormData();
+        corpo.append("arquivo", arquivo);
+        return http("POST", "/documentos", corpo);
+      }
+      await esperar(600);
+      const doc = { id: novoId(), nome: arquivo.name, enviado: new Date().toISOString().slice(0, 10), status: "processando" };
+      const docs = guardar.ler("infosus_documentos", DOCUMENTOS_DEMO);
+      docs.unshift(doc);
+      guardar.gravar("infosus_documentos", docs);
+      // simula o fim da indexação (leitor → separador → embeddings → ingestão)
+      setTimeout(() => {
+        const atual = guardar.ler("infosus_documentos", []);
+        const d = atual.find((x) => x.id === doc.id);
+        if (d) { d.status = "indexado"; guardar.gravar("infosus_documentos", atual); }
+        document.dispatchEvent(new CustomEvent("infosus:documentos"));
+      }, 4000);
+      return doc;
+    },
+  };
+})();
+
+// Utilidades compartilhadas pelas páginas
+function escaparHtml(texto) {
+  return String(texto ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function horaCurta(iso) {
+  const d = iso ? new Date(iso) : new Date();
+  return d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+}
+
+function dataRelativa(iso) {
+  const d = new Date(iso);
+  const hoje = new Date();
+  const ontem = new Date(Date.now() - 864e5);
+  if (d.toDateString() === hoje.toDateString()) return `Hoje, ${horaCurta(iso)}`;
+  if (d.toDateString() === ontem.toDateString()) return `Ontem, ${horaCurta(iso)}`;
+  return d.toLocaleDateString("pt-BR");
+}
+
+// Cabeçalho: mostra "Entrar / Cadastrar" ou o nome do usuário logado
+function prepararCabecalho() {
+  const link = document.querySelector("[data-conta]");
+  const usuario = InfoSUSApi.usuario();
+  if (link && usuario) {
+    link.href = link.dataset.conta;
+    link.innerHTML = `${icone("usuario")}<span>${escaparHtml(usuario.nome)}</span>`;
+    link.setAttribute("aria-label", `Conta de ${usuario.nome}: ver conversas`);
+  }
+  if (InfoSUSApi.demo && !document.querySelector(".faixa-demo") && document.body.dataset.faixa !== "nao") {
+    const faixa = document.createElement("div");
+    faixa.className = "faixa-demo";
+    faixa.innerHTML = "Modo demonstração: dados simulados no navegador. Defina <code>INFOSUS_API_URL</code> em <code>js/config.js</code> para usar o backend.";
+    document.body.prepend(faixa);
+  }
+  document.querySelectorAll("[data-sair]").forEach((b) =>
+    b.addEventListener("click", async () => { await InfoSUSApi.sair(); location.href = b.dataset.sair; })
+  );
+  // menu lateral no celular
+  const botaoMenu = document.querySelector(".btn-menu");
+  const lateral = document.querySelector(".lateral");
+  if (botaoMenu && lateral) {
+    botaoMenu.addEventListener("click", () => {
+      const aberta = lateral.classList.toggle("aberta");
+      botaoMenu.setAttribute("aria-expanded", aberta);
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", prepararCabecalho);

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InfoSUS · Conversas</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <!-- PT09 — Lista de conversas -->
+  <div class="painel">
+    <nav class="lateral" id="lateral" aria-label="Menu">
+      <a class="marca" href="index.html"><img src="img/logo.svg" alt="">InfoSUS</a>
+      <a class="btn btn-primario" href="chat.html"><i data-icone="conversa-mais"></i>Nova conversa</a>
+      <div class="menu">
+        <a href="conversas.html" aria-current="page"><i data-icone="conversa"></i>Conversas</a>
+        <a href="#" aria-disabled="true"><i data-icone="usuario"></i>Perfil<span class="em-breve">em breve</span></a>
+        <a href="admin/dashboard.html" id="link-admin" class="oculto"><i data-icone="painel"></i>Painel administrativo</a>
+        <button type="button" data-sair="index.html"><i data-icone="sair"></i>Sair</button>
+      </div>
+    </nav>
+
+    <main class="principal">
+      <div class="cabeca">
+        <button class="btn-icone btn-menu" type="button" aria-controls="lateral" aria-expanded="false" aria-label="Abrir menu"><i data-icone="menu"></i></button>
+        <h1>Histórico de conversas</h1>
+      </div>
+
+      <div class="historico">
+        <div>
+          <div class="busca">
+            <i data-icone="busca"></i>
+            <label class="sr" for="buscar">Buscar conversas</label>
+            <input class="campo" id="buscar" type="search" placeholder="Buscar conversas...">
+          </div>
+          <ul class="lista-conversas" id="lista"></ul>
+        </div>
+        <section class="previa" id="previa" aria-live="polite">
+          <p class="vazio">Selecione uma conversa para ver a prévia.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/icones.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/conversas.js"></script>
+</body>
+</html>

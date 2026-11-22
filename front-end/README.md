@@ -1,0 +1,58 @@
+# Front-end do InfoSUS
+
+HTML, CSS e JavaScript puros, sem build. Segue o protótipo das telas PT01–PT12.
+
+| Tela | Arquivo |
+|---|---|
+| PT01 Tela inicial | `index.html` |
+| PT02 Entrada da pergunta, PT03 Processamento, PT04 Resposta + fonte, PT05/PT06 Feedback, PT07 Fora do escopo, PT12 Limite | `chat.html` + `js/chat.js` |
+| PT08 Login / Cadastro | `entrar.html` + `js/entrar.js` (`#login` / `#cadastro`) |
+| PT09 Lista de conversas | `conversas.html` + `js/conversas.js` |
+| PT10 Dashboard administrativo | `admin/dashboard.html` + `js/dashboard.js` |
+| PT11 Envio de documentos | `admin/documentos.html` + `js/documentos.js` |
+
+Estilo único em `css/estilo.css` (cores em variáveis no `:root`); ícones em `js/icones.js`.
+
+## Rodar
+
+```bash
+cd front-end
+python -m http.server 8080
+# abra http://localhost:8080
+```
+
+Para mostrar uma tela específica do protótipo (apresentação, prints): `chat.html?tela=PT03`
+(também `PT04`, `PT05`, `PT06`, `PT07`, `PT12`).
+
+## Modo demonstração × backend
+
+Com `INFOSUS_API_URL` vazio em `js/config.js`, o `js/api.js` **simula** tudo no navegador:
+respostas, limite (5 perguntas em 5 min), histórico, login, indicadores e documentos.
+Nenhum dado sai do computador. Uma faixa amarela no topo avisa que é demonstração.
+
+Para ligar no backend, defina `window.INFOSUS_API_URL = "http://localhost:8000/api"`.
+O front espera estes endpoints (JSON; sessão por cookie):
+
+| Método e caminho | Envia | Recebe |
+|---|---|---|
+| `POST /chat/perguntar` | `{pergunta, conversa_id}` | `{tipo: "resposta", id, conversa_id, resposta, fontes: [{numeros, titulo, descricao, url}]}` ou `{tipo: "fora_escopo"}`; **429** `{esperar_s}` no limite |
+| `POST /chat/feedback` | `{resposta_id, util, motivo, comentario}` | `{ok}` |
+| `GET /chat/conversas` | — | `[{id, titulo, atualizada, mensagens}]` |
+| `GET /chat/conversas/<id>` | — | `{id, titulo, mensagens: [{autor: "usuario"/"bot", texto ou resposta, fontes, quando}]}` |
+| `POST /contas/entrar` | `{login, senha}` (e-mail ou CPF só dígitos) | `{nome, email, admin}`; **401** se inválido |
+| `POST /contas/cadastrar` | `{nome, email, cpf, senha}` | `{nome, email, admin}`; **409** se já existe |
+| `POST /contas/sair` | — | — |
+| `GET /painel/indicadores?dias=7` | — | `{total_perguntas, variacao_percentual, avaliacoes_positivas, avaliacoes_negativas, perguntas_frequentes: [{tema, quantidade}]}` |
+| `GET /documentos` | — | `[{id, nome, enviado: "aaaa-mm-dd", status: "processando"/"indexado"/"erro"}]` |
+| `POST /documentos` | `multipart` com `arquivo` | o documento criado |
+
+`fontes` segue o `agrupar_fontes` do `chat/services/orquestrador.py`: os `[n]` da resposta
+viram links para o cartão da fonte com aquele número.
+
+## Decisões
+
+- **Sem anexo no campo de pergunta** (o clipe do protótipo): o aviso pede para não compartilhar
+  dados pessoais, e o RAG só responde sobre documentos indexados.
+- **Upload aceita PDF e HTML** (o protótipo cita DOCX e TXT): são os formatos que o
+  `knowledge/services/leitor.py` converte hoje.
+- **Perfil e Usuários** aparecem no menu como "em breve".

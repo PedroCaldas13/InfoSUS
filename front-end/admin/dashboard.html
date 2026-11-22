@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InfoSUS · Dashboard</title>
+  <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+  <!-- PT10 — Dashboard administrativo -->
+  <div class="painel">
+    <nav class="lateral" id="lateral" aria-label="Menu administrativo">
+      <a class="marca" href="../index.html"><img src="../img/logo.svg" alt="">InfoSUS</a>
+      <div class="menu">
+        <a href="dashboard.html" aria-current="page"><i data-icone="painel"></i>Dashboard</a>
+        <a href="dashboard.html#perguntas"><i data-icone="duvida"></i>Perguntas frequentes</a>
+        <a href="dashboard.html#feedback"><i data-icone="feedback"></i>Feedback</a>
+        <a href="documentos.html"><i data-icone="pasta"></i>Documentos</a>
+        <a href="#" aria-disabled="true"><i data-icone="usuarios"></i>Usuários<span class="em-breve">em breve</span></a>
+        <button type="button" data-sair="../index.html"><i data-icone="sair"></i>Sair</button>
+      </div>
+    </nav>
+
+    <main class="principal">
+      <div class="cabeca">
+        <div style="display:flex;align-items:center;gap:8px">
+          <button class="btn-icone btn-menu" type="button" aria-controls="lateral" aria-expanded="false" aria-label="Abrir menu"><i data-icone="menu"></i></button>
+          <h1>Dashboard</h1>
+        </div>
+        <label class="sr" for="periodo">Período</label>
+        <select class="campo" id="periodo" style="width:auto;min-height:38px">
+          <option value="7">Últimos 7 dias</option>
+          <option value="30">Últimos 30 dias</option>
+          <option value="90">Últimos 90 dias</option>
+        </select>
+      </div>
+
+      <section class="kpis" aria-label="Indicadores">
+        <div class="kpi"><small>Total de perguntas</small><strong id="kpi-total">–</strong><span id="kpi-variacao"></span></div>
+        <div class="kpi"><small>Avaliações positivas</small><strong id="kpi-pos">–</strong><span id="kpi-pos-pct"></span></div>
+        <div class="kpi"><small>Avaliações negativas</small><strong id="kpi-neg">–</strong><span id="kpi-neg-pct"></span></div>
+      </section>
+
+      <div class="graficos">
+        <section class="bloco" id="perguntas" aria-labelledby="titulo-perguntas">
+          <h2 id="titulo-perguntas">Perguntas mais frequentes</h2>
+          <ol class="ranking" id="ranking"></ol>
+        </section>
+        <section class="bloco" id="feedback" aria-labelledby="titulo-feedback">
+          <h2 id="titulo-feedback">Feedback</h2>
+          <div class="rosca-area">
+            <div class="rosca" id="rosca" role="img" aria-label=""></div>
+            <div class="legenda">
+              <span><i style="background:var(--sucesso)"></i>Positivo<b id="leg-pos"></b></span>
+              <span><i style="background:var(--perigo)"></i>Negativo<b id="leg-neg"></b></span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/icones.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>
