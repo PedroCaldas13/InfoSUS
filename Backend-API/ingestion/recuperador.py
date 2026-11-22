@@ -24,7 +24,9 @@ CONSULTA_VETORIAL = """
 
 # Busca híbrida: junta o ranking vetorial (significado) com o textual
 # (palavras exatas, full-text do Postgres) por Reciprocal Rank Fusion:
-# pontuação = soma de 1 / (60 + posição) em cada ranking.
+# pontuação = soma de peso / (60 + posição) em cada ranking. O ranking
+# vetorial tem peso 1; o textual, peso_textual (padrão 0,5): com peso 1 a
+# busca por palavras derrubava acertos da vetorial (q07 e q08 do gabarito).
 CONSULTA_HIBRIDA = """
     WITH vetorial AS (
         SELECT documento_id, posicao,
@@ -53,8 +55,12 @@ CONSULTA_HIBRIDA = """
         LIMIT %(candidatos)s
     ),
     fusao AS (
-        SELECT documento_id, posicao, sum(1.0 / (60 + posicao_ranking)) AS pontuacao
-        FROM (SELECT * FROM vetorial UNION ALL SELECT * FROM textual) AS rankings
+        SELECT documento_id, posicao, sum(peso / (60 + posicao_ranking)) AS pontuacao
+        FROM (
+            SELECT documento_id, posicao, posicao_ranking, 1.0 AS peso FROM vetorial
+            UNION ALL
+            SELECT documento_id, posicao, posicao_ranking, %(peso_textual)s FROM textual
+        ) AS rankings
         GROUP BY documento_id, posicao
     )
     SELECT
@@ -87,6 +93,15 @@ def conectar() -> psycopg.Connection:
     return conexao
 
 
+PESO_TEXTUAL_PADRAO = 0.5
+
+
+def ler_peso_textual() -> float:
+    """Peso do ranking textual na busca híbrida (INFOSUS_PESO_TEXTUAL)."""
+    valor = os.environ.get("INFOSUS_PESO_TEXTUAL", "").strip()
+    return float(valor) if valor else PESO_TEXTUAL_PADRAO
+
+
 def ler_distancia_maxima() -> float | None:
     """Lê o limiar de relevância do .env; vazio = sem limiar."""
     valor = os.environ.get("INFOSUS_DISTANCIA_MAXIMA", "").strip()
@@ -101,9 +116,11 @@ class Recuperador:
         k: int = 3,
         distancia_maxima: float | None = None,
         hibrida: bool = True,
+        peso_textual: float | None = None,
     ):
         self.gerador = gerador
         self.hibrida = hibrida
+        self.peso_textual = ler_peso_textual() if peso_textual is None else peso_textual
         self.conexao = conexao
         self.k = k
         # Trechos mais distantes que isso são descartados: uma pergunta fora
@@ -121,6 +138,7 @@ class Recuperador:
             "k": self.k,
             "pergunta": pergunta,
             "candidatos": max(20, self.k * 5),
+            "peso_textual": self.peso_textual,
         }
         consulta = CONSULTA_HIBRIDA if self.hibrida else CONSULTA_VETORIAL
         linhas = self.conexao.execute(consulta, parametros).fetchall()

@@ -58,3 +58,27 @@ def test_fontes_agrupadas_por_documento_com_numeros_dos_trechos():
         {"titulo": "Portaria A", "url": "https://a", "trechos": [1, 3]},
         {"titulo": "Portaria B", "url": "https://b", "trechos": [2]},
     ]
+
+
+def test_validar_citacoes_corrige_formatos_e_remove_inexistentes():
+    from orquestrador_chat import validar_citacoes
+    texto, removidas = validar_citacoes(
+        "A APS ordena o acesso [1§2º]. Há cooperação [51 I, 52 I]. Ver [7] e [Art. 21]. Fonte [2V] e [1, 3].", 3
+    )
+    assert texto == "A APS ordena o acesso [1]. Há cooperação. Ver e. Fonte [2] e [1, 3]."
+    assert removidas == 4
+
+
+def test_validar_citacoes_preserva_colchetes_que_nao_sao_citacao():
+    from orquestrador_chat import validar_citacoes
+    assert validar_citacoes("[Não encontrei informação suficiente.]", 3) == ("[Não encontrei informação suficiente.]", 0)
+
+
+def test_resposta_final_sai_com_citacoes_validas():
+    class ClienteComCitacaoRuim(ClienteFalso):
+        def gerar_resposta(self, mensagens):
+            return "Resposta [1] e [9]."
+    resultado = OrquestradorDeChat(FiltroFalso(), RecuperadorFalso(TRECHOS), ClienteComCitacaoRuim()).responder("p")
+    assert resultado["resposta"] == "Resposta [1] e."
+    assert resultado["resposta_bruta"] == "Resposta [1] e [9]."
+    assert resultado["citacoes_removidas"] == 1

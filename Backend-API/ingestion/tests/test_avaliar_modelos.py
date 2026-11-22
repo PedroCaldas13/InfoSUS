@@ -96,6 +96,8 @@ def test_citacao_invalida():
     assert av.citacao_invalida("Ver [1, 4].", 3)
     assert not av.citacao_invalida("Ver [1] e [3].", 3)
     assert not av.citacao_invalida("Sem citação.", 3)
+    assert av.citacao_invalida("Ver [Art. 21].", 3)
+    assert av.citacao_invalida("Ver [1§2º].", 3)
 
 
 def test_recusa_so_e_indevida_quando_a_busca_trouxe_a_evidencia():

@@ -86,9 +86,15 @@ def cita_fonte(resposta: str) -> bool:
 
 
 def citacao_invalida(resposta: str, quantidade_trechos: int) -> bool:
-    """Cita um número de trecho que não existe (ex.: [38] com 3 trechos)."""
-    numeros = [int(n) for grupo in re.findall(r"\[([\d,\s]+)\]", resposta) for n in re.findall(r"\d+", grupo)]
-    return any(n < 1 or n > quantidade_trechos for n in numeros)
+    """Cita trecho inexistente ([38] com 3 trechos) ou fora do formato [n]
+    ("[Art. 21]", "[1§2º]")."""
+    for grupo in re.findall(r"\[([^\[\]]*)\]", resposta):
+        if not re.search(r"\d|\bart", grupo, re.IGNORECASE):
+            continue
+        for parte in grupo.split(","):
+            if not re.fullmatch(r"\s*\d+\s*", parte) or not 1 <= int(parte) <= quantidade_trechos:
+                return True
+    return False
 
 
 def p95(valores: list[float]) -> float:
@@ -126,7 +132,10 @@ def resumir(dados: dict) -> dict:
         # a busca falhou: o certo é recusar, responder é arriscado
         "recusa_sem_evidencia": taxa(sem_evidencia, lambda i: i["recusou"]) if sem_evidencia else None,
         "cita_fonte": taxa(respondidas, lambda i: i["cita_fonte"]),
-        "citacao_invalida": taxa(respondidas, lambda i: citacao_invalida(i["resposta"], len(i["trechos"]))),
+        # medida na resposta do modelo, antes da correção automática
+        "citacao_invalida": taxa(
+            respondidas, lambda i: citacao_invalida(i.get("resposta_bruta", i["resposta"]), len(i["trechos"]))
+        ),
         "recusa_correta": taxa(fora, lambda i: i["recusou"]),
         "mediana_s": median(totais),
         "p95_s": p95(totais),
@@ -184,7 +193,7 @@ def rodar(args) -> Path:
     from filtro_anonimizacao import criar_filtro
     from gerar_embeddings import GeradorDeEmbeddings
     from orquestrador_chat import OrquestradorDeChat
-    from recuperador import Recuperador, conectar, ler_distancia_maxima
+    from recuperador import Recuperador, conectar, ler_distancia_maxima, ler_peso_textual
 
     if shutil.which("ollama") is None:
         sys.exit("O comando 'ollama' não foi encontrado. Abra o Ollama e tente de novo.")
@@ -205,6 +214,7 @@ def rodar(args) -> Path:
             "perguntas": len(perguntas),
             "distancia_maxima": ler_distancia_maxima(),
             "busca": args.busca,
+            "peso_textual": ler_peso_textual(),
             "modelos_instalados_antes": modelos_instalados(),
         }, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -257,10 +267,12 @@ def rodar(args) -> Path:
 
                     inicio = perf_counter()
                     try:
-                        resposta = chat.responder(item["pergunta"])["resposta"]
+                        resultado = chat.responder(item["pergunta"])
+                        resposta = resultado["resposta"]
+                        resposta_bruta = resultado.get("resposta_bruta", resposta)
                         erro = None
                     except Exception as excecao:  # registra e segue
-                        resposta, erro = "", str(excecao)
+                        resposta, resposta_bruta, erro = "", "", str(excecao)
                     tempo_llm_e_filtro = perf_counter() - inicio
                     total = tempo_llm_e_filtro + tempos_busca[k][pergunta_filtrada]
 
@@ -270,6 +282,7 @@ def rodar(args) -> Path:
                         "pergunta": item["pergunta"],
                         "fora_do_escopo": item["fora_do_escopo"],
                         "resposta": resposta,
+                        "resposta_bruta": resposta_bruta,
                         "erro": erro,
                         "trechos": [{"titulo": t[1], "distancia": round(float(t[3]), 4), "texto": t[0]} for t in trechos],
                         "busca_ok": busca_encontrou([t[0] for t in trechos], item["evidencias"]),
@@ -313,14 +326,15 @@ def comparar_busca(args) -> None:
     perguntas = [p for p in json.loads(Path(args.gabarito).read_text(encoding="utf-8"))["perguntas"]
                  if not p["fora_do_escopo"]]
     filtro, gerador = criar_filtro(), GeradorDeEmbeddings()
-    ks = sorted(set(args.ks) | {5})
+    ks = sorted(set(args.ks) | {3, 5})
 
+    modos = [("vetorial", None), ("hibrida 1.0", 1.0), ("hibrida 0.5", 0.5), ("hibrida 0.25", 0.25)]
     resultados: dict[tuple[str, int], list[bool]] = {}
     with conectar() as conexao:
-        for modo in ("vetorial", "hibrida"):
+        for nome, peso in modos:
             for k in ks:
-                recuperador = Recuperador(gerador, conexao, k=k, hibrida=modo == "hibrida")
-                resultados[(modo, k)] = [
+                recuperador = Recuperador(gerador, conexao, k=k, hibrida=peso is not None, peso_textual=peso)
+                resultados[(nome, k)] = [
                     bool(busca_encontrou([t[0] for t in recuperador.buscar(filtro.filtrar(p["pergunta"]))], p["evidencias"]))
                     for p in perguntas
                 ]
