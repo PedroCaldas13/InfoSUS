@@ -25,8 +25,9 @@ CONSULTA_VETORIAL = """
 # Busca híbrida: junta o ranking vetorial (significado) com o textual
 # (palavras exatas, full-text do Postgres) por Reciprocal Rank Fusion:
 # pontuação = soma de peso / (60 + posição) em cada ranking. O ranking
-# vetorial tem peso 1; o textual, peso_textual (padrão 0,5): com peso 1 a
-# busca por palavras derrubava acertos da vetorial (q07 e q08 do gabarito).
+# vetorial tem peso 1; o textual, peso_textual (padrão 0,5). Com a consulta
+# textual por E (abaixo), o gabarito de 64 perguntas deu, com 3 trechos:
+# vetorial 43, híbrida peso 1 = 46, peso 0,5 = 45, peso 0,25 = 45 (22/11).
 CONSULTA_HIBRIDA = """
     WITH vetorial AS (
         SELECT documento_id, posicao,
@@ -40,18 +41,32 @@ CONSULTA_HIBRIDA = """
             LIMIT %(candidatos)s
         ) AS mais_proximos
     ),
+    todas_as_palavras AS (
+        SELECT plainto_tsquery('portuguese', %(pergunta)s) AS q
+    ),
     consulta_textual AS (
-        -- palavras da pergunta ligadas por OU (o padrão do Postgres é E)
-        SELECT replace(plainto_tsquery('portuguese', %(pergunta)s)::text, '&', '|')::tsquery AS q
+        -- Exige TODAS as palavras da pergunta (E). Só se nenhum trecho tiver
+        -- todas, aceita qualquer uma (OU): com OU direto, palavras comuns
+        -- como "saúde" e "regulação" casavam com quase todos os trechos.
+        -- No ranking, ts_rank_cd(..., 1) divide pelo tamanho do trecho, para
+        -- trecho longo não ganhar só por ter mais palavras.
+        SELECT CASE
+                   WHEN EXISTS (
+                       SELECT 1 FROM trechos
+                       WHERE modelo_embedding = %(modelo)s AND texto_busca @@ todas_as_palavras.q
+                   ) THEN todas_as_palavras.q
+                   ELSE replace(todas_as_palavras.q::text, '&', '|')::tsquery
+               END AS q
+        FROM todas_as_palavras
     ),
     textual AS (
         SELECT documento_id, posicao,
-               row_number() OVER (ORDER BY ts_rank_cd(texto_busca, q) DESC) AS posicao_ranking
+               row_number() OVER (ORDER BY ts_rank_cd(texto_busca, q, 1) DESC) AS posicao_ranking
         FROM trechos, consulta_textual
         WHERE modelo_embedding = %(modelo)s
           AND q <> ''::tsquery
           AND texto_busca @@ q
-        ORDER BY ts_rank_cd(texto_busca, q) DESC
+        ORDER BY ts_rank_cd(texto_busca, q, 1) DESC
         LIMIT %(candidatos)s
     ),
     fusao AS (

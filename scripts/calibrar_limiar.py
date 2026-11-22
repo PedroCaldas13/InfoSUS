@@ -23,13 +23,10 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from knowledge.services.embeddings import GeradorDeEmbeddings
-from chat.services.recuperador import Recuperador, conectar
-
 RAIZ = Path(__file__).resolve().parents[1]
 
 
-def distancias(recuperador: Recuperador, perguntas: list[dict]) -> list[tuple[float, dict]]:
+def distancias(recuperador, perguntas: list[dict]) -> list[tuple[float, dict]]:
     resultado = []
     for pergunta in perguntas:
         linhas = recuperador.buscar(pergunta["pergunta"])
@@ -47,6 +44,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--gabarito", default=str(RAIZ / "avaliacao" / "gabarito.json"))
     args = parser.parse_args()
+
+    # Imports pesados só aqui: os testes importam tabela_de_limiares sem
+    # precisar de sentence-transformers nem do banco (o CI não os instala).
+    from chat.services.recuperador import Recuperador, conectar
+    from knowledge.services.embeddings import GeradorDeEmbeddings
 
     load_dotenv()
     perguntas = json.loads(Path(args.gabarito).read_text(encoding="utf-8"))["perguntas"]
