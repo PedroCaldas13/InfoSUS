@@ -110,3 +110,16 @@ def test_recusa_so_e_indevida_quando_a_busca_trouxe_a_evidencia():
     m = av.resumir(dados)
     assert m["recusa_indevida"] == 0.5
     assert m["recusa_sem_evidencia"] == 0.5
+
+
+def test_gabarito_tem_50_perguntas_institucionais_com_evidencia():
+    """CQ-03 do P3: pelo menos 50 perguntas institucionais rotuladas."""
+    from pathlib import Path
+
+    gabarito = json.loads((Path(__file__).resolve().parents[1] / "avaliacao" / "gabarito.json")
+                          .read_text(encoding="utf-8"))
+    perguntas = gabarito["perguntas"]
+    no_escopo = [q for q in perguntas if not q["fora_do_escopo"]]
+    assert len(no_escopo) >= 50
+    assert all(q["evidencias"] and q["fonte"] for q in no_escopo)
+    assert len({q["id"] for q in perguntas}) == len(perguntas)
