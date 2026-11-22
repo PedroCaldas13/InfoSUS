@@ -217,6 +217,32 @@ const InfoSUSApi = (() => {
       guardar.apagar("infosus_usuario");
     },
 
+    // Confere no servidor quem está logado e atualiza a cópia do navegador.
+    // Devolve o usuário ou null (visitante).
+    async sincronizarUsuario() {
+      if (DEMO) return guardar.ler("infosus_usuario", null);
+      try {
+        const usuario = await http("GET", "/contas/eu");
+        guardar.gravar("infosus_usuario", usuario);
+        return usuario;
+      } catch (e) {
+        if (e.status === 401) guardar.apagar("infosus_usuario");
+        return e.status === 401 ? null : guardar.ler("infosus_usuario", null);
+      }
+    },
+
+    async recuperarSenha(email) {
+      if (!DEMO) return http("POST", "/contas/recuperar", { email });
+      await esperar(500);
+      return { ok: true };
+    },
+
+    async redefinirSenha(uid, token, senha) {
+      if (!DEMO) return http("POST", "/contas/redefinir", { uid, token, senha });
+      await esperar(500);
+      return { ok: true };
+    },
+
     async indicadores(dias = 7) {
       if (!DEMO) return http("GET", `/painel/indicadores?dias=${dias}`);
       await esperar(250);
@@ -283,14 +309,39 @@ function dataRelativa(iso) {
   return d.toLocaleDateString("pt-BR");
 }
 
+function mostrarUsuarioNoCabecalho(link, usuario) {
+  link.href = link.dataset.conta;
+  link.innerHTML = `${icone("usuario")}<span>${escaparHtml(usuario.nome)}</span>`;
+  link.setAttribute("aria-label", `Conta de ${usuario.nome}: ver conversas`);
+}
+
+// Erros de validação do servidor (Django REST: {"campo": ["mensagem"]}) em texto.
+function mensagemDoServidor(erro, padrao) {
+  const dados = (erro && erro.dados) || {};
+  if (dados.erro) return dados.erro;
+  const nomes = { email: "E-mail", nome: "Nome", senha: "Senha", non_field_errors: "" };
+  const partes = Object.entries(dados)
+    .filter(([, v]) => Array.isArray(v) && v.length)
+    .map(([campo, v]) => `${nomes[campo] ?? campo}${nomes[campo] === "" ? "" : ": "}${v[0]}`);
+  return partes.length ? partes.join(" ") : padrao;
+}
+
 // Cabeçalho: mostra "Entrar / Cadastrar" ou o nome do usuário logado
 function prepararCabecalho() {
   const link = document.querySelector("[data-conta]");
   const usuario = InfoSUSApi.usuario();
-  if (link && usuario) {
-    link.href = link.dataset.conta;
-    link.innerHTML = `${icone("usuario")}<span>${escaparHtml(usuario.nome)}</span>`;
-    link.setAttribute("aria-label", `Conta de ${usuario.nome}: ver conversas`);
+  const visitante = link && { href: link.getAttribute("href"), html: link.innerHTML };
+  if (link && usuario) mostrarUsuarioNoCabecalho(link, usuario);
+  // a cópia do navegador pode estar velha (sessão expirou): confere no servidor
+  if (link && !InfoSUSApi.demo) {
+    InfoSUSApi.sincronizarUsuario().then((atual) => {
+      if (atual) mostrarUsuarioNoCabecalho(link, atual);
+      else {
+        link.setAttribute("href", visitante.href);
+        link.innerHTML = visitante.html;
+        link.removeAttribute("aria-label");
+      }
+    });
   }
   if (InfoSUSApi.demo && !document.querySelector(".faixa-demo") && document.body.dataset.faixa !== "nao") {
     const faixa = document.createElement("div");

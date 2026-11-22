@@ -69,6 +69,19 @@ Os comandos abaixo rodam a partir da raiz do repositório.
    python scripts/teste_cliente.py
    ```
 
+## Site (Django)
+
+```bash
+python manage.py migrate      # cria as tabelas (contas, sessões, conversas); repita quando houver migração nova
+python manage.py runserver    # abra http://localhost:8000
+```
+
+Sem o `migrate`, cadastro e login falham com "Não foi possível cadastrar agora". O banco local fica em
+`infosus-local.sqlite3` (fora do Git). Para tornar uma conta administradora:
+`python manage.py shell -c "from django.contrib.auth.models import User; User.objects.filter(email='voce@exemplo.com').update(is_staff=True)"`.
+
+Na recuperação de senha, sem `INFOSUS_EMAIL_HOST` no `.env` o e-mail com o link é impresso no terminal do `runserver`.
+
 ## Testes
 
 ```bash

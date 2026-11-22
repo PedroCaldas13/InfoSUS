@@ -54,16 +54,13 @@
       await InfoSUSApi.entrar(valor, senha.value);
       location.href = "conversas.html";
     } catch (erro) {
-      mensagem(formLogin, erro.status === 401 ? "E-mail ou senha incorretos." : "Não foi possível entrar agora. Tente novamente.", "falha");
+      mensagem(formLogin, erro.status === 401 ? "E-mail ou senha incorretos."
+        : mensagemDoServidor(erro, "Não foi possível entrar agora. Tente novamente."), "falha");
     } finally {
       botao.disabled = false;
     }
   });
 
-  const esqueci = document.getElementById("esqueci");
-  if (esqueci) esqueci.addEventListener("click", () => {
-    mensagem(formLogin, "A recuperação de senha ainda não está disponível. Procure o administrador do InfoSUS.", "ok");
-  });
 
   // ---------- cadastro ----------
   if (formCadastro) formCadastro.addEventListener("submit", async (e) => {
@@ -85,7 +82,9 @@
       });
       location.href = "conversas.html";
     } catch (erro) {
-      mensagem(formCadastro, erro.status === 409 ? "Já existe uma conta com este e-mail." : "Não foi possível cadastrar agora. Tente novamente.", "falha");
+      mensagem(formCadastro, erro.status === 409 ? "Já existe uma conta com este e-mail."
+        : erro.status === 400 ? mensagemDoServidor(erro, "Confira os dados informados.")
+        : "Não foi possível cadastrar agora. Tente novamente.", "falha");
     } finally {
       botao.disabled = false;
     }

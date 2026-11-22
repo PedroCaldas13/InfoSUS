@@ -7,6 +7,7 @@ HTML, CSS e JavaScript puros, sem build. Segue o protótipo das telas PT01–PT1
 | PT01 Tela inicial | `index.html` |
 | PT02 Entrada da pergunta, PT03 Processamento, PT04 Resposta + fonte, PT05/PT06 Feedback, PT07 Fora do escopo, PT12 Limite | `chat.html` + `js/chat.js` |
 | PT08 Login e Cadastro | `entrar.html` (login) e `cadastrar.html` (cadastro), ambos com `js/entrar.js` |
+| Recuperação de senha | `recuperar.html` (pede o link por e-mail) e `redefinir.html` (senha nova), ambos com `js/senha.js` |
 | PT09 Lista de conversas | `conversas.html` + `js/conversas.js` |
 | PT10 Dashboard administrativo | `admin/dashboard.html` + `js/dashboard.js` |
 | PT11 Envio de documentos | `admin/documentos.html` + `js/documentos.js` |
@@ -42,6 +43,9 @@ O front espera estes endpoints (JSON; sessão por cookie):
 | `POST /contas/entrar` | `{login, senha}` (e-mail do usuário) | `{nome, email, admin}`; **401** se inválido |
 | `POST /contas/cadastrar` | `{nome, email, senha}` (sem coleta de CPF, conforme RN02/LGPD) | `{nome, email, admin}`; **409** se já existe |
 | `POST /contas/sair` | — | — |
+| `GET /contas/eu` | — | `{nome, email, admin}`; **401** se ninguém está logado |
+| `POST /contas/recuperar` | `{email}` | `{ok}` sempre (não revela se o e-mail tem conta); **429** `{esperar_s}` após 3 pedidos em 15 min |
+| `POST /contas/redefinir` | `{uid, token, senha}` (do link do e-mail, vale 1 h) | `{ok}`; **400** se o link é inválido ou expirou |
 | `GET /painel/indicadores?dias=7` | — | `{total_perguntas, variacao_percentual, avaliacoes_positivas, avaliacoes_negativas, perguntas_frequentes: [{tema, quantidade}]}` |
 | `GET /documentos` | — | `[{id, nome, enviado: "aaaa-mm-dd", status: "processando"/"indexado"/"erro"}]` |
 | `POST /documentos` | `multipart` com `arquivo` | o documento criado |
@@ -50,6 +54,9 @@ O front espera estes endpoints (JSON; sessão por cookie):
 viram links para o cartão da fonte com aquele número.
 
 ## Decisões
+
+- **Histórico**: visitante vê as conversas da sessão do navegador; ao entrar ou se cadastrar,
+  essas conversas passam para a conta e ficam disponíveis em qualquer aparelho.
 
 - **Sem coleta de CPF no cadastro/login**: segue o princípio da minimização de dados da LGPD (RN02 do P1 e UC-04 do P2).
 - **Sem anexo no campo de pergunta** (o clipe do protótipo): o aviso pede para não compartilhar

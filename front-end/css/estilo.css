@@ -126,6 +126,8 @@ img, svg { display: block; }
 
 .aviso { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--borda-forte); border-radius: var(--raio); font-size: 13px; color: var(--texto-2); margin-left: 48px; }
 .aviso .icone { margin-top: 2px; color: var(--texto); }
+.aviso-conta { margin: 0 0 16px; }
+.aviso-conta a { color: var(--teal); text-decoration: underline; }
 
 .fontes { display: grid; gap: 8px; margin-top: 12px; }
 .fonte { display: flex; gap: 12px; padding: 12px; border: 1px solid var(--borda-forte); border-radius: var(--raio-p); background: rgba(6, 23, 48, .35); scroll-margin-top: 80px; }

@@ -9,6 +9,9 @@ venv/
 .idea/
 .vscode/
 
+# Banco local do Django (python manage.py migrate cria)
+infosus-local.sqlite3
+
 # Python
 __pycache__/
 *.pyc

@@ -7,8 +7,14 @@
   let conversas = [];
   let selecionada = null;
 
-  const usuario = InfoSUSApi.usuario();
-  if (usuario && usuario.admin) document.getElementById("link-admin").classList.remove("oculto");
+  // logado: histórico da conta (em qualquer aparelho); visitante: só desta sessão
+  function mostrarConta(usuario) {
+    document.getElementById("link-admin").classList.toggle("oculto", !(usuario && usuario.admin));
+    document.getElementById("aviso-visitante").classList.toggle("oculto", !!usuario);
+    document.querySelectorAll("[data-sair]").forEach((b) => b.classList.toggle("oculto", !usuario));
+  }
+  mostrarConta(InfoSUSApi.usuario());
+  InfoSUSApi.sincronizarUsuario().then(mostrarConta).catch(() => {});
 
   function desenharLista() {
     const termo = busca.value.trim().toLowerCase();

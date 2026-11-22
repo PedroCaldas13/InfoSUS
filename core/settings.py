@@ -17,3 +17,17 @@ if os.getenv("INFOSUS_APP_DB"):
 REST_FRAMEWORK = {"DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"]}
 USE_TZ = True
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# E-mail (recuperação de senha). Sem INFOSUS_EMAIL_HOST, o e-mail é impresso no
+# terminal do runserver, o que basta para desenvolvimento e testes.
+PASSWORD_RESET_TIMEOUT = 60 * 60  # o link de nova senha vale 1 hora
+DEFAULT_FROM_EMAIL = os.getenv("INFOSUS_EMAIL_REMETENTE", "InfoSUS <nao-responda@infosus.local>")
+if os.getenv("INFOSUS_EMAIL_HOST"):
+    EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+    EMAIL_HOST = os.environ["INFOSUS_EMAIL_HOST"]
+    EMAIL_PORT = int(os.getenv("INFOSUS_EMAIL_PORT", "587"))
+    EMAIL_HOST_USER = os.getenv("INFOSUS_EMAIL_USUARIO", "")
+    EMAIL_HOST_PASSWORD = os.getenv("INFOSUS_EMAIL_SENHA", "")
+    EMAIL_USE_TLS = True
+else:
+    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
