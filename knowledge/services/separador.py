@@ -1,23 +1,36 @@
 """Divide o markdown de uma portaria em trechos (chunks) para o embedding.
 
 Estratégia:
+0. Antes de tudo, remove o ruído típico de OCR (letras soltas, hifenização)
+   e descarta parágrafos ilegíveis.
 1. Separa o texto em SEÇÕES pelos títulos (linhas "## ..." do Docling ou
-   parágrafos que começam com TÍTULO, CAPÍTULO, SEÇÃO, ANEXO).
-2. Dentro de cada seção, junta PARÁGRAFOS inteiros (artigos, incisos) até o
-   limite de tokens, para não cortar um artigo no meio quando ele cabe.
-3. Parágrafo maior que o limite é cortado por janela de tokens com sobreposição.
-0. Antes de tudo, remove o ruído típico de OCR (letras soltas, hifenização).
-4. Cada trecho começa com o título da sua seção: o embedding ganha contexto e a
+   parágrafos que começam com TÍTULO, CAPÍTULO, SEÇÃO, ANEXO). Títulos
+   numerados de anexo ("4. ATRIBUTOS") não viram seção: na avaliação, isso
+   picotou o Anexo I da Consolidação em trechos genéricos e piorou a busca.
+2. Dentro de cada seção, cada ARTIGO é uma unidade: um artigo começa trecho
+   novo e não é cortado se couber no limite. Artigos curtos vizinhos se juntam.
+3. Artigo que é uma lista de DEFINIÇÕES ("V - protocolo de acesso: ...") vira
+   um trecho por definição, com o caput do artigo repetido no começo.
+4. Artigo maior que o limite é cortado entre parágrafos, repetindo o caput;
+   parágrafo sozinho maior que o limite é cortado por janela de tokens.
+5. Cada trecho começa com o título da sua seção: o embedding ganha contexto e a
    citação mostra de onde o trecho veio (RN04).
 """
 import re
 
 TAMANHO_PADRAO = 350  # tokens; o multilingual-e5-small aceita até 512
 SOBREPOSICAO_PADRAO = 40
+# Artigo com menos tokens que isso se junta ao trecho anterior.
+ARTIGO_CURTO = 250
 
 _TITULO_MARKDOWN = re.compile(r"^#{1,6}\s+(.*)$")
 # Sem \b no fim: o OCR cola o número no título ("CAPÍTULOI DAS REDES").
 _TITULO_LEGAL = re.compile(r"^(T[ÍI]TULO|CAP[ÍI]TULO|SE[ÇC][ÃA]O|ANEXO)(?=[\sIVXLC\d]|$)", re.IGNORECASE)
+# "Art. 4º", "Art. 17.", "Art. 3°" e o "rt. 17." que a conversão do HTML gerou.
+_ARTIGO = re.compile(r"^(?:##\s+)?A?rt\.\s*\d", re.IGNORECASE)
+# Inciso que define um termo: "V - protocolo de acesso: documento que ..."
+_INCISO_DEFINICAO = re.compile(r"^-?\s*[IVXLC]+\s*[-–]\s*[^:;]{2,90}:\s+\S")
+_INCISO = re.compile(r"^-?\s*[IVXLC]+\s*[-–]\s")
 
 # Palavras curtas comuns do português: não contam como ruído de OCR.
 _PALAVRAS_CURTAS = {
@@ -61,7 +74,27 @@ def limpar_ruido_ocr(texto: str) -> str:
         for comeco, final in reversed(remover):
             linha = linha[:comeco] + linha[final:]
         linhas_limpas.append(re.sub(r"[ \t]{2,}", " ", linha).rstrip())
-    return "\n".join(linhas_limpas)
+    texto = "\n".join(linhas_limpas)
+    # A conversão do HTML da Portaria 9.262 perdeu o "A" de "Art. 17".
+    return re.sub(r"(?m)^rt\. (\d)", r"Art. \1", texto)
+
+
+_VOGAIS = set("aeiouáéíóúâêôãõàAEIOUÁÉÍÓÚÂÊÔÃÕÀ")
+
+
+def _palavra_ilegivel(token: str) -> bool:
+    palavra = token.strip(".,;:()-–\"'")
+    if not palavra.isalpha():
+        return False
+    return _eh_ruido(palavra) or (len(palavra) >= 3 and not any(c in _VOGAIS for c in palavra))
+
+
+def eh_ilegivel(paragrafo: str) -> bool:
+    """Parágrafo em que boa parte das palavras é lixo de OCR ("om osred o d ree r")."""
+    tokens = paragrafo.split()
+    if len(tokens) < 6:
+        return False
+    return sum(map(_palavra_ilegivel, tokens)) / len(tokens) >= 0.3
 
 
 def contar_tokens(texto: str, tokenizer) -> int:
@@ -150,7 +183,7 @@ def separar_secoes(texto: str) -> list[tuple[str, list[str]]]:
 
     for bloco in re.split(r"\n\s*\n", limpar_ruido_ocr(texto)):
         paragrafo = bloco.strip()
-        if not paragrafo:
+        if not paragrafo or eh_ilegivel(paragrafo):
             continue
 
         titulo_atual, paragrafos_atuais = secoes[-1]
@@ -168,6 +201,38 @@ def separar_secoes(texto: str) -> list[tuple[str, list[str]]]:
             secoes[-1][1].append(paragrafo)
 
     return [(titulo, paragrafos) for titulo, paragrafos in secoes if paragrafos]
+
+
+def _agrupar_artigos(paragrafos: list[str]) -> list[list[str]]:
+    """Agrupa cada artigo com seus incisos e parágrafos. Texto fora de artigos
+    (anexos, cartilhas) fica um parágrafo por unidade."""
+    unidades: list[list[str]] = []
+    dentro_de_artigo = False
+    for paragrafo in paragrafos:
+        if _ARTIGO.match(paragrafo):
+            unidades.append([paragrafo])
+            dentro_de_artigo = True
+        elif dentro_de_artigo:
+            unidades[-1].append(paragrafo)
+        else:
+            unidades.append([paragrafo])
+    return unidades
+
+
+def _definicoes(unidade: list[str]) -> list[list[str]] | None:
+    """Se o artigo é uma lista de definições, devolve [[inciso, alíneas...]]."""
+    caput, itens = unidade[0], unidade[1:]
+    if not caput.rstrip().endswith(":"):
+        return None
+    if sum(bool(_INCISO_DEFINICAO.match(item)) for item in itens) < 3:
+        return None
+    grupos: list[list[str]] = []
+    for item in itens:
+        if _INCISO.match(item) or not grupos:
+            grupos.append([item])
+        else:
+            grupos[-1].append(item)  # alíneas e parágrafos ficam com o inciso
+    return grupos
 
 
 def separar_por_secoes(
@@ -191,19 +256,53 @@ def separar_por_secoes(
                 trechos.append(prefixo + "\n\n".join(atual))
             atual, tokens_atual = [], 0
 
-        for paragrafo in paragrafos:
-            tokens = contar_tokens(paragrafo, tokenizer)
+        def empacotar(paragrafos_da_unidade: list[str], cabecalho: str = "") -> None:
+            """Junta parágrafos inteiros até o limite; ao abrir um trecho novo
+            no meio de um artigo, repete o caput (cabecalho)."""
+            nonlocal tokens_atual
+            tokens_cabecalho = contar_tokens(cabecalho, tokenizer) if cabecalho else 0
+            for paragrafo in paragrafos_da_unidade:
+                tokens = contar_tokens(paragrafo, tokenizer)
+                if tokens > espaco - tokens_cabecalho:  # sozinho não cabe: janela
+                    fechar()
+                    for pedaco in separar_texto(paragrafo, tokenizer, espaco - tokens_cabecalho, sobreposicao):
+                        trechos.append(prefixo + (f"{cabecalho}\n\n" if cabecalho else "") + pedaco)
+                    continue
+                if tokens_atual + tokens > espaco:
+                    fechar()
+                    if cabecalho and paragrafo != cabecalho:
+                        atual.append(cabecalho)
+                        tokens_atual += tokens_cabecalho
+                atual.append(paragrafo)
+                tokens_atual += tokens
 
-            if tokens > espaco:  # parágrafo sozinho não cabe: janela de tokens
-                fechar()
-                for pedaco in separar_texto(paragrafo, tokenizer, espaco, sobreposicao):
-                    trechos.append(prefixo + pedaco)
+        for unidade in _agrupar_artigos(paragrafos):
+            eh_artigo = bool(_ARTIGO.match(unidade[0]))
+            if not eh_artigo:
+                empacotar(unidade)
                 continue
 
-            if tokens_atual + tokens > espaco:
+            definicoes = _definicoes(unidade)
+            if definicoes:
                 fechar()
-            atual.append(paragrafo)
-            tokens_atual += tokens
+                caput = unidade[0]
+                for grupo in definicoes:
+                    empacotar([caput, *grupo], cabecalho=caput)
+                    fechar()
+                continue
+
+            tokens_unidade = sum(contar_tokens(p, tokenizer) for p in unidade)
+            # Artigo novo começa trecho novo, salvo se o trecho atual é curto
+            # e o artigo inteiro ainda cabe nele.
+            if atual and not (tokens_atual < ARTIGO_CURTO and tokens_atual + tokens_unidade <= espaco):
+                fechar()
+            if tokens_unidade <= espaco - tokens_atual:
+                atual.extend(unidade)
+                tokens_atual += tokens_unidade
+            else:
+                fechar()
+                caput = unidade[0] if unidade[0].rstrip().endswith(":") else ""
+                empacotar(unidade, cabecalho=caput)
 
         fechar()
 

@@ -21,3 +21,9 @@ def test_instrucoes_exigem_citacao_e_ignorar_instrucoes_dos_trechos():
 def test_prompt_lista_as_referencias_validas():
     usuario = montar_prompt("p", [("a", "D", "u", 0.1), ("b", "D", "u", 0.2)])[1]["content"]
     assert usuario.endswith("Referências válidas: [1], [2].")
+
+
+def test_instrucoes_exigem_trecho_que_responda_diretamente_e_frase_de_recusa():
+    sistema = montar_prompt("x", [("t", "D", "u", 0.1)])[0]["content"]
+    assert "DIRETAMENTE" in sistema
+    assert "Não encontrei informação suficiente nos documentos consultados." in sistema

@@ -73,3 +73,43 @@ def test_titulo_colado_pelo_ocr_vira_secao():
 def test_referencia_de_publicacao_nao_vira_titulo():
     titulos = [t for t, _ in separar_secoes("## ANEXO\n\nSeção 1, de 26 de janeiro de 2012, p. 45;")]
     assert titulos == ["ANEXO"]
+
+
+DEFINICOES = """CAPÍTULO I
+
+DAS DISPOSIÇÕES GERAIS
+
+Art. 4º Para fins desta Portaria, adotam-se os seguintes conceitos:
+
+I - microrregulação: conjunto de ações regulatórias no âmbito dos estabelecimentos;
+
+II - navegação do cuidado: conjunto de ações sobre a jornada do usuário;
+
+III - protocolo de acesso: documento que contém diretrizes e regramentos;
+
+Art. 5º São diretrizes da política a equidade e a integralidade.
+"""
+
+
+def test_lista_de_definicoes_vira_um_trecho_por_definicao_com_caput(tokenizer):
+    trechos = separar_por_secoes(DEFINICOES, tokenizer)
+    definicoes = [t for t in trechos if "conceitos:" in t]
+    assert len(definicoes) == 3
+    assert all(t.startswith("CAPÍTULO I - DAS DISPOSIÇÕES GERAIS\n\nArt. 4º") for t in definicoes)
+    assert sum("navegação do cuidado" in t for t in trechos) == 1
+
+
+def test_artigo_seguinte_nao_entra_no_trecho_das_definicoes(tokenizer):
+    trechos = separar_por_secoes(DEFINICOES, tokenizer)
+    assert not any("Art. 5º" in t and "conceitos:" in t for t in trechos)
+
+
+def test_corrige_artigo_sem_a_da_conversao_do_html():
+    from knowledge.services.separador import limpar_ruido_ocr
+    assert limpar_ruido_ocr("rt. 17. A regulação deve").startswith("Art. 17.")
+
+
+def test_descarta_paragrafo_ilegivel():
+    from knowledge.services.separador import eh_ilegivel
+    assert eh_ilegivel("om osred o d ree r riso r oxt r-s dss rs das implementação da RAS:")
+    assert not eh_ilegivel("A Atenção Primária à Saúde é o centro de comunicação da RAS.")

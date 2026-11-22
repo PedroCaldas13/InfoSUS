@@ -123,3 +123,11 @@ def test_gabarito_tem_50_perguntas_institucionais_com_evidencia():
     assert len(no_escopo) >= 50
     assert all(q["evidencias"] and q["fonte"] for q in no_escopo)
     assert len({q["id"] for q in perguntas}) == len(perguntas)
+
+
+def test_tabela_de_limiares_conta_barradas():
+    from scripts.calibrar_limiar import tabela_de_limiares
+
+    tabela = dict((lim, (fora, dentro)) for lim, fora, dentro in tabela_de_limiares([0.1, 0.15], [0.14, 0.2]))
+    assert tabela[0.15] == (1, 0)   # barra só a de 0.2 fora; nenhuma dentro
+    assert tabela[0.14] == (1, 1)
