@@ -39,8 +39,8 @@ O front espera estes endpoints (JSON; sessão por cookie):
 | `POST /chat/feedback` | `{resposta_id, util, motivo, comentario}` | `{ok}` |
 | `GET /chat/conversas` | — | `[{id, titulo, atualizada, mensagens}]` |
 | `GET /chat/conversas/<id>` | — | `{id, titulo, mensagens: [{autor: "usuario"/"bot", texto ou resposta, fontes, quando}]}` |
-| `POST /contas/entrar` | `{login, senha}` (e-mail ou CPF só dígitos) | `{nome, email, admin}`; **401** se inválido |
-| `POST /contas/cadastrar` | `{nome, email, cpf, senha}` | `{nome, email, admin}`; **409** se já existe |
+| `POST /contas/entrar` | `{login, senha}` (e-mail do usuário) | `{nome, email, admin}`; **401** se inválido |
+| `POST /contas/cadastrar` | `{nome, email, senha}` (sem coleta de CPF, conforme RN02/LGPD) | `{nome, email, admin}`; **409** se já existe |
 | `POST /contas/sair` | — | — |
 | `GET /painel/indicadores?dias=7` | — | `{total_perguntas, variacao_percentual, avaliacoes_positivas, avaliacoes_negativas, perguntas_frequentes: [{tema, quantidade}]}` |
 | `GET /documentos` | — | `[{id, nome, enviado: "aaaa-mm-dd", status: "processando"/"indexado"/"erro"}]` |
@@ -51,6 +51,7 @@ viram links para o cartão da fonte com aquele número.
 
 ## Decisões
 
+- **Sem coleta de CPF no cadastro/login**: segue o princípio da minimização de dados da LGPD (RN02 do P1 e UC-04 do P2).
 - **Sem anexo no campo de pergunta** (o clipe do protótipo): o aviso pede para não compartilhar
   dados pessoais, e o RAG só responde sobre documentos indexados.
 - **Upload aceita PDF e HTML** (o protótipo cita DOCX e TXT): são os formatos que o
