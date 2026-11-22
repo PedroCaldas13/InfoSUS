@@ -12,17 +12,23 @@ Saída em medicoes/avaliacao/<data>/:
   resumo.md              métricas automáticas + tempos por configuração
 
 Uso:
-  python Backend-API/ingestion/avaliar_modelos.py
-  python Backend-API/ingestion/avaliar_modelos.py --modelos gemma4:e4b qwen3.5:4b --ks 3
-  python Backend-API/ingestion/avaliar_modelos.py --retomar medicoes/avaliacao/20261121_180000
-  python Backend-API/ingestion/avaliar_modelos.py --consolidar medicoes/avaliacao/20261121_180000
-  python Backend-API/ingestion/avaliar_modelos.py --relatorio medicoes/avaliacao/20261121_180000
-  python Backend-API/ingestion/avaliar_modelos.py --comparar-busca      (só a busca, sem LLM)
+  python scripts/avaliar_modelos.py
+  python scripts/avaliar_modelos.py --modelos gemma4:e4b qwen3.5:4b --ks 3
+  python scripts/avaliar_modelos.py --retomar medicoes/avaliacao/20261121_180000
+  python scripts/avaliar_modelos.py --consolidar medicoes/avaliacao/20261121_180000
+  python scripts/avaliar_modelos.py --relatorio medicoes/avaliacao/20261121_180000
+  python scripts/avaliar_modelos.py --comparar-busca      (só a busca, sem LLM)
 
 Depois da rodada, a equipe preenche nota_fidelidade e nota_correcao no
 notas.csv (0, 1 ou 2) e roda --consolidar para escolher a configuração:
 primeiro a qualidade como filtro, depois a mais rápida entre as aprovadas.
 """
+if __package__ in (None, ""):  # executado como arquivo (python scripts/avaliar_modelos.py)
+    import sys
+    from pathlib import Path as _Path
+
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+
 import argparse
 import csv
 import json
@@ -40,7 +46,7 @@ from pathlib import Path
 from statistics import mean, median
 from time import perf_counter
 
-RAIZ = Path(__file__).resolve().parents[2]
+RAIZ = Path(__file__).resolve().parents[1]
 GABARITO_PADRAO = RAIZ / "avaliacao" / "gabarito.json"
 
 MODELOS_PADRAO = ["gemma4:e2b", "gemma4:e4b", "qwen3.5:4b", "qwen3.5:9b"]
@@ -189,11 +195,11 @@ def rodar(args) -> Path:
 
     load_dotenv(RAIZ / ".env")
 
-    from cliente_llm import ClienteLLM
-    from filtro_anonimizacao import criar_filtro
-    from gerar_embeddings import GeradorDeEmbeddings
-    from orquestrador_chat import OrquestradorDeChat
-    from recuperador import Recuperador, conectar, ler_distancia_maxima, ler_peso_textual
+    from chat.services.llm_client import ClienteLLM
+    from chat.services.anonimizador import criar_filtro
+    from knowledge.services.embeddings import GeradorDeEmbeddings
+    from chat.services.orquestrador import OrquestradorDeChat
+    from chat.services.recuperador import Recuperador, conectar, ler_distancia_maxima, ler_peso_textual
 
     if shutil.which("ollama") is None:
         sys.exit("O comando 'ollama' não foi encontrado. Abra o Ollama e tente de novo.")
@@ -319,9 +325,9 @@ def comparar_busca(args) -> None:
 
     load_dotenv(RAIZ / ".env")
 
-    from filtro_anonimizacao import criar_filtro
-    from gerar_embeddings import GeradorDeEmbeddings
-    from recuperador import Recuperador, conectar
+    from chat.services.anonimizador import criar_filtro
+    from knowledge.services.embeddings import GeradorDeEmbeddings
+    from chat.services.recuperador import Recuperador, conectar
 
     perguntas = [p for p in json.loads(Path(args.gabarito).read_text(encoding="utf-8"))["perguntas"]
                  if not p["fora_do_escopo"]]

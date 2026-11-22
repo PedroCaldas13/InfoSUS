@@ -38,36 +38,49 @@ docker compose -f BDvetorial/compose.yaml ps        # deve aparecer "healthy"
 Banco criado antes das migrações `002_indice_hnsw.sql` e `003_busca_textual.sql`:
 aplique cada uma uma vez (instruções no próprio arquivo).
 
+## Estrutura (template da equipe)
+
+| Pasta | Conteúdo |
+|---|---|
+| `chat/services/` | fluxo da pergunta: `anonimizador` (LGPD), `recuperador` (busca híbrida no pgvector), `prompt`, `llm_client` (Ollama), `orquestrador`; `escopo` e `limitador` ainda vazios |
+| `knowledge/services/` | base documental: `leitor` (PDF/HTML → Markdown anonimizado), `separador` (chunking), `embeddings`, `ingestao` (grava no pgvector) |
+| `knowledge/tasks.py` | tarefa de indexação de um documento (separador + embeddings + ingestão) |
+| `accounts/`, `dashboard/`, `core/` | autenticação, indicadores e infraestrutura (ainda vazios) |
+| `scripts/` | ferramentas de linha de comando: chat de teste, medição de tempo, avaliação, calibração |
+| `tests/` | testes automatizados (pytest) |
+
+Os comandos abaixo rodam a partir da raiz do repositório.
+
 ## Pipeline
 
 1. **Manifesto**: cada documento tem um JSON em `dados/manifestos/` com `id`, `title`,
    `url` (oficial, usada na citação), `date` (`dd/mm/aaaa`) e `path` (cópia local `.pdf` ou `.html`).
 2. **Extração e anonimização** → `dados/markdowns_extraidos/<id>.md`
    ```bash
-   python Backend-API/ingestion/Main.py
+   python knowledge/services/leitor.py
    ```
 3. **Chunking e indexação** no pgvector
    ```bash
-   python Backend-API/ingestion/indexar_markdown.py dados/manifestos/portaria_1.json dados/markdowns_extraidos/<id>.md
+   python knowledge/tasks.py dados/manifestos/portaria_1.json dados/markdowns_extraidos/<id>.md
    ```
 4. **Chat de teste** (terminal)
    ```bash
-   python Backend-API/ingestion/teste_cliente.py
+   python scripts/teste_cliente.py
    ```
 
 ## Testes
 
 ```bash
-python -m pytest Backend-API/ingestion/tests
+python -m pytest tests
 ```
 
 Os testes não precisam de banco nem de LLM. Para escolher `INFOSUS_DISTANCIA_MAXIMA`,
-rode `python Backend-API/ingestion/calibrar_limiar.py` com o banco populado.
+rode `python scripts/calibrar_limiar.py` com o banco populado.
 
 ## Avaliação de modelos (qualidade × tempo)
 
 ```bash
-python Backend-API/ingestion/avaliar_modelos.py
+python scripts/avaliar_modelos.py
 ```
 
 Baixa cada modelo da lista, roda o gabarito (`avaliacao/gabarito.json`) com 2 e 3 trechos,

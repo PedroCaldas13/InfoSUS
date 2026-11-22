@@ -1,4 +1,4 @@
-from recuperador import Recuperador
+from chat.services.recuperador import Recuperador
 
 
 class GeradorFalso:

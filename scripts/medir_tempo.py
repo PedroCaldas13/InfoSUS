@@ -4,8 +4,14 @@ Roda uma lista fixa de perguntas, descarta a primeira (aquecimento: o Ollama
 carrega o modelo) e mostra média, p95 e o tempo de cada etapa. O resultado
 também é salvo em medicoes/ na raiz do repositório, como evidência para o P3.
 
-Uso: python Backend-API/ingestion/medir_tempo.py
+Uso: python scripts/medir_tempo.py
 """
+if __package__ in (None, ""):  # executado como arquivo (python scripts/medir_tempo.py)
+    import sys
+    from pathlib import Path as _Path
+
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+
 import json
 import math
 import os
@@ -17,11 +23,11 @@ from time import perf_counter
 
 from dotenv import load_dotenv
 
-from cliente_llm import ClienteLLM
-from filtro_anonimizacao import criar_filtro
-from gerar_embeddings import GeradorDeEmbeddings
-from orquestrador_chat import OrquestradorDeChat
-from recuperador import Recuperador, conectar, ler_distancia_maxima
+from chat.services.llm_client import ClienteLLM
+from chat.services.anonimizador import criar_filtro
+from knowledge.services.embeddings import GeradorDeEmbeddings
+from chat.services.orquestrador import OrquestradorDeChat
+from chat.services.recuperador import Recuperador, conectar, ler_distancia_maxima
 
 AQUECIMENTO = "O que é o SUS?"
 
@@ -39,7 +45,7 @@ PERGUNTAS = [
     "Qual a capital da França?",
 ]
 
-RAIZ = Path(__file__).resolve().parents[2]
+RAIZ = Path(__file__).resolve().parents[1]
 
 
 def p95(valores: list[float]) -> float:

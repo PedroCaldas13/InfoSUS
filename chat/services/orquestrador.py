@@ -1,6 +1,6 @@
 import re
 
-from montador_prompt import montar_prompt
+from chat.services.prompt import montar_prompt
 
 RESPOSTA_SEM_INFORMACAO = "Não encontrei informação suficiente nos documentos consultados."
 

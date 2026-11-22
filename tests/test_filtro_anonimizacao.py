@@ -6,7 +6,7 @@ spacy = pytest.importorskip("spacy")
 if not spacy.util.is_package("pt_core_news_sm"):
     pytest.skip("modelo pt_core_news_sm não instalado", allow_module_level=True)
 
-from filtro_anonimizacao import criar_filtro  # noqa: E402
+from chat.services.anonimizador import criar_filtro  # noqa: E402
 
 
 @pytest.fixture(scope="module")

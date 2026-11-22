@@ -1,4 +1,4 @@
-from chunking import contar_tokens, limpar_ruido_ocr, separar_por_secoes, separar_secoes, separar_texto
+from knowledge.services.separador import contar_tokens, limpar_ruido_ocr, separar_por_secoes, separar_secoes, separar_texto
 
 MARKDOWN = """## Portaria GM/MS Nº 1, DE 1 DE JANEIRO DE 2025
 

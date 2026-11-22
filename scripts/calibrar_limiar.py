@@ -4,12 +4,18 @@ Mostra a distância do trecho mais próximo para perguntas DENTRO do escopo
 (deveriam ter distância baixa) e FORA dele (distância alta). O limiar bom fica
 entre os dois grupos. Edite as listas com perguntas reais da equipe.
 
-Uso: python Backend-API/ingestion/calibrar_limiar.py
+Uso: python scripts/calibrar_limiar.py
 """
+if __package__ in (None, ""):  # executado como arquivo (python scripts/calibrar_limiar.py)
+    import sys
+    from pathlib import Path as _Path
+
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+
 from dotenv import load_dotenv
 
-from gerar_embeddings import GeradorDeEmbeddings
-from recuperador import Recuperador, conectar
+from knowledge.services.embeddings import GeradorDeEmbeddings
+from chat.services.recuperador import Recuperador, conectar
 
 DENTRO_DO_ESCOPO = [
     "Para que serve o transporte sanitário eletivo no SUS?",

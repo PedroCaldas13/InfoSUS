@@ -153,7 +153,7 @@ class Recuperador:
 def recuperar_documento(texto: str, gerador=None):
     """Atalho para scripts: abre uma conexão, busca e fecha."""
     if gerador is None:
-        from gerar_embeddings import GeradorDeEmbeddings  # import pesado, só aqui
+        from knowledge.services.embeddings import GeradorDeEmbeddings  # import pesado, só aqui
         gerador = GeradorDeEmbeddings()
 
     with conectar() as conexao:

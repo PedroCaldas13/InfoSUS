@@ -1,6 +1,6 @@
 import pytest
 
-from orquestrador_chat import RESPOSTA_SEM_INFORMACAO, OrquestradorDeChat, agrupar_fontes
+from chat.services.orquestrador import RESPOSTA_SEM_INFORMACAO, OrquestradorDeChat, agrupar_fontes
 
 TRECHOS = [
     ("texto a", "Portaria A", "https://a", 0.10),
@@ -61,7 +61,7 @@ def test_fontes_agrupadas_por_documento_com_numeros_dos_trechos():
 
 
 def test_validar_citacoes_corrige_formatos_e_remove_inexistentes():
-    from orquestrador_chat import validar_citacoes
+    from chat.services.orquestrador import validar_citacoes
     texto, removidas = validar_citacoes(
         "A APS ordena o acesso [1§2º]. Há cooperação [51 I, 52 I]. Ver [7] e [Art. 21]. Fonte [2V] e [1, 3].", 3
     )
@@ -70,7 +70,7 @@ def test_validar_citacoes_corrige_formatos_e_remove_inexistentes():
 
 
 def test_validar_citacoes_preserva_colchetes_que_nao_sao_citacao():
-    from orquestrador_chat import validar_citacoes
+    from chat.services.orquestrador import validar_citacoes
     assert validar_citacoes("[Não encontrei informação suficiente.]", 3) == ("[Não encontrei informação suficiente.]", 0)
 
 

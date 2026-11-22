@@ -1,7 +1,7 @@
 import csv
 import json
 
-import avaliar_modelos as av
+from scripts import avaliar_modelos as av
 
 
 def test_normalizacao_ignora_acentos_e_espacos():

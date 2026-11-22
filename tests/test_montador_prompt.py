@@ -1,4 +1,4 @@
-from montador_prompt import montar_prompt
+from chat.services.prompt import montar_prompt
 
 
 def test_trechos_numerados_na_ordem_e_pergunta_incluida():
