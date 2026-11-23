@@ -1,7 +1,7 @@
-"""Mede o tempo de resposta do RAG (RNF001: p95 <= 5 s).
+"""Mede o tempo de resposta do RAG (RNF001: 90% das respostas em até 15 s, ou seja, p90 <= 15 s).
 
 Roda uma lista fixa de perguntas, descarta a primeira (aquecimento: o Ollama
-carrega o modelo) e mostra média, p95 e o tempo de cada etapa. O resultado
+carrega o modelo) e mostra média, p90, p95 e o tempo de cada etapa. O resultado
 também é salvo em medicoes/ na raiz do repositório, como evidência para o P3.
 
 Uso: python scripts/medir_tempo.py
@@ -48,10 +48,18 @@ PERGUNTAS = [
 RAIZ = Path(__file__).resolve().parents[1]
 
 
-def p95(valores: list[float]) -> float:
-    """Percentil 95 pelo método do posto mais próximo."""
+# RNF001: pelo menos 90% das respostas em até 15 segundos.
+RNF001_PERCENTIL, RNF001_LIMITE_S = 0.90, 15
+
+
+def percentil(valores: list[float], fracao: float) -> float:
+    """Percentil pelo método do posto mais próximo."""
     ordenados = sorted(valores)
-    return ordenados[math.ceil(0.95 * len(ordenados)) - 1]
+    return ordenados[math.ceil(fracao * len(ordenados)) - 1]
+
+
+def p95(valores: list[float]) -> float:
+    return percentil(valores, 0.95)
 
 
 def main():
@@ -98,9 +106,10 @@ def main():
         "maquina": f"{platform.system()} {platform.machine()} ({platform.node()})",
         "perguntas": len(totais),
         "media_s": mean(totais),
+        "p90_s": percentil(totais, RNF001_PERCENTIL),
         "p95_s": p95(totais),
         "maximo_s": max(totais),
-        "cumpre_rnf001": p95(totais) <= 5,
+        "cumpre_rnf001": percentil(totais, RNF001_PERCENTIL) <= RNF001_LIMITE_S,
         "media_busca_s": mean(m["recuperacao_s"] for m in medicoes),
         "media_gerar_s": mean(m["gerar_s"] for m in com_llm) if com_llm else 0,
         "media_tokens_gerados": mean(m["tokens_gerados"] for m in com_llm) if com_llm else 0,

@@ -28,7 +28,7 @@ Para mostrar uma tela específica do protótipo (apresentação, prints): `chat.
 ## Modo demonstração × backend
 
 Com `INFOSUS_API_URL` vazio em `js/config.js`, o `js/api.js` **simula** tudo no navegador:
-respostas, limite (5 perguntas a cada 15 s), histórico, login, indicadores e documentos.
+respostas, limite (10 perguntas por minuto; quem passa espera 15 s), histórico, login, indicadores e documentos.
 Nenhum dado sai do computador. Uma faixa amarela no topo avisa que é demonstração.
 
 Para ligar no backend, defina `window.INFOSUS_API_URL = "http://localhost:8000/api"`.

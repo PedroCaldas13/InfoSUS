@@ -103,10 +103,22 @@ def citacao_invalida(resposta: str, quantidade_trechos: int) -> bool:
     return False
 
 
-def p95(valores: list[float]) -> float:
-    """Percentil 95 pelo método do posto mais próximo."""
+# RNF001: pelo menos 90% das respostas em até 15 segundos.
+RNF001_PERCENTIL, RNF001_LIMITE_S = 0.90, 15
+
+
+def percentil(valores: list[float], fracao: float) -> float:
+    """Percentil pelo método do posto mais próximo."""
     ordenados = sorted(valores)
-    return ordenados[math.ceil(0.95 * len(ordenados)) - 1]
+    return ordenados[math.ceil(fracao * len(ordenados)) - 1]
+
+
+def p95(valores: list[float]) -> float:
+    return percentil(valores, 0.95)
+
+
+def p90(valores: list[float]) -> float:
+    return percentil(valores, RNF001_PERCENTIL)
 
 
 def nome_arquivo(modelo: str, k: int) -> str:
@@ -144,7 +156,9 @@ def resumir(dados: dict) -> dict:
         ),
         "recusa_correta": taxa(fora, lambda i: i["recusou"]),
         "mediana_s": median(totais),
+        "p90_s": p90(totais),
         "p95_s": p95(totais),
+        "cumpre_rnf001": p90(totais) <= RNF001_LIMITE_S,
         "media_tokens_prompt": mean(i["tokens_prompt"] for i in com_llm) if com_llm else 0,
         "media_tokens_gerados": mean(i["tokens_gerados"] for i in com_llm) if com_llm else 0,
         "tokens_por_s": sum(i["tokens_gerados"] for i in com_llm) / tempo_gerar if tempo_gerar else 0,
@@ -412,15 +426,15 @@ def escrever_relatorios(pasta: Path, perguntas: list[dict]) -> None:
         "",
         "Métricas automáticas (as notas humanas entram com `--consolidar`).",
         "",
-        "| Modelo | k | Busca ok | Recusa indevida | Recusa sem evidência | Cita fonte | Citação inválida | Recusa correta (fora) | Mediana (s) | p95 (s) | Tokens prompt | Tokens gerados | Tokens/s |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "| Modelo | k | Busca ok | Recusa indevida | Recusa sem evidência | Cita fonte | Citação inválida | Recusa correta (fora) | Mediana (s) | p90 (s) | RNF001 (p90 ≤ 15 s) | Tokens prompt | Tokens gerados | Tokens/s |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for dados in configuracoes:
         m = resumir(dados)
         linhas.append(
             f"| {m['modelo']} | {m['k']} | {m['busca_ok']:.0%} | {m['recusa_indevida']:.0%} | "
             f"{'—' if m['recusa_sem_evidencia'] is None else format(m['recusa_sem_evidencia'], '.0%')} | "
-            f"{m['cita_fonte']:.0%} | {m['citacao_invalida']:.0%} | {m['recusa_correta']:.0%} | {m['mediana_s']:.1f} | {m['p95_s']:.1f} | {m['media_tokens_prompt']:.0f} | "
+            f"{m['cita_fonte']:.0%} | {m['citacao_invalida']:.0%} | {m['recusa_correta']:.0%} | {m['mediana_s']:.1f} | {m['p90_s']:.1f} | {'sim' if m['cumpre_rnf001'] else 'não'} | {m['media_tokens_prompt']:.0f} | "
             f"{m['media_tokens_gerados']:.0f} | {m['tokens_por_s']:.1f} |"
         )
     linhas += [
@@ -474,7 +488,7 @@ def consolidar(pasta: Path) -> None:
         )
         resultados.append(m)
 
-    aprovados = sorted((r for r in resultados if r["aprovado"]), key=lambda r: (r["mediana_s"], r["p95_s"]))
+    aprovados = sorted((r for r in resultados if r["aprovado"]), key=lambda r: (r["mediana_s"], r["p90_s"]))
     linhas = [
         "# Resultado consolidado",
         "",
@@ -482,14 +496,14 @@ def consolidar(pasta: Path) -> None:
         f"{MAX_INVENCOES} invenção (fidelidade 0) e {MIN_RECUSA_CORRETA:.0%} de recusa correta fora do escopo. "
         "Entre os aprovados, vence a menor mediana de tempo.",
         "",
-        "| Modelo | k | Aprovado | Fidelidade 2 | Invenções | Correção média | Recusa correta | Mediana (s) | p95 (s) | Notas faltando |",
-        "|---|---|---|---|---|---|---|---|---|---|",
+        "| Modelo | k | Aprovado | Fidelidade 2 | Invenções | Correção média | Recusa correta | Mediana (s) | p90 (s) | RNF001 (p90 ≤ 15 s) | Notas faltando |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in sorted(resultados, key=lambda r: (not r["aprovado"], r["mediana_s"])):
         linhas.append(
             f"| {r['modelo']} | {r['k']} | {'sim' if r['aprovado'] else 'não'} | {r['fidelidade_maxima']:.0%} | "
             f"{r['invencoes']} | {r['correcao_media']:.2f} | {r['recusa_correta']:.0%} | {r['mediana_s']:.1f} | "
-            f"{r['p95_s']:.1f} | {r['notas_faltando']} |"
+            f"{r['p90_s']:.1f} | {'sim' if r['cumpre_rnf001'] else 'não'} | {r['notas_faltando']} |"
         )
     linhas += ["", f"**Escolha:** {aprovados[0]['modelo']} com k = {aprovados[0]['k']}" if aprovados
                else "**Nenhuma configuração aprovada.** Veja quais critérios falharam antes de trocar por velocidade."]

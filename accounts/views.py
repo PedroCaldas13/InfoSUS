@@ -95,7 +95,7 @@ def recuperar(request):
     entrada.is_valid(raise_exception=True)
     if not request.session.session_key:
         request.session.create()
-    espera = LimitadorDeRequisicoes(cache, LIMITE_RECUPERACAO, JANELA_RECUPERACAO_S).segundos_de_espera(
+    espera = LimitadorDeRequisicoes(cache, LIMITE_RECUPERACAO, JANELA_RECUPERACAO_S, JANELA_RECUPERACAO_S).segundos_de_espera(
         f"recuperar:{request.session.session_key}")
     if espera:
         return Response({"esperar_s": espera}, status=429)

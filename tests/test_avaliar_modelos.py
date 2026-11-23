@@ -22,6 +22,11 @@ def test_recusa_e_citacao():
     assert not av.cita_fonte("O TFD garante acesso.")
 
 
+def test_p90_e_regra_do_rnf001():
+    assert av.p90(list(range(1, 21))) == 18
+    assert av.RNF001_PERCENTIL == 0.90 and av.RNF001_LIMITE_S == 15
+
+
 def test_p95_posto_mais_proximo():
     assert av.p95(list(range(1, 21))) == 19
     assert av.p95([5.0]) == 5.0

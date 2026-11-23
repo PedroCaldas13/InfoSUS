@@ -49,8 +49,10 @@ const InfoSUSApi = (() => {
   const novoId = () => Math.random().toString(36).slice(2, 10);
 
   // ---------- simulação ----------
-  const LIMITE_DEMO = 5;            // perguntas por janela (o real fica em chat/services/limitador.py)
-  const JANELA_DEMO_S = 15;      // segundos; igual ao padrão de INFOSUS_LIMITE_JANELA_S
+  // Mesmo padrão de chat/services/limitador.py: 10 perguntas por minuto, 15 s de bloqueio.
+  const LIMITE_DEMO = 10;
+  const JANELA_DEMO_S = 60;
+  const BLOQUEIO_DEMO_S = 15;
 
   const FONTE_LEI_8080 = {
     numeros: [1],
@@ -93,9 +95,13 @@ const InfoSUSApi = (() => {
 
   function controlarLimiteDemo() {
     const agora = Date.now() / 1000;
+    const bloqueio = guardar.ler("infosus_demo_bloqueio", 0);
+    if (agora - bloqueio < BLOQUEIO_DEMO_S) return Math.ceil(BLOQUEIO_DEMO_S - (agora - bloqueio));
     const marcas = guardar.ler("infosus_demo_marcas", []).filter((t) => agora - t < JANELA_DEMO_S);
     if (marcas.length >= LIMITE_DEMO) {
-      return Math.ceil(JANELA_DEMO_S - (agora - marcas[0]));
+      guardar.gravar("infosus_demo_bloqueio", agora);
+      guardar.gravar("infosus_demo_marcas", []);
+      return BLOQUEIO_DEMO_S;
     }
     marcas.push(agora);
     guardar.gravar("infosus_demo_marcas", marcas);
