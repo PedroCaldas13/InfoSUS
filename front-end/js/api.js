@@ -263,6 +263,22 @@ const InfoSUSApi = (() => {
           ["Direitos do paciente no SUS", 342], ["Agendamento de consultas", 289],
           ["Medicamentos gratuitos", 215], ["Exames e resultados", 176], ["Vacinas", 142],
         ].map(([tema, qtd]) => ({ tema, quantidade: Math.round(qtd * f) })),
+        topicos: [
+          ["Regulação e fila de espera", [["Agendamento de consultas", 289], ["Exames e resultados", 176]]],
+          ["Direitos e deveres do usuário", [["Direitos do paciente no SUS", 342]]],
+          ["Medicamentos", [["Medicamentos gratuitos", 215]]],
+          ["Vacinação", [["Vacinas", 142]]],
+        ].map(([topico, perguntas]) => {
+          const itens = perguntas.map(([tema, qtd]) => ({ tema, quantidade: Math.round(qtd * f) }));
+          return { topico, quantidade: itens.reduce((soma, p) => soma + p.quantidade, 0), perguntas: itens };
+        }),
+        motivos: [
+          ["Não respondeu à minha pergunta", 160], ["Informação incorreta", 98], ["Difícil de entender", 71], ["Outro", 27],
+        ].map(([motivo, qtd]) => ({ motivo, quantidade: Math.round(qtd * f) })),
+        comentarios: [
+          { util: true, comentario: "Explicação clara sobre vacinas.", quando: new Date().toISOString() },
+          { util: false, comentario: "Faltou citar o documento do Ministério.", quando: new Date().toISOString() },
+        ],
       };
     },
 
@@ -334,6 +350,25 @@ function mensagemDoServidor(erro, padrao) {
 
 // Cabeçalho: mostra "Entrar / Cadastrar" ou o nome do usuário logado
 function prepararCabecalho() {
+  // Logo do InfoSUS: logado, leva para as conversas (a tela inicial é para visitantes).
+  const logos = [...document.querySelectorAll("a.marca")];
+  const conversas = location.pathname.includes("/admin/") ? "../conversas.html" : "conversas.html";
+  const originais = logos.map((a) => a.getAttribute("href"));
+  const ajustarLogo = (usuario) => logos.forEach((a, i) => a.setAttribute("href", usuario ? conversas : originais[i]));
+  ajustarLogo(InfoSUSApi.usuario());
+  if (logos.length && !InfoSUSApi.demo) InfoSUSApi.sincronizarUsuario().then(ajustarLogo).catch(() => {});
+
+  // Seta de voltar: logado vai para as conversas; visitante, para a tela inicial.
+  const voltar = document.querySelector("[data-voltar]");
+  if (voltar) {
+    const inicio = voltar.getAttribute("href");
+    const ajustar = (usuario) => {
+      voltar.setAttribute("href", usuario ? voltar.dataset.voltar : inicio);
+      voltar.setAttribute("aria-label", usuario ? "Voltar para as conversas" : "Voltar para a página inicial");
+    };
+    ajustar(InfoSUSApi.usuario());
+    if (!InfoSUSApi.demo) InfoSUSApi.sincronizarUsuario().then(ajustar).catch(() => {});
+  }
   const link = document.querySelector("[data-conta]");
   const usuario = InfoSUSApi.usuario();
   const visitante = link && { href: link.getAttribute("href"), html: link.innerHTML };

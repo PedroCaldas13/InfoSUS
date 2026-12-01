@@ -36,7 +36,7 @@ O front espera estes endpoints (JSON; sessão por cookie):
 
 | Método e caminho | Envia | Recebe |
 |---|---|---|
-| `POST /chat/perguntar` | `{pergunta, conversa_id}` | `{tipo: "resposta", id, conversa_id, resposta, fontes: [{numeros, titulo, descricao, url}]}` ou `{tipo: "fora_escopo"}`; **429** `{esperar_s}` no limite |
+| `POST /chat/perguntar` | `{pergunta, conversa_id}` | `{tipo: "resposta", id, conversa_id, resposta, fontes: [{numeros, titulo, descricao, url}]}` ou `{tipo: "fora_escopo", motivo: "clinica"/"injecao"/"ofensiva"/"ambigua"/"sem_base"}` (sem resposta nem fontes); **429** `{esperar_s}` no limite |
 | `POST /chat/feedback` | `{resposta_id, util, motivo, comentario}` | `{ok}` |
 | `GET /chat/conversas` | — | `[{id, titulo, atualizada, mensagens}]` |
 | `GET /chat/conversas/<id>` | — | `{id, titulo, mensagens: [{autor: "usuario"/"bot", texto ou resposta, fontes, quando}]}` |
