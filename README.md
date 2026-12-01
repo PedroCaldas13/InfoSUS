@@ -32,7 +32,7 @@ a partir do `.env.example`. **Preencha o `.env`** (senha do banco e modelo do LL
 
 ```bash
 docker compose -f BDvetorial/compose.yaml --env-file .env up -d
-docker compose -f BDvetorial/compose.yaml ps        # deve aparecer "healthy"
+docker compose -f BDvetorial/compose.yaml --env-file .env ps        # deve aparecer "healthy"
 ```
 
 Banco criado antes das migrações `002_indice_hnsw.sql` e `003_busca_textual.sql`:
@@ -42,10 +42,10 @@ aplique cada uma uma vez (instruções no próprio arquivo).
 
 | Pasta | Conteúdo |
 |---|---|
-| `chat/services/` | fluxo da pergunta: `anonimizador` (LGPD), `recuperador` (busca híbrida no pgvector), `prompt`, `llm_client` (Ollama), `orquestrador`; `escopo` e `limitador` ainda vazios |
+| `chat/services/` | fluxo da pergunta: `anonimizador` (LGPD), `recuperador` (busca híbrida no pgvector), `prompt`, `llm_client` (Ollama), `orquestrador`, `escopo` (RN03/RN05: ofensa, prompt injection e pedido clínico barrados antes da busca) e `limitador` (RNF004) |
 | `knowledge/services/` | base documental: `leitor` (PDF/HTML → Markdown anonimizado), `separador` (chunking), `embeddings`, `ingestao` (grava no pgvector) |
 | `knowledge/tasks.py` | tarefa de indexação de um documento (separador + embeddings + ingestão) |
-| `accounts/`, `dashboard/`, `core/` | autenticação, indicadores e infraestrutura (ainda vazios) |
+| `accounts/`, `dashboard/`, `core/` | cadastro, login e recuperação de senha; indicadores; configuração e rotas |
 | `front-end/` | telas PT01–PT12 em HTML/CSS/JS (modo demonstração até a API existir; ver `front-end/README.md`) |
 | `scripts/` | ferramentas de linha de comando: chat de teste, medição de tempo, avaliação, calibração |
 | `tests/` | testes automatizados (pytest) |
