@@ -50,7 +50,10 @@ class ClienteLLM:
             with urlopen(requisicao, timeout=self.timeout) as resposta:
                 resultado = json.load(resposta)
         except HTTPError as erro:
-            detalhe = erro.read().decode("utf-8", errors="replace")
+            try:  # só o campo "error" do Ollama (ex.: modelo não encontrado), nunca o corpo todo
+                detalhe = str(json.loads(erro.read().decode("utf-8", errors="replace")).get("error", ""))[:200]
+            except ValueError:
+                detalhe = ""
             raise RuntimeError(f"Ollama retornou HTTP {erro.code}: {detalhe}") from erro
         except (URLError, TimeoutError) as erro:
             raise RuntimeError(f"Falha ao consultar o Ollama em {self.url_base}.") from erro

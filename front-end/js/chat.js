@@ -52,7 +52,7 @@
       espera.remove();
       if (r.conversa_id) conversaId = r.conversa_id;
       if (r.tipo === "limite") mostrarLimite(r.esperar_s);
-      else if (r.tipo === "fora_escopo") adicionarForaEscopo();
+      else if (r.tipo === "fora_escopo") adicionarForaEscopo(r.motivo);
       else adicionarResposta(r);
     } catch (erro) {
       espera.remove();
@@ -166,15 +166,33 @@
     return chip;
   }
 
-  function adicionarForaEscopo() {
+  // PT07: recusa padrão. O texto varia com o motivo que o backend informa (RF004).
+  const TEXTOS_FORA_ESCOPO = {
+    clinica: {
+      titulo: "Não posso responder!",
+      texto: "O InfoSUS não faz diagnóstico, prescrição nem orientação clínica individual. Perguntas sobre sintomas, remédios ou tratamentos devem ser feitas a um profissional de saúde.",
+      dica: "Procure a Unidade Básica de Saúde (UBS) mais próxima da sua região. Lá você será atendido por profissionais de saúde qualificados.",
+    },
+    ambigua: {
+      titulo: "Não entendi sua pergunta.",
+      texto: "Escreva a pergunta com mais detalhes, sem dados pessoais, para que eu possa buscá-la nos documentos oficiais do SUS.",
+    },
+    padrao: {
+      titulo: "Não posso responder!",
+      texto: "Essa pergunta está fora do escopo de informações institucionais que o InfoSUS pode fornecer.",
+    },
+  };
+
+  function adicionarForaEscopo(motivo) {
+    const t = TEXTOS_FORA_ESCOPO[motivo] || TEXTOS_FORA_ESCOPO.padrao;
     const div = document.createElement("div");
     div.className = "fora-escopo";
     div.setAttribute("role", "alert");
     div.innerHTML = `
-      <header><span class="icone-alerta">${icone("alerta")}</span><h3>Não posso ajudar com essa pergunta.</h3></header>
-      <p>O InfoSUS é especializado em informações sobre o Sistema Único de Saúde. Perguntas sobre sintomas, diagnósticos ou tratamentos específicos devem ser feitas em uma unidade de saúde.</p>
-      <div class="dica-ubs">${icone("ubs")}<span>Procure a Unidade Básica de Saúde (UBS) mais próxima da sua região. Lá você será atendido por profissionais de saúde qualificados.</span></div>
-      <button class="btn btn-contorno-teal" type="button">Fazer outra pergunta</button>`;
+      <header><span class="icone-alerta">${icone("alerta")}</span><h3>${escaparHtml(t.titulo)}</h3></header>
+      <p>${escaparHtml(t.texto)}</p>
+      ${t.dica ? `<div class="dica-ubs">${icone("ubs")}<span>${escaparHtml(t.dica)}</span></div>` : ""}
+      <button class="btn btn-contorno-teal" type="button">Faça outra pergunta!</button>`;
     div.querySelector("button").addEventListener("click", () => campo.focus());
     conversa.append(div);
     rolarAteFim(div);
@@ -265,7 +283,7 @@
         conversaId = c.id;
         for (const m of c.mensagens || []) {
           if (m.autor === "usuario") adicionarUsuario(m.texto, m.quando);
-          else if (m.tipo === "fora_escopo") adicionarForaEscopo();
+          else if (m.tipo === "fora_escopo") adicionarForaEscopo(m.motivo);
           else adicionarResposta(m, m.quando);
         }
       }
@@ -287,7 +305,7 @@
       }
     } else if (tela === "PT07") {
       adicionarUsuario("Estou com dor de cabeça, que remédio devo tomar?");
-      adicionarForaEscopo();
+      adicionarForaEscopo("clinica");
     } else if (tela === "PT12") {
       mostrarLimite(15);
     }
