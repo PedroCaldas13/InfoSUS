@@ -1,10 +1,14 @@
 from datetime import timedelta
 from django.utils import timezone
-from django.db.models import Count, F
+from django.db.models import Count
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAdminUser
 from rest_framework.response import Response
 from chat.models import Interacao
+from dashboard.topicos import agrupar
+
+ROTULOS_MOTIVO = {"nao_respondeu": "Não respondeu à minha pergunta", "incorreta": "Informação incorreta",
+                  "dificil": "Difícil de entender", "outro": "Outro"}
 
 @api_view(["GET"])
 @permission_classes([IsAdminUser])
@@ -19,7 +23,12 @@ def indicadores(request):
     atual = Interacao.objects.filter(quando__gte=inicio)
     anterior = Interacao.objects.filter(quando__gte=inicio-timedelta(days=dias), quando__lt=inicio).count()
     total = atual.count()
-    temas = atual.values(tema=F("pergunta")).annotate(quantidade=Count("id")).order_by("-quantidade", "tema")[:5]
+    # As perguntas já estão anonimizadas; perguntas quase iguais são somadas e agrupadas por tópico (RF008).
+    frequentes, topicos = agrupar(list(atual.values_list("pergunta", flat=True)))
     return Response({"total_perguntas": total, "variacao_percentual": round(100*(total-anterior)/anterior) if anterior else None,
                      "avaliacoes_positivas": atual.filter(util=True).count(), "avaliacoes_negativas": atual.filter(util=False).count(),
-                     "perguntas_frequentes": list(temas)})
+                     "perguntas_frequentes": frequentes, "topicos": topicos,
+                     "motivos": [{"motivo": ROTULOS_MOTIVO.get(m["motivo"], m["motivo"] or "Não informado"), "quantidade": m["quantidade"]}
+                                 for m in atual.filter(util=False).values("motivo").annotate(quantidade=Count("id")).order_by("-quantidade", "motivo")],
+                     "comentarios": [{"util": c.util, "comentario": c.comentario, "quando": c.quando.isoformat()}
+                                     for c in atual.exclude(util=None).exclude(comentario="").order_by("-quando")[:10]]})

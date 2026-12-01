@@ -17,10 +17,11 @@
       <a class="marca" href="../index.html"><img src="../img/logo.svg" alt="">InfoSUS</a>
       <div class="menu">
         <a href="dashboard.html" aria-current="page"><i data-icone="painel"></i>Dashboard</a>
-        <a href="dashboard.html#perguntas"><i data-icone="duvida"></i>Perguntas frequentes</a>
-        <a href="dashboard.html#feedback"><i data-icone="feedback"></i>Feedback</a>
+        <a href="dashboard.html#perguntas" data-secao="perguntas"><i data-icone="duvida"></i>Perguntas frequentes</a>
+        <a href="dashboard.html#feedback" data-secao="feedback"><i data-icone="feedback"></i>Feedback</a>
         <a href="documentos.html"><i data-icone="pasta"></i>Documentos</a>
         <a href="#" aria-disabled="true"><i data-icone="usuarios"></i>Usuários<span class="em-breve">em breve</span></a>
+        <a href="../conversas.html"><i data-icone="conversa"></i>Voltar ao chat</a>
         <button type="button" data-sair="../index.html"><i data-icone="sair"></i>Sair</button>
       </div>
     </nav>
@@ -48,6 +49,7 @@
       <div class="graficos">
         <section class="bloco" id="perguntas" aria-labelledby="titulo-perguntas">
           <h2 id="titulo-perguntas">Perguntas mais frequentes</h2>
+          <div class="filtro-topicos" id="filtro-topicos" role="group" aria-label="Filtrar por tópico"></div>
           <ol class="ranking" id="ranking"></ol>
         </section>
         <section class="bloco" id="feedback" aria-labelledby="titulo-feedback">
@@ -58,6 +60,12 @@
               <span><i style="background:var(--sucesso)"></i>Positivo<b id="leg-pos"></b></span>
               <span><i style="background:var(--perigo)"></i>Negativo<b id="leg-neg"></b></span>
             </div>
+          </div>
+          <div class="detalhe-feedback">
+            <h3>Motivos das avaliações negativas</h3>
+            <ul class="lista-simples" id="motivos"></ul>
+            <h3>Comentários recentes</h3>
+            <ul class="lista-simples" id="comentarios"></ul>
           </div>
         </section>
       </div>
