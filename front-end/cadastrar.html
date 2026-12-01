@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InfoSUS · Cadastrar</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <!-- PT13 — Cadastro (RF002). Sem CPF: só nome, e-mail e senha (RN02, minimização). -->
+  <main class="contas contas-uma">
+    <section class="cartao" aria-labelledby="titulo-cadastro">
+      <a class="marca" href="index.html"><img src="img/logo.svg" alt="">InfoSUS</a>
+      <h1 id="titulo-cadastro">Criar conta</h1>
+      <p class="sub">Guarde o histórico das suas conversas. Não pedimos CPF nem outros documentos.</p>
+      <form id="form-cadastro" novalidate>
+        <div class="mensagem-form oculto" role="alert"></div>
+        <div class="grupo">
+          <label class="rotulo" for="cad-nome">Nome</label>
+          <input class="campo" id="cad-nome" name="nome" type="text" autocomplete="name" placeholder="Digite seu nome" maxlength="150" required>
+          <div class="erro"></div>
+        </div>
+        <div class="grupo">
+          <label class="rotulo" for="cad-email">E-mail</label>
+          <input class="campo" id="cad-email" name="email" type="email" autocomplete="email" placeholder="Digite seu e-mail" maxlength="150" required>
+          <div class="erro"></div>
+        </div>
+        <div class="grupo">
+          <label class="rotulo" for="cad-senha">Senha</label>
+          <div class="campo-senha">
+            <input class="campo" id="cad-senha" name="senha" type="password" autocomplete="new-password" placeholder="Mínimo de 8 caracteres" required minlength="8">
+            <button class="btn-icone" type="button" data-mostrar aria-label="Mostrar senha"><i data-icone="olho"></i></button>
+          </div>
+          <div class="erro"></div>
+        </div>
+        <button class="btn btn-primario btn-largo" type="submit">Cadastrar</button>
+        <p class="rodape-form">Já tem conta? <a href="entrar.html">Entrar</a></p>
+        <p class="rodape-form"><a href="index.html">Voltar para a página inicial</a></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/icones.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/entrar.js"></script>
+</body>
+</html>

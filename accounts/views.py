@@ -10,6 +10,7 @@ from rest_framework import serializers
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
+from accounts.dominio import dominio_recebe_email
 from chat.models import Conversa
 from chat.services.limitador import LimitadorDeRequisicoes
 
@@ -22,6 +23,11 @@ class Cadastro(serializers.Serializer):
     email = serializers.EmailField(max_length=150)
     nome = serializers.CharField(max_length=150)
     senha = serializers.CharField(min_length=8, max_length=128, trim_whitespace=False)
+
+    def validate_email(self, valor):
+        if not dominio_recebe_email(valor.rsplit("@", 1)[-1]):
+            raise serializers.ValidationError("Este domínio de e-mail não existe. Confira o endereço digitado.")
+        return valor
 
 
 class PedidoDeRecuperacao(serializers.Serializer):
@@ -66,7 +72,14 @@ def cadastrar(request):
 def entrar(request):
     nome = request.data.get("login")
     senha = request.data.get("senha")
-    user = authenticate(request, username=nome.strip().casefold(), password=senha) if isinstance(nome, str) and isinstance(senha, str) else None
+    user = None
+    if isinstance(nome, str) and isinstance(senha, str):
+        # Aceita e-mail ou nome de usuário, sem diferenciar maiúsculas: contas
+        # criadas por `createsuperuser` podem ter o e-mail fora do username.
+        modelo = get_user_model()
+        candidato = modelo.objects.filter(username__iexact=nome.strip()).first() or modelo.objects.filter(email__iexact=nome.strip()).first()
+        if candidato is not None:
+            user = authenticate(request, username=candidato.get_username(), password=senha)
     if user is None:
         return Response({"erro": "Credenciais inválidas."}, status=401)
     entrar_na_conta(request, user)

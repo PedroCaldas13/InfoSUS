@@ -42,8 +42,7 @@
     const { login, senha } = formLogin.elements;
     let ok = true;
     const valor = login.value.trim();
-    if (!valor) ok = marcarErro(login, "Informe seu e-mail.") && ok;
-    else if (!/^\S+@\S+\.\S+$/.test(valor)) ok = marcarErro(login, "E-mail inválido.") && ok;
+    if (!valor) ok = marcarErro(login, "Informe seu e-mail ou usuário.") && ok;
     else marcarErro(login, "");
     ok = marcarErro(senha, senha.value ? "" : "Informe sua senha.") && ok;
     if (!ok) return;
@@ -67,8 +66,8 @@
     e.preventDefault();
     const { nome, email, senha } = formCadastro.elements;
     let ok = true;
-    ok = marcarErro(nome, nome.value.trim().split(/\s+/).length >= 2 ? "" : "Informe nome e sobrenome.") && ok;
-    ok = marcarErro(email, /^\S+@\S+\.\S+$/.test(email.value.trim()) ? "" : "E-mail inválido.") && ok;
+    ok = marcarErro(nome, nome.value.trim().length >= 2 ? "" : "Informe seu nome.") && ok;
+    ok = marcarErro(email, /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(email.value.trim()) ? "" : "E-mail inválido.") && ok;
     ok = marcarErro(senha, senha.value.length >= 8 ? "" : "A senha precisa ter pelo menos 8 caracteres.") && ok;
     if (!ok) return;
 
