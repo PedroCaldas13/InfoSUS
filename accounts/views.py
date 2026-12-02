@@ -1,3 +1,5 @@
+import unicodedata
+
 from django.conf import settings
 from django.contrib.auth import authenticate, login, logout, get_user_model
 from django.contrib.auth.tokens import default_token_generator
@@ -19,15 +21,68 @@ from chat.services.limitador import LimitadorDeRequisicoes, chaves_cliente
 LIMITE_RECUPERACAO, JANELA_RECUPERACAO_S = 3, 15 * 60
 
 
+def _contem_emoji_ou_controle(texto: str) -> bool:
+    """True se houver caracteres de controle/nulos, seletores de variação ou emojis."""
+    for ch in texto:
+        cat = unicodedata.category(ch)
+        if ord(ch) < 32 or cat.startswith("C") or cat == "So":
+            return True
+    return False
+
+
+def _validar_nome_pessoa(valor: str) -> str:
+    limpo = " ".join(valor.split())
+    permitidos = {" ", "-", "'", "’", "."}
+    if len(limpo) < 2 or _contem_emoji_ou_controle(limpo):
+        raise serializers.ValidationError("Informe um nome válido (apenas letras, sem emojis ou símbolos especiais).")
+    letras = 0
+    for ch in limpo:
+        cat = unicodedata.category(ch)
+        if cat.startswith("L"):
+            letras += 1
+        elif ch not in permitidos:
+            raise serializers.ValidationError("Informe um nome válido (apenas letras, sem emojis ou símbolos especiais).")
+    if letras < 2:
+        raise serializers.ValidationError("Informe um nome válido (pelo menos 2 letras).")
+    return limpo
+
+
+def _validar_senha_sem_emoji(valor: str) -> str:
+    if _contem_emoji_ou_controle(valor):
+        raise serializers.ValidationError("A senha não pode conter emojis ou caracteres inválidos.")
+    return valor
+
+
 class Cadastro(serializers.Serializer):
     email = serializers.EmailField(max_length=150)
     nome = serializers.CharField(max_length=150)
     senha = serializers.CharField(min_length=8, max_length=128, trim_whitespace=False)
 
     def validate_email(self, valor):
+        if _contem_emoji_ou_controle(valor):
+            raise serializers.ValidationError("O e-mail não pode conter emojis ou caracteres inválidos.")
         if not dominio_recebe_email(valor.rsplit("@", 1)[-1]):
             raise serializers.ValidationError("Este domínio de e-mail não existe. Confira o endereço digitado.")
         return valor
+
+    def validate_nome(self, valor):
+        return _validar_nome_pessoa(valor)
+
+    def validate_senha(self, valor):
+        return _validar_senha_sem_emoji(valor)
+
+
+class Login(serializers.Serializer):
+    login = serializers.CharField(max_length=150)
+    senha = serializers.CharField(max_length=128, trim_whitespace=False)
+
+    def validate_login(self, valor):
+        if _contem_emoji_ou_controle(valor):
+            raise serializers.ValidationError("E-mail ou usuário não pode conter emojis ou caracteres inválidos.")
+        return valor
+
+    def validate_senha(self, valor):
+        return _validar_senha_sem_emoji(valor)
 
 
 class PedidoDeRecuperacao(serializers.Serializer):
@@ -38,6 +93,9 @@ class NovaSenha(serializers.Serializer):
     uid = serializers.CharField(max_length=64)
     token = serializers.CharField(max_length=128)
     senha = serializers.CharField(min_length=8, max_length=128, trim_whitespace=False)
+
+    def validate_senha(self, valor):
+        return _validar_senha_sem_emoji(valor)
 
 
 def perfil(user):
@@ -70,16 +128,17 @@ def cadastrar(request):
 
 @api_view(["POST"])
 def entrar(request):
-    nome = request.data.get("login")
-    senha = request.data.get("senha")
+    entrada = Login(data=request.data)
+    entrada.is_valid(raise_exception=True)
+    nome = entrada.validated_data["login"]
+    senha = entrada.validated_data["senha"]
     user = None
-    if isinstance(nome, str) and isinstance(senha, str):
-        # Aceita e-mail ou nome de usuário, sem diferenciar maiúsculas: contas
-        # criadas por `createsuperuser` podem ter o e-mail fora do username.
-        modelo = get_user_model()
-        candidato = modelo.objects.filter(username__iexact=nome.strip()).first() or modelo.objects.filter(email__iexact=nome.strip()).first()
-        if candidato is not None:
-            user = authenticate(request, username=candidato.get_username(), password=senha)
+    # Aceita e-mail ou nome de usuário, sem diferenciar maiúsculas: contas
+    # criadas por `createsuperuser` podem ter o e-mail fora do username.
+    modelo = get_user_model()
+    candidato = modelo.objects.filter(username__iexact=nome).first() or modelo.objects.filter(email__iexact=nome).first()
+    if candidato is not None:
+        user = authenticate(request, username=candidato.get_username(), password=senha)
     if user is None:
         return Response({"erro": "Credenciais inválidas."}, status=401)
     entrar_na_conta(request, user)
