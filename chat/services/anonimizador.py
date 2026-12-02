@@ -6,6 +6,7 @@ from presidio_analyzer.predefined_recognizers import EmailRecognizer
 from presidio_anonymizer import AnonymizerEngine
 
 from chat.services.falhas import FalhaDoFiltro
+from core.reconhecedores_br import reconhecedores_cpf_cns
 
 # Só o que identifica o cidadão. LOCATION e ORGANIZATION ficam de fora de
 # propósito: o NER do spaCy marca termos do próprio domínio ("SUS", "Sergipe",
@@ -17,26 +18,18 @@ ENTIDADES_PERGUNTA = [
 ]
 
 # Identificadores que o Presidio não traz para o português (RF009, RNF007).
-# CPF e CNS (cartão SUS) com ou sem pontuação; CEP; endereço com logradouro e
-# número; relato de condição de saúde na primeira pessoa (dado sensível, LGPD).
+# CPF e CNS (cartão SUS) com ou sem pontuação, em core/reconhecedores_br.py;
+# CEP; endereço com logradouro e número; relato de condição de saúde na primeira pessoa (dado sensível, LGPD).
 _CONDICOES = (
     r"c[aâ]ncer de \w+|transtorno \w+|doen[cç]a \w+|insufici[eê]ncia (?:renal|card[ií]aca)|"
     r"diabetes|hipertens[aã]o|pressao alta|c[aâ]ncer|cancer|tumor|hiv|aids|tuberculose|hansen[ií]ase|"
     r"depress[aã]o|ansiedade|esquizofrenia|bipolar|epilepsia|covid|dengue|hepatite|asma|avc|infarto|"
     r"cardiopatia|alzheimer|parkinson|obesidade|anemia|gravidez|gestante"
 )
+# CPF e CNS vêm do módulo compartilhado com a ingestão. Na pergunta não se
+# exige dígito verificador: um número digitado errado continua sendo do cidadão.
 _RECONHECEDORES = [
-    PatternRecognizer(
-        supported_entity="BR_CPF", supported_language="pt", name="CpfRecognizer",
-        patterns=[Pattern("cpf", r"(?<!\d)\d{3}[.\s]?\d{3}[.\s]?\d{3}[-.\s]?\d{2}(?!\d)", 0.85)],
-    ),
-    PatternRecognizer(
-        supported_entity="BR_CNS", supported_language="pt", name="CnsRecognizer",
-        patterns=[
-            Pattern("cns_definitivo", r"(?<!\d)[12]\d{2}\s?\d{4}\s?\d{4}\s?00[01]\d(?!\d)", 0.9),
-            Pattern("cns_provisorio", r"(?<!\d)[789]\d{2}\s?\d{4}\s?\d{4}\s?\d{4}(?!\d)", 0.9),
-        ],
-    ),
+    *reconhecedores_cpf_cns(validar=False),
     PatternRecognizer(
         supported_entity="BR_CEP", supported_language="pt", name="CepRecognizer",
         patterns=[Pattern("cep", r"(?<!\d)\d{5}-\d{3}(?!\d)", 0.85)],

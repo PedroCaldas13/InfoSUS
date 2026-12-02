@@ -37,10 +37,13 @@ from presidio_anonymizer.entities import OperatorConfig
 
 from dotenv import load_dotenv
 
+from core.reconhecedores_br import reconhecedores_cpf_cns
+
 # [MUDANÇA] Só o que realmente não deveria estar nos documentos.
 # Sem essa lista, o Presidio detecta TUDO (PERSON, LOCATION...) e troca por <REDACTED>.
-# Adicionar "CPF" e "CNS" aqui quando os reconhecedores personalizados existirem.
-ENTIDADES =  ["PHONE_NUMBER"] #RETIREI O EMAIL
+# CPF e CNS usam os reconhecedores de core/reconhecedores_br.py, com dígito
+# verificador: número de processo ou telefone com o mesmo formato fica no texto.
+ENTIDADES = ["PHONE_NUMBER", "BR_CPF", "BR_CNS"]  # RETIREI O EMAIL
 
 
 class PresidioPIIObfuscator:
@@ -55,6 +58,8 @@ class PresidioPIIObfuscator:
             "models": [{"lang_code": "pt", "model_name": "pt_core_news_sm"}],
         })
         self.analyzer = AnalyzerEngine(nlp_engine=provider.create_engine(), supported_languages=["pt"])
+        for reconhecedor in reconhecedores_cpf_cns(validar=True):
+            self.analyzer.registry.add_recognizer(reconhecedor)
         self.anonymizer = AnonymizerEngine()
 
     def analyze_text(self, text: str, language: str = "pt") -> List[Dict[str, Any]]:
@@ -140,8 +145,8 @@ class PresidioPIIObfuscator:
                 "DEFAULT": OperatorConfig("replace", {"new_value": "<REDACTED>"}),
                 "EMAIL_ADDRESS": OperatorConfig("replace", {"new_value": "<EMAIL>"}),
                 "PHONE_NUMBER": OperatorConfig("replace", {"new_value": "<PHONE>"}),
-                "CPF" : OperatorConfig("replace", {'new_value':"<CPF>"}),
-                "CNS": OperatorConfig("replace", {'new_value': "<CNS>"}),
+                "BR_CPF": OperatorConfig("replace", {"new_value": "<CPF>"}),
+                "BR_CNS": OperatorConfig("replace", {"new_value": "<CNS>"}),
             }
         elif method == "mask":
             return {
