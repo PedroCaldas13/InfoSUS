@@ -13,6 +13,7 @@ from rest_framework.response import Response
 
 from .models import Conversa, Interacao
 from .services.escopo import VerificadorEscopo
+from .services.fonte import com_rodape_de_fonte
 from .services.falhas import FalhaDoFiltro
 from .services.limitador import LimitadorDeRequisicoes, chaves_cliente
 from .services.orquestrador import RESPOSTA_SEM_INFORMACAO
@@ -120,7 +121,8 @@ def perguntar(request):
     # sem documento), mas o cidadão vê a recusa padrão, sem fontes nem avaliação.
     if resultado["fora_escopo"]:
         return fora_do_escopo(SEM_BASE, conversa, item)
-    return Response({"tipo": "resposta", "id": item.pk, "conversa_id": conversa.pk, "resposta": item.resposta, "fontes": fontes})
+    return Response({"tipo": "resposta", "id": item.pk, "conversa_id": conversa.pk,
+                     "resposta": com_rodape_de_fonte(item.resposta, fontes), "fontes": fontes})
 
 
 @api_view(["GET", "DELETE"])
@@ -147,7 +149,7 @@ def mensagens_de(conversa):
         if i.resposta == RESPOSTA_SEM_INFORMACAO:
             bot = {"autor": "bot", "tipo": "fora_escopo", "motivo": SEM_BASE, "id": i.pk, "quando": i.quando}
         else:
-            bot = {"autor": "bot", "tipo": "resposta", "resposta": i.resposta, "id": i.pk, "fontes": i.fontes, "quando": i.quando}
+            bot = {"autor": "bot", "tipo": "resposta", "resposta": com_rodape_de_fonte(i.resposta, i.fontes), "id": i.pk, "fontes": i.fontes, "quando": i.quando}
         mensagens.extend([{"autor": "usuario", "texto": i.pergunta, "quando": i.quando}, bot])
     return mensagens
 

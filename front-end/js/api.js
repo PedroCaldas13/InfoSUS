@@ -183,7 +183,7 @@ const InfoSUSApi = (() => {
     async listarConversas() {
       if (!DEMO) return http("GET", "/chat/conversas");
       let conversas = guardar.ler("infosus_conversas", null);
-      if (!conversas || !conversas.length) {
+      if (conversas === null) {
         conversas = conversasExemplo();
         guardar.gravar("infosus_conversas", conversas);
       }
@@ -199,6 +199,13 @@ const InfoSUSApi = (() => {
       if (!DEMO) return http("DELETE", `/chat/conversas/${encodeURIComponent(id)}`);
       const restantes = (guardar.ler("infosus_conversas", []) || []).filter((c) => c.id !== id);
       guardar.gravar("infosus_conversas", restantes);
+      return { ok: true };
+    },
+
+    // Apaga de vez todo o histórico do usuário (ou da sessão, se visitante).
+    async excluirHistorico() {
+      if (!DEMO) return http("DELETE", "/chat/conversas");
+      guardar.gravar("infosus_conversas", []);
       return { ok: true };
     },
 
@@ -365,14 +372,17 @@ function prepararCabecalho() {
   ajustarLogo(InfoSUSApi.usuario());
   if (logos.length && !InfoSUSApi.demo) InfoSUSApi.sincronizarUsuario().then(ajustarLogo).catch(() => {});
 
-  // Seta de voltar: logado vai para as conversas; visitante, para a tela inicial.
-  const voltar = document.querySelector("[data-voltar]");
-  if (voltar) {
-    const inicio = voltar.getAttribute("href");
-    const ajustar = (usuario) => {
-      voltar.setAttribute("href", usuario ? voltar.dataset.voltar : inicio);
-      voltar.setAttribute("aria-label", usuario ? "Voltar para as conversas" : "Voltar para a página inicial");
-    };
+  // Botões de voltar (seta do chat e tela de limite): logado vai para as conversas;
+  // visitante, para a tela inicial. data-rotulo-logado troca o texto do botão.
+  const voltar = [...document.querySelectorAll("[data-voltar]")];
+  if (voltar.length) {
+    const inicios = voltar.map((a) => a.getAttribute("href"));
+    const textos = voltar.map((a) => a.textContent);
+    const ajustar = (usuario) => voltar.forEach((a, i) => {
+      a.setAttribute("href", usuario ? a.dataset.voltar : inicios[i]);
+      if (a.dataset.rotuloLogado) a.textContent = usuario ? a.dataset.rotuloLogado : textos[i];
+      else a.setAttribute("aria-label", usuario ? "Voltar para as conversas" : "Voltar para a página inicial");
+    });
     ajustar(InfoSUSApi.usuario());
     if (!InfoSUSApi.demo) InfoSUSApi.sincronizarUsuario().then(ajustar).catch(() => {});
   }
