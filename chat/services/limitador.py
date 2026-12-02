@@ -1,8 +1,8 @@
-"""Limite de mensagens por usuário (RNF004, PT12).
+"""Limite de mensagens por usuário e endereço IP (RNF004, CQ-05, PT12).
 
-Cada usuário (sessão ou conta) pode mandar até LIMITE mensagens numa janela de
-JANELA_S segundos. Quem passa do limite fica bloqueado por BLOQUEIO_S segundos:
-o valor devolvido é o tempo que falta, e a tela PT12 mostra a contagem
+Cada cliente (sessão/conta e endereço IP) pode mandar até LIMITE mensagens numa
+janela de JANELA_S segundos. Quem passa do limite fica bloqueado por BLOQUEIO_S
+segundos: o valor devolvido é o tempo que falta, e a tela PT12 mostra a contagem
 regressiva. Depois do bloqueio a contagem recomeça do zero.
 
 Configuração no .env:
@@ -25,6 +25,27 @@ BLOQUEIO_PADRAO_S = 15
 def _ler_inteiro(nome: str, padrao: int) -> int:
     valor = os.environ.get(nome, "").strip()
     return int(valor) if valor else padrao
+
+
+def endereco_ip(request) -> str:
+    """Extrai o IP de conexão direta (REMOTE_ADDR), sem confiar em cabeçalhos forjáveis."""
+    meta = getattr(request, "META", None) or {}
+    return str(meta.get("REMOTE_ADDR") or "").strip()
+
+
+def chaves_cliente(request, prefixo: str) -> list[str]:
+    """Chaves de limitação do cliente: conta/sessão e endereço IP (fallback contra descarte de cookie)."""
+    chaves: list[str] = []
+    usuario = getattr(request, "user", None)
+    sessao = getattr(getattr(request, "session", None), "session_key", None)
+    if getattr(usuario, "is_authenticated", False):
+        chaves.append(f"{prefixo}:usr:{usuario.pk}")
+    elif sessao:
+        chaves.append(f"{prefixo}:ses:{sessao}")
+    ip = endereco_ip(request)
+    if ip:
+        chaves.append(f"{prefixo}:ip:{ip}")
+    return chaves
 
 
 class LimitadorDeRequisicoes:
@@ -65,3 +86,8 @@ class LimitadorDeRequisicoes:
         self.cache.delete(chave_inicio)
         self.cache.delete(chave_contagem)
         return self.bloqueio_s
+
+    def verificar_chaves(self, chaves: list[str]) -> int:
+        """Aplica o limite a cada chave (ex.: sessão e IP) e devolve a maior espera ativa."""
+        esperas = [self.segundos_de_espera(c) for c in dict.fromkeys(chaves) if c]
+        return max(esperas, default=0)
