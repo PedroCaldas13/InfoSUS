@@ -5,9 +5,10 @@ if __package__ in (None, ""):  # executado como arquivo (python knowledge/servic
     sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
 
 import argparse
+from contextlib import nullcontext
+from datetime import datetime
 import json
 import os
-from datetime import datetime
 from pathlib import Path
 from uuid import UUID
 
@@ -15,36 +16,70 @@ import psycopg
 from pgvector import Vector
 from pgvector.psycopg import register_vector
 
-from knowledge.services.embeddings import GeradorDeEmbeddings
-
-# Pega um arquitov .txt e adiciona no pgvector
-def indexar_documento(manifesto: dict, trechos: list[str]) -> None:
-    if not trechos or any(not texto.strip() for texto in trechos):
-        raise ValueError("Informe pelo menos um trecho e remova os trechos vazios.")
-
-    # Pega o id do documento
-    documento_id = UUID(manifesto["id"])
-    data_documento = datetime.strptime(manifesto["date"], "%d/%m/%Y").date()
+PASTA_BD_VETORIAL = Path(__file__).resolve().parents[2] / "BDvetorial"
 
 
-    # Gera embeddings
-    gerador = GeradorDeEmbeddings()
-    registros = [
-        (documento_id, posicao, texto, gerador.nome_modelo,
-         Vector(gerador.gerar_trecho(texto)))
-        for posicao, texto in enumerate(trechos)
-    ]
-    
-    # Conexao com o pgvector
-    with psycopg.connect(
-        host="127.0.0.1",
+def conectar_ingestao() -> psycopg.Connection:
+    """Abre conexão transacional com o banco vetorial (autocommit=False)."""
+    return psycopg.connect(
+        host=os.environ.get("INFOSUS_VECTOR_HOST", "127.0.0.1"),
         port=int(os.environ.get("INFOSUS_VECTOR_PORT", "5433")),
         dbname="infosus_vetorial",
         user="infosus",
         password=os.environ["INFOSUS_VECTOR_PASSWORD"],
-    ) as conn:
-        register_vector(conn)
-        # Query de insert
+    )
+
+
+def _limpar_transacao_externa(sql: str) -> str:
+    """Remove BEGIN/COMMIT explícitos para rodar dentro da transação controlada pelo psycopg."""
+    linhas = [
+        linha
+        for linha in sql.splitlines()
+        if not linha.strip().startswith("--") and linha.strip().upper() not in ("BEGIN;", "COMMIT;")
+    ]
+    return "\n".join(linhas).strip()
+
+
+def _bloco_transacional(conn):
+    return conn.transaction() if hasattr(conn, "transaction") else conn
+
+
+def aplicar_migracoes_vetoriais(conn, pasta_sql: Path | None = None) -> list[str]:
+    """Registra e aplica de forma idempotente os scripts SQL pendentes da base vetorial (DT03)."""
+    diretorio = pasta_sql or PASTA_BD_VETORIAL
+    aplicadas_agora: list[str] = []
+
+    with _bloco_transacional(conn):
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS schema_migrations (
+                arquivo TEXT PRIMARY KEY,
+                aplicada_em TIMESTAMPTZ NOT NULL DEFAULT now()
+            )
+            """
+        )
+        ja_aplicadas = {
+            linha[0]
+            for linha in conn.execute("SELECT arquivo FROM schema_migrations").fetchall()
+        }
+
+        for caminho_sql in sorted(diretorio.glob("*.sql")):
+            if caminho_sql.name in ja_aplicadas:
+                continue
+            comandos = _limpar_transacao_externa(caminho_sql.read_text(encoding="utf-8"))
+            if comandos:
+                conn.execute(comandos)
+            conn.execute(
+                "INSERT INTO schema_migrations (arquivo) VALUES (%s) ON CONFLICT (arquivo) DO NOTHING",
+                (caminho_sql.name,),
+            )
+            aplicadas_agora.append(caminho_sql.name)
+
+    return aplicadas_agora
+
+
+def _gravar_documento_e_trechos(conn, documento_id: UUID, manifesto: dict, data_documento, registros: list[tuple]) -> None:
+    with _bloco_transacional(conn):
         conn.execute(
             """
             INSERT INTO documentos (id, titulo, url, data_documento)
@@ -56,10 +91,7 @@ def indexar_documento(manifesto: dict, trechos: list[str]) -> None:
             """,
             (documento_id, manifesto["title"], manifesto["url"], data_documento),
         )
-
-        # Se exclui documentos repetidos
         conn.execute("DELETE FROM trechos WHERE documento_id = %s", (documento_id,))
-
         with conn.cursor() as cur:
             cur.executemany(
                 """
@@ -70,11 +102,44 @@ def indexar_documento(manifesto: dict, trechos: list[str]) -> None:
                 registros,
             )
 
-    print(f"{len(registros)} trecho(s) gravado(s) para {documento_id}.")
 
-# Comando de exemplo para inserir um arquivo txt
-# python knowledge/services/ingestao.py \
-#  dados/manifestos/portaria_1.json trecho1.txt trecho2.txt
+def indexar_documento(
+    manifesto: dict,
+    trechos: list[str],
+    *,
+    gerador=None,
+    conexao=None,
+    aplicar_migracoes: bool = True,
+) -> int:
+    """Vetoriza e grava documento + trechos em transação única (ADR01, ADR03, CA-05)."""
+    if not trechos or any(not texto.strip() for texto in trechos):
+        raise ValueError("Informe pelo menos um trecho e remova os trechos vazios.")
+
+    documento_id = UUID(manifesto["id"])
+    data_documento = datetime.strptime(manifesto["date"], "%d/%m/%Y").date()
+
+    if gerador is None:
+        from knowledge.services.embeddings import GeradorDeEmbeddings
+
+        gerador = GeradorDeEmbeddings()
+
+    registros = [
+        (documento_id, posicao, texto, gerador.nome_modelo, Vector(gerador.gerar_trecho(texto)))
+        for posicao, texto in enumerate(trechos)
+    ]
+
+    gerenciador = conectar_ingestao() if conexao is None else nullcontext(conexao)
+    with gerenciador as conn:
+        if aplicar_migracoes:
+            aplicar_migracoes_vetoriais(conn)
+        if conexao is None:
+            register_vector(conn)
+        _gravar_documento_e_trechos(conn, documento_id, manifesto, data_documento, registros)
+
+    print(f"{len(registros)} trecho(s) gravado(s) para {documento_id}.")
+    return len(registros)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("manifesto", type=Path)

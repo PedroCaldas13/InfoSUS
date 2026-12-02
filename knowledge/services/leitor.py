@@ -11,39 +11,32 @@ if __package__ in (None, ""):  # executado como arquivo (python knowledge/servic
 import json
 import os
 from pathlib import Path
-from typing import List, Dict, Any
+from typing import Any, Dict, List
 
-import ocrmypdf
-
-# Force CPU usage to avoid MPS float64 compatibility issues on Apple Silicon
-os.environ["PYTORCH_ENABLE_MPS_FALLBACK"] = "1"
-os.environ["CUDA_VISIBLE_DEVICES"] = ""
-os.environ["PYTORCH_MPS_HIGH_WATERMARK_RATIO"] = "0.0"
-
-# Import torch and force CPU device
-import torch
-
-torch.set_default_device('cpu')
-if torch.backends.mps.is_available():
-    torch.backends.mps.is_built = lambda: False
-
-from docling.document_converter import DocumentConverter, PdfFormatOption
-from docling.datamodel.base_models import InputFormat
-from docling.datamodel.pipeline_options import PdfPipelineOptions
+from dotenv import load_dotenv
 from presidio_analyzer import AnalyzerEngine
-from presidio_analyzer.nlp_engine import NlpEngineProvider  # [MUDANÇA] para suportar "pt"
+from presidio_analyzer.nlp_engine import NlpEngineProvider
 from presidio_anonymizer import AnonymizerEngine
 from presidio_anonymizer.entities import OperatorConfig
 
-from dotenv import load_dotenv
-
 from core.reconhecedores_br import reconhecedores_cpf_cns
 
-# [MUDANÇA] Só o que realmente não deveria estar nos documentos.
-# Sem essa lista, o Presidio detecta TUDO (PERSON, LOCATION...) e troca por <REDACTED>.
-# CPF e CNS usam os reconhecedores de core/reconhecedores_br.py, com dígito
-# verificador: número de processo ou telefone com o mesmo formato fica no texto.
-ENTIDADES = ["PHONE_NUMBER", "BR_CPF", "BR_CNS"]  # RETIREI O EMAIL
+# Só o que realmente não deveria estar nos documentos públicos (evita mascarar
+# nomes de autoridades/órgãos como <REDACTED>). CPF e CNS usam core/reconhecedores_br.py
+# com dígito verificador: número de processo ou telefone com o mesmo formato fica no texto.
+ENTIDADES = ["PHONE_NUMBER", "BR_CPF", "BR_CNS"]
+
+
+def _forcar_cpu_torch() -> None:
+    """Evita falhas de float64 em MPS (Apple Silicon) ao carregar o Docling."""
+    os.environ["PYTORCH_ENABLE_MPS_FALLBACK"] = "1"
+    os.environ["CUDA_VISIBLE_DEVICES"] = ""
+    os.environ["PYTORCH_MPS_HIGH_WATERMARK_RATIO"] = "0.0"
+    import torch
+
+    torch.set_default_device("cpu")
+    if torch.backends.mps.is_available():
+        torch.backends.mps.is_built = lambda: False
 
 
 class PresidioPIIObfuscator:
@@ -174,12 +167,16 @@ class PresidioPIIObfuscator:
             }
 
 
-# MUDANÇA Criação do conversor saiu de dentro do process_document (era recriado a cada PDF).
-def criar_converter() -> DocumentConverter:
-    """Initialize Docling converter with PDF pipeline options (chamar UMA vez)"""
-    # CPU usage is forced via environment variables to avoid MPS float64 issues
+def criar_converter(fazer_ocr: bool = False):
+    """Inicializa o conversor Docling (DT04: do_ocr=False por padrão, pois o
+    preparar_pdf já aplica OCR único via ocrmypdf apenas nas páginas sem texto)."""
+    _forcar_cpu_torch()
+    from docling.datamodel.base_models import InputFormat
+    from docling.datamodel.pipeline_options import PdfPipelineOptions
+    from docling.document_converter import DocumentConverter, PdfFormatOption
+
     pipeline_options = PdfPipelineOptions()
-    pipeline_options.do_ocr = True  #aplica ocr, RETIREI POR ENQUANTO
+    pipeline_options.do_ocr = fazer_ocr
     pipeline_options.do_table_structure = True
 
     return DocumentConverter(
@@ -193,6 +190,8 @@ def criar_converter() -> DocumentConverter:
 # que o Docling deve converter. Novo formato = nova função + nova entrada no mapa.
 def preparar_pdf(caminho: Path, pasta_processados: Path, doc_id: str) -> Path:
     """PDF: OCR só nas páginas sem texto (skip_text), com cache pelo id."""
+    import ocrmypdf
+
     destino = pasta_processados / f"{doc_id}.pdf"
     if not destino.exists():
         ocrmypdf.ocr(caminho, destino, language=["por"], skip_text=True)
@@ -214,7 +213,7 @@ PREPARADORES = {
 def process_document(
         file_path: Path,
         obfuscator: PresidioPIIObfuscator,
-        converter: DocumentConverter,
+        converter: Any,
         anonymization_method: str = "replace",
 ) -> tuple[str, List[Dict[str, Any]]]:
     """

@@ -35,8 +35,7 @@ docker compose -f BDvetorial/compose.yaml --env-file .env up -d
 docker compose -f BDvetorial/compose.yaml --env-file .env ps        # deve aparecer "healthy"
 ```
 
-Banco criado antes das migrações `002_indice_hnsw.sql` e `003_busca_textual.sql`:
-aplique cada uma uma vez (instruções no próprio arquivo).
+As migrações SQL (`001_init.sql`, `002_indice_hnsw.sql` e `003_busca_textual.sql`) rodam sozinhas na criação de um volume novo e também são aplicadas automaticamente (com registro em `schema_migrations`) ao rodar `python scripts/popular_base.py`.
 
 ## Estrutura (template da equipe)
 
@@ -62,6 +61,10 @@ Os comandos abaixo rodam a partir da raiz do repositório.
    ```
 3. **Chunking e indexação** no pgvector
    ```bash
+   # Indexar todos os 4 documentos oficiais (e aplicar migrações SQL pendentes) de uma só vez:
+   python scripts/popular_base.py
+
+   # Ou indexar um documento individualmente:
    python knowledge/tasks.py dados/manifestos/portaria_1.json dados/markdowns_extraidos/<id>.md
    ```
 4. **Chat de teste** (terminal)

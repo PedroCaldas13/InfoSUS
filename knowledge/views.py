@@ -1,3 +1,4 @@
+from functools import lru_cache
 import logging
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -6,6 +7,18 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAdminUser
 from rest_framework.response import Response
 from chat.models import Documento
+
+
+@lru_cache(maxsize=1)
+def recursos_ingestao():
+    """Carrega conversor Docling (sem segundo OCR), Presidio, tokenizer e embeddings uma única vez."""
+    from transformers import AutoTokenizer
+    from .services.embeddings import GeradorDeEmbeddings
+    from .services.leitor import PresidioPIIObfuscator, criar_converter
+
+    gerador = GeradorDeEmbeddings()
+    tokenizer = AutoTokenizer.from_pretrained(gerador.nome_modelo, use_fast=True)
+    return PresidioPIIObfuscator(), criar_converter(fazer_ocr=False), tokenizer, gerador
 
 @api_view(["GET", "POST"])
 @permission_classes([IsAdminUser])
@@ -31,11 +44,11 @@ def documentos(request):
         return Response({"erro": "Data de publicação inválida."}, status=400)
     doc = Documento.objects.create(nome=arquivo.name[:255])
     try:
-        from .services.leitor import PREPARADORES, criar_converter, PresidioPIIObfuscator, process_document
-        from .services.separador import separar_por_secoes
         from .services.ingestao import indexar_documento
-        from .services.embeddings import GeradorDeEmbeddings
-        from transformers import AutoTokenizer
+        from .services.leitor import PREPARADORES, process_document
+        from .services.separador import separar_por_secoes
+
+        obfuscator, converter, tokenizer, gerador = recursos_ingestao()
         with TemporaryDirectory() as pasta:
             raiz = Path(pasta)
             original = raiz / ("original" + ext)
@@ -43,10 +56,12 @@ def documentos(request):
                 for parte in arquivo.chunks():
                     destino.write(parte)
             preparado = PREPARADORES[ext](original, raiz, str(doc.pk))
-            texto, _ = process_document(preparado, PresidioPIIObfuscator(), criar_converter())
-            tokenizer = AutoTokenizer.from_pretrained(GeradorDeEmbeddings.nome_modelo, use_fast=True)
-            indexar_documento({"id": str(doc.pk), "title": doc.nome, "date": request.data["data_documento"], "url": url},
-                               separar_por_secoes(texto, tokenizer))
+            texto, _ = process_document(preparado, obfuscator, converter)
+            indexar_documento(
+                {"id": str(doc.pk), "title": doc.nome, "date": request.data["data_documento"], "url": url},
+                separar_por_secoes(texto, tokenizer),
+                gerador=gerador,
+            )
         doc.status = "indexado"
     except Exception as exc:
         logging.getLogger(__name__).error("Falha na ingestão (%s)", type(exc).__name__)
