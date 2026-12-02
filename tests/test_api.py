@@ -558,3 +558,17 @@ def test_pagina_de_conversas_pede_confirmacao_e_avisa_da_retencao(client):
     js = corpo_da_pagina(client, "/js/conversas.js")
     assert "confirmar(" in js and "excluirHistorico" in js
     assert "excluirHistorico" in corpo_da_pagina(client, "/js/api.js")
+
+
+# ======================= navegação: tela de limite e menu =======================
+def test_botao_da_tela_de_limite_volta_para_as_conversas_quando_logado(client):
+    html = corpo_da_pagina(client, "/chat.html")
+    trecho = html[html.index('id="limite"'):]
+    assert 'data-voltar="conversas.html"' in trecho and 'data-rotulo-logado="Voltar para as conversas"' in trecho
+    js = corpo_da_pagina(client, "/js/api.js")
+    assert 'querySelectorAll("[data-voltar]")' in js  # vale para todos os botões, não só o primeiro
+
+
+def test_menu_nao_tem_perfil_que_nao_existe_no_p1(client):
+    for pagina in ("/conversas.html", "/chat.html", "/admin/dashboard.html", "/admin/documentos.html"):
+        assert "Perfil" not in corpo_da_pagina(client, pagina), pagina
