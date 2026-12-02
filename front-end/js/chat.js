@@ -94,43 +94,14 @@
     return div;
   }
 
-  // Converte "[1]" em link para o cartão da fonte correspondente.
-  function textoComCitacoes(texto, prefixo, numerosValidos) {
-    return escaparHtml(texto)
-      .split(/\n{2,}/)
-      .map((par) => `<p>${par.replace(/\[(\d+)\]/g, (m, n) =>
-        numerosValidos.has(Number(n)) ? `<a class="cit" href="#${prefixo}-${n}" aria-label="Fonte ${n}">[${n}]</a>` : m)}</p>`)
-      .join("");
-  }
-
-  function cartaoFonte(fonte, prefixo) {
-    const numeros = fonte.numeros || [];
-    const ancora = numeros.length ? ` id="${prefixo}-${numeros[0]}"` : "";
-    const extra = numeros.slice(1).map((n) => `<span id="${prefixo}-${n}"></span>`).join("");
-    const url = /^https?:\/\//.test(fonte.url || "") ? fonte.url : null;
-    return `
-      <div class="fonte"${ancora}>${extra}
-        ${icone("documento")}
-        <div>
-          <small>Fonte${numeros.length ? ` <span class="fonte-num">[${numeros.join("] [")}]</span>` : ""}</small>
-          <strong>${escaparHtml(fonte.titulo)}</strong>
-          ${fonte.descricao ? `<span class="desc">${escaparHtml(fonte.descricao)}</span>` : ""}
-          ${url ? `<a href="${escaparHtml(url)}" target="_blank" rel="noopener noreferrer">Acessar documento ${icone("seta-dir")}</a>` : ""}
-        </div>
-      </div>`;
-  }
-
   function adicionarResposta(r, quando) {
-    const prefixo = `fonte-${r.id || Math.random().toString(36).slice(2, 8)}`;
     const fontes = r.fontes || [];
-    const validos = new Set(fontes.flatMap((f) => f.numeros || []));
     const div = document.createElement("div");
     div.className = "msg";
     div.innerHTML = `
       <div class="avatar"><img src="img/assistente.svg" alt=""></div>
       <div class="balao balao-bot">
-        ${textoComCitacoes(r.resposta || "", prefixo, validos)}
-        ${fontes.length ? `<div class="fontes">${fontes.map((f) => cartaoFonte(f, prefixo)).join("")}</div>` : ""}
+        ${InfoSUSFonte.respostaEmHtml(r.resposta || "", fontes)}
         <time class="hora">${horaCurta(quando)}</time>
       </div>`;
     conversa.append(div);

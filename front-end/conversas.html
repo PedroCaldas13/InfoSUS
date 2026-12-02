@@ -44,6 +44,10 @@
             <input class="campo" id="buscar" type="search" placeholder="Buscar conversas...">
           </div>
           <ul class="lista-conversas" id="lista"></ul>
+          <div class="gestao-historico">
+            <button class="btn btn-perigo" type="button" id="apagar-tudo" disabled><i data-icone="lixeira"></i>Apagar todo o histórico</button>
+            <p class="nota-retencao">Por privacidade, conversas sem atividade há mais de 90 dias são apagadas automaticamente.</p>
+          </div>
         </div>
         <section class="previa" id="previa" aria-live="polite">
           <p class="vazio">Selecione uma conversa para ver a prévia.</p>
@@ -51,6 +55,18 @@
       </div>
     </main>
   </div>
+
+  <!-- Confirmação de exclusão definitiva (RN02, LGPD) -->
+  <dialog id="modal-excluir" aria-labelledby="excluir-titulo">
+    <form class="modal modal-claro" method="dialog">
+      <h2 id="excluir-titulo">Excluir conversa?</h2>
+      <p id="excluir-texto"></p>
+      <div class="acoes">
+        <button class="btn btn-contorno" value="cancelar" autofocus>Cancelar</button>
+        <button class="btn btn-perigo-solido" value="confirmar" id="excluir-confirmar">Excluir</button>
+      </div>
+    </form>
+  </dialog>
 
   <script src="js/config.js"></script>
   <script src="js/icones.js"></script>

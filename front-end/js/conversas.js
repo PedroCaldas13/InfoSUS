@@ -16,7 +16,43 @@
   mostrarConta(InfoSUSApi.usuario());
   InfoSUSApi.sincronizarUsuario().then(mostrarConta).catch(() => {});
 
+  // ---------- exclusão definitiva (RN02) ----------
+  const modal = document.getElementById("modal-excluir");
+  const botaoApagarTudo = document.getElementById("apagar-tudo");
+
+  function confirmar(titulo, texto, rotulo) {
+    document.getElementById("excluir-titulo").textContent = titulo;
+    document.getElementById("excluir-texto").textContent = texto;
+    document.getElementById("excluir-confirmar").textContent = rotulo;
+    return new Promise((resolver) => {
+      modal.addEventListener("close", () => resolver(modal.returnValue === "confirmar"), { once: true });
+      modal.showModal();
+    });
+  }
+
+  function aposExcluir() {
+    if (!conversas.some((c) => c.id === selecionada)) selecionada = conversas.length ? conversas[0].id : null;
+    desenharLista();
+    if (selecionada) desenharPrevia(conversas.find((c) => c.id === selecionada));
+    else previa.innerHTML = '<p class="vazio">Selecione uma conversa para ver a prévia.</p>';
+  }
+
+  function avisarErro(texto) {
+    previa.insertAdjacentHTML("afterbegin", `<p class="aviso aviso-erro" role="alert">${texto}</p>`);
+  }
+
+  botaoApagarTudo.addEventListener("click", async () => {
+    if (!(await confirmar("Apagar todo o histórico?", "Todas as suas conversas serão apagadas de vez. Isso não pode ser desfeito.", "Apagar tudo"))) return;
+    try {
+      await InfoSUSApi.excluirHistorico();
+      conversas = [];
+      selecionada = null;
+      aposExcluir();
+    } catch { avisarErro("Não foi possível apagar o histórico. Tente de novo."); }
+  });
+
   function desenharLista() {
+    botaoApagarTudo.disabled = !conversas.length;
     const termo = busca.value.trim().toLowerCase();
     const filtradas = conversas.filter((c) =>
       !termo || c.titulo.toLowerCase().includes(termo) ||
@@ -46,7 +82,7 @@
       </header>
       ${pergunta ? `<div class="msg msg-usuario"><div class="balao balao-usuario"><p>${escaparHtml(pergunta.texto)}</p></div></div>` : ""}
       ${textoResposta ? `<div class="msg"><div class="avatar"><img src="img/assistente.svg" alt=""></div>
-        <div class="balao balao-bot"><p>${escaparHtml(textoResposta.replace(/\s*\[\d+\]/g, ""))}</p></div></div>` : ""}
+        <div class="balao balao-bot"><p>${escaparHtml(textoResposta.replace(/\n+Fonte:[\s\S]*$/, "").replace(/\s*\[\d+\]/g, ""))}</p></div></div>` : ""}
       <div class="previa-acoes">
         <a class="btn btn-contorno-teal" href="chat.html?conversa=${encodeURIComponent(c.id)}">Ver conversa completa ${icone("seta-dir")}</a>
         <button type="button" class="btn btn-perigo" data-excluir="${escaparHtml(c.id)}">${icone("lixeira")} Excluir conversa</button>
@@ -57,16 +93,16 @@
     const b = e.target.closest("[data-excluir]");
     if (!b) return;
     const id = b.dataset.excluir;
+    const c = conversas.find((x) => x.id === id);
+    if (!c || !(await confirmar("Excluir conversa?", `“${c.titulo}” será apagada de vez. Isso não pode ser desfeito.`, "Excluir"))) return;
     b.disabled = true;
     try {
       await InfoSUSApi.excluirConversa(id);
-      conversas = conversas.filter((c) => c.id !== id);
-      selecionada = conversas.length ? conversas[0].id : null;
-      desenharLista();
-      if (selecionada) desenharPrevia(conversas[0]);
-      else previa.innerHTML = '<p class="vazio">Selecione uma conversa para ver a prévia.</p>';
+      conversas = conversas.filter((x) => x.id !== id);
+      aposExcluir();
     } catch {
       b.disabled = false;
+      avisarErro("Não foi possível excluir. Tente de novo.");
     }
   });
 

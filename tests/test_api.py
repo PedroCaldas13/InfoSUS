@@ -521,3 +521,40 @@ def test_falha_do_banco_vetorial_ou_llm_devolve_503_distinto_e_retoma_consulta(c
     r_ok = perguntar(client, "Como funciona o TFD?")
     assert r_ok.status_code == 200 and r_ok.json()["tipo"] == "resposta"
     assert Interacao.objects.count() == 1
+
+
+# ======================= RF003: linha "Fonte: Título - Link" =======================
+def test_resposta_termina_com_linha_de_fonte_por_documento_citado(client, pipeline):
+    r = perguntar(client, "Como funciona o TFD?").json()
+    assert r["resposta"].endswith("Fonte: Portaria A - https://a.gov.br\nFonte: Portaria B - https://b.gov.br")
+    assert "Portaria C" not in r["resposta"]
+    assert "Fonte:" not in Interacao.objects.get().resposta  # o banco guarda o texto sem o rodapé
+    msgs = client.get(f"/api/chat/conversas/{r['conversa_id']}").json()["mensagens"]
+    assert [m["resposta"] for m in msgs if m["autor"] == "bot"][0].endswith("Fonte: Portaria B - https://b.gov.br")
+
+
+def test_recusa_nao_tem_linha_de_fonte(client, pipeline):
+    RecuperadorFalso.trechos = []
+    r = perguntar(client, "Qual é a capital da França?").json()
+    assert r["tipo"] == "fora_escopo" and "Fonte:" not in str(r)
+
+
+# ======================= RN02: telas de exclusão do histórico =======================
+def test_excluir_todo_o_historico_da_conta_sem_tocar_nos_de_outros(client, pipeline):
+    post(client, "/api/contas/cadastrar", {"nome": "Ana", "email": "ana@email.com", "senha": "senha-forte-1"})
+    perguntar(client, "Como funciona o TFD?")
+    perguntar(client, "O que é a regulação?")
+    outra = Client()
+    post(outra, "/api/contas/cadastrar", {"nome": "Bia", "email": "bia@email.com", "senha": "senha-forte-2"})
+    perguntar(outra, "Como funciona o TFD?")
+    assert client.delete("/api/chat/conversas").status_code == 200
+    assert client.get("/api/chat/conversas").json() == []
+    assert len(outra.get("/api/chat/conversas").json()) == 1
+
+
+def test_pagina_de_conversas_pede_confirmacao_e_avisa_da_retencao(client):
+    html = corpo_da_pagina(client, "/conversas.html")
+    assert 'id="apagar-tudo"' in html and 'id="modal-excluir"' in html and "90 dias" in html
+    js = corpo_da_pagina(client, "/js/conversas.js")
+    assert "confirmar(" in js and "excluirHistorico" in js
+    assert "excluirHistorico" in corpo_da_pagina(client, "/js/api.js")
