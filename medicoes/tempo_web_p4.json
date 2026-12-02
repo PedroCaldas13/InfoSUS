@@ -1,0 +1,77 @@
+{
+  "resumo": {
+    "data": "2026-12-02T15:51:05",
+    "canal": "HTTP POST /api/chat/perguntar (Django + pgvector + Ollama)",
+    "modelo": "gemma4:e2b",
+    "maquina": "Windows AMD64 (16 GB RAM)",
+    "aquecimento_s": 2.731,
+    "perguntas": 10,
+    "media_s": 3.214,
+    "mediana_s": 3.183,
+    "p90_s": 3.58,
+    "maximo_s": 3.874,
+    "cumpre_rnf001_local": true
+  },
+  "medicoes": [
+    {
+      "pergunta": "Quem coordena a regulação no SUS?",
+      "tempo_web_s": 3.173,
+      "tipo": "resposta",
+      "fontes": 1
+    },
+    {
+      "pergunta": "Para que serve o transporte sanitário eletivo?",
+      "tempo_web_s": 3.874,
+      "tipo": "resposta",
+      "fontes": 1
+    },
+    {
+      "pergunta": "O que é a Política Nacional de Regulação em Saúde?",
+      "tempo_web_s": 3.194,
+      "tipo": "resposta",
+      "fontes": 1
+    },
+    {
+      "pergunta": "Quais são os eixos da regulação?",
+      "tempo_web_s": 3.254,
+      "tipo": "resposta",
+      "fontes": 1
+    },
+    {
+      "pergunta": "Qual o papel da Atenção Primária na regulação do acesso?",
+      "tempo_web_s": 2.94,
+      "tipo": "resposta",
+      "fontes": 2
+    },
+    {
+      "pergunta": "O que são as centrais de regulação?",
+      "tempo_web_s": 3.225,
+      "tipo": "resposta",
+      "fontes": 1
+    },
+    {
+      "pergunta": "O que é a Rede Cegonha?",
+      "tempo_web_s": 2.75,
+      "tipo": "resposta",
+      "fontes": 1
+    },
+    {
+      "pergunta": "Quais são as redes temáticas de atenção à saúde?",
+      "tempo_web_s": 3.064,
+      "tipo": "resposta",
+      "fontes": 1
+    },
+    {
+      "pergunta": "Como funciona a regulação de urgência e emergência?",
+      "tempo_web_s": 3.087,
+      "tipo": "resposta",
+      "fontes": 1
+    },
+    {
+      "pergunta": "O que faz um Núcleo Interno de Regulação?",
+      "tempo_web_s": 3.58,
+      "tipo": "resposta",
+      "fontes": 1
+    }
+  ]
+}

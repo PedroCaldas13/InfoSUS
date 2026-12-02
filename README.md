@@ -26,7 +26,7 @@ bash setup_linux_mac.sh
 ```
 
 O script cria a `.venv`, instala o `requirements.txt`, baixa o modelo `pt` do spaCy e cria o `.env`
-a partir do `.env.example`. **Preencha o `.env`** (senha do banco e modelo do LLM).
+a partir do `.env.example`. **Preencha o `.env`** (`DJANGO_SECRET_KEY`, `INFOSUS_VECTOR_PASSWORD` e `INFOSUS_LLM_MODEL`, por exemplo `gemma4:e2b`).
 
 ## Banco vetorial
 
@@ -41,13 +41,14 @@ As migrações SQL (`001_init.sql`, `002_indice_hnsw.sql` e `003_busca_textual.s
 
 | Pasta | Conteúdo |
 |---|---|
-| `chat/services/` | fluxo da pergunta: `anonimizador` (LGPD), `recuperador` (busca híbrida no pgvector), `prompt`, `llm_client` (Ollama), `orquestrador`, `escopo` (RN03/RN05: ofensa, prompt injection e pedido clínico barrados antes da busca) e `limitador` (RNF004) |
-| `knowledge/services/` | base documental: `leitor` (PDF/HTML → Markdown anonimizado), `separador` (chunking), `embeddings`, `ingestao` (grava no pgvector) |
+| `chat/services/` | fluxo da pergunta: `anonimizador` (LGPD), `recuperador` (busca híbrida no pgvector), `prompt`, `llm_client` (Ollama), `orquestrador`, `escopo` (RN03/RN05: ofensa, prompt injection e pedido clínico barrados antes da busca) e `limitador` (RNF004, por usuário/sessão e IP) |
+| `knowledge/services/` | base documental: `leitor` (PDF/HTML → Markdown anonimizado, OCR único), `separador` (chunking), `embeddings`, `ingestao` (migrações SQL e gravação transacional no pgvector) |
 | `knowledge/tasks.py` | tarefa de indexação de um documento (separador + embeddings + ingestão) |
-| `accounts/`, `dashboard/`, `core/` | cadastro, login e recuperação de senha; indicadores; configuração e rotas |
-| `front-end/` | telas PT01–PT12 em HTML/CSS/JS (modo demonstração até a API existir; ver `front-end/README.md`) |
-| `scripts/` | ferramentas de linha de comando: chat de teste, medição de tempo, avaliação, calibração |
-| `tests/` | testes automatizados (pytest) |
+| `accounts/`, `dashboard/`, `core/` | cadastro, login e recuperação de senha; indicadores por tópico SUS; configuração, rotas e reconhecedores BR (`core/reconhecedores_br.py`) |
+| `front-end/` | telas PT01–PT12 em HTML/CSS/JS integradas à API Django/DRF (também suporta modo demonstração offline; ver `front-end/README.md`) |
+| `medicoes/` | evidências de medição (busca híbrida × vetorial, latência ponta a ponta web e avaliação de LLMs) |
+| `scripts/` | ferramentas de linha de comando: seed da base (`popular_base.py`), chat de teste, medição de tempo, avaliação, calibração |
+| `tests/` | suíte de testes automatizados (`pytest`), também executada no CI (`.github/workflows/ci.yml`) |
 
 Os comandos abaixo rodam a partir da raiz do repositório.
 
@@ -76,22 +77,28 @@ Os comandos abaixo rodam a partir da raiz do repositório.
 
 ```bash
 python manage.py migrate      # cria as tabelas (contas, sessões, conversas); repita quando houver migração nova
-python manage.py runserver    # abra http://localhost:8000
+python manage.py runserver    # abra http://localhost:8000 (ou informe outra porta, ex.: runserver 8001)
 ```
 
+O servidor Django entrega tanto o front-end (`front-end/`) quanto a API em `/api/*`.
 Sem o `migrate`, cadastro e login falham com "Não foi possível cadastrar agora". O banco local fica em
 `infosus-local.sqlite3` (fora do Git). Para tornar uma conta administradora:
 `python manage.py shell -c "from django.contrib.auth.models import User; User.objects.filter(email='voce@exemplo.com').update(is_staff=True)"`.
 
+O histórico de conversas respeita retenção automática configurável (`INFOSUS_RETENCAO_DIAS=90`) e exclusão
+sob demanda pelo usuário (botão **Excluir conversa** em `conversas.html` / `DELETE /api/chat/conversas`).
 Na recuperação de senha, sem `INFOSUS_EMAIL_HOST` no `.env` o e-mail com o link é impresso no terminal do `runserver`.
 
-## Testes
+## Testes e verificação (CI)
 
 ```bash
+ruff check chat knowledge accounts dashboard core scripts tests --select E9,F
+python manage.py check
+python manage.py makemigrations --check --dry-run
 python -m pytest tests
 ```
 
-Os testes não precisam de banco nem de LLM. Para escolher `INFOSUS_DISTANCIA_MAXIMA`,
+Os testes não precisam de banco vetorial nem de LLM e rodam automaticamente em PRs via `.github/workflows/ci.yml` (com validação de 0 testes pulados). Para escolher `INFOSUS_DISTANCIA_MAXIMA`,
 rode `python scripts/calibrar_limiar.py` com o banco populado.
 
 ## Avaliação de modelos (qualidade × tempo)
