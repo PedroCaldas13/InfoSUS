@@ -195,6 +195,13 @@ const InfoSUSApi = (() => {
       return (guardar.ler("infosus_conversas", []) || []).find((c) => c.id === id) || null;
     },
 
+    async excluirConversa(id) {
+      if (!DEMO) return http("DELETE", `/chat/conversas/${encodeURIComponent(id)}`);
+      const restantes = (guardar.ler("infosus_conversas", []) || []).filter((c) => c.id !== id);
+      guardar.gravar("infosus_conversas", restantes);
+      return { ok: true };
+    },
+
     async entrar(login, senha) {
       let usuario;
       if (!DEMO) usuario = await http("POST", "/contas/entrar", { login, senha });

@@ -47,8 +47,28 @@
       ${pergunta ? `<div class="msg msg-usuario"><div class="balao balao-usuario"><p>${escaparHtml(pergunta.texto)}</p></div></div>` : ""}
       ${textoResposta ? `<div class="msg"><div class="avatar"><img src="img/assistente.svg" alt=""></div>
         <div class="balao balao-bot"><p>${escaparHtml(textoResposta.replace(/\s*\[\d+\]/g, ""))}</p></div></div>` : ""}
-      <a class="btn btn-contorno-teal" href="chat.html?conversa=${encodeURIComponent(c.id)}">Ver conversa completa ${icone("seta-dir")}</a>`;
+      <div class="previa-acoes">
+        <a class="btn btn-contorno-teal" href="chat.html?conversa=${encodeURIComponent(c.id)}">Ver conversa completa ${icone("seta-dir")}</a>
+        <button type="button" class="btn btn-perigo" data-excluir="${escaparHtml(c.id)}">${icone("lixeira")} Excluir conversa</button>
+      </div>`;
   }
+
+  previa.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-excluir]");
+    if (!b) return;
+    const id = b.dataset.excluir;
+    b.disabled = true;
+    try {
+      await InfoSUSApi.excluirConversa(id);
+      conversas = conversas.filter((c) => c.id !== id);
+      selecionada = conversas.length ? conversas[0].id : null;
+      desenharLista();
+      if (selecionada) desenharPrevia(conversas[0]);
+      else previa.innerHTML = '<p class="vazio">Selecione uma conversa para ver a prévia.</p>';
+    } catch {
+      b.disabled = false;
+    }
+  });
 
   lista.addEventListener("click", (e) => {
     const b = e.target.closest("[data-id]");

@@ -418,3 +418,106 @@ def test_painel_agrupa_perguntas_parecidas_e_traz_topicos(client):
 def test_logo_leva_logado_para_as_conversas(client):
     js = corpo_da_pagina(client, "/js/api.js")
     assert 'a.marca' in js and 'conversas.html' in js
+
+
+# ======================= CQ-05, DT08, CA-06, ADR04, R10 =======================
+def test_limite_por_ip_bloqueia_multiplas_sessoes_do_mesmo_ip_sem_afetar_outro_ip(pipeline):
+    """CQ-05 / R-ATAM-05 / DT08: descartar cookies no mesmo IP não escapa do HTTP 429."""
+    _, cliente = pipeline
+    for _ in range(10):
+        c = Client(REMOTE_ADDR="203.0.113.10")
+        assert perguntar(c, "Como funciona o TFD?").status_code == 200
+    chamadas = cliente.chamadas
+
+    excedente = perguntar(Client(REMOTE_ADDR="203.0.113.10"), "Como funciona o TFD?")
+    assert excedente.status_code == 429 and 1 <= excedente.json()["esperar_s"] <= 15
+    assert cliente.chamadas == chamadas  # barrado antes da inferência
+
+    outro_ip = perguntar(Client(REMOTE_ADDR="198.51.100.7"), "Como funciona o TFD?")
+    assert outro_ip.status_code == 200
+
+
+def test_recuperacao_de_senha_limita_por_ip_mesmo_sem_cookie():
+    codigos = [
+        post(Client(REMOTE_ADDR="203.0.113.20"), "/api/contas/recuperar", {"email": "x@email.com"}).status_code
+        for _ in range(4)
+    ]
+    assert codigos == [200, 200, 200, 429]
+    assert post(Client(REMOTE_ADDR="198.51.100.8"), "/api/contas/recuperar", {"email": "x@email.com"}).status_code == 200
+
+
+def test_exclusao_de_conversa_remove_interacoes_e_impede_acesso_de_outra_conta(client, pipeline):
+    """ADR04 / R10 / RF012: apenas o dono pode excluir sua conversa, apagando interações em cascata."""
+    post(client, "/api/contas/cadastrar", {"nome": "Ana Souza", "email": "ana@email.com", "senha": "senha-forte-1"})
+    primeira = perguntar(client, "Como funciona o TFD?").json()["conversa_id"]
+    segunda = perguntar(client, "Quem tem direito a vacina?").json()["conversa_id"]
+
+    outra = Client(REMOTE_ADDR="198.51.100.9")
+    post(outra, "/api/contas/cadastrar", {"nome": "Bia Lima", "email": "bia@email.com", "senha": "senha-forte-2"})
+    conversa_bia = perguntar(outra, "Como funciona a UBS?").json()["conversa_id"]
+
+    assert outra.delete(f"/api/chat/conversas/{primeira}").status_code == 404
+    assert Conversa.objects.filter(pk=primeira).exists()
+
+    r = client.delete(f"/api/chat/conversas/{primeira}")
+    assert r.status_code == 200 and r.json() == {"ok": True}
+    assert not Conversa.objects.filter(pk=primeira).exists()
+    assert not Interacao.objects.filter(conversa_id=primeira).exists()
+    assert [c["id"] for c in client.get("/api/chat/conversas").json()] == [segunda]
+
+    assert client.delete("/api/chat/conversas").status_code == 200
+    assert client.get("/api/chat/conversas").json() == []
+    assert Conversa.objects.filter(pk=conversa_bia).exists()
+
+    assert "excluirConversa" in corpo_da_pagina(client, "/js/api.js")
+    assert "data-excluir" in corpo_da_pagina(client, "/js/conversas.js")
+
+
+def test_retencao_expurga_automaticamente_conversas_com_mais_de_90_dias(client, pipeline):
+    """ADR04 / R10: conversas sem atividade há mais de 90 dias são expurgadas automaticamente."""
+    from datetime import timedelta
+    from django.utils import timezone
+
+    antiga = perguntar(client, "Pergunta antiga sobre TFD").json()["conversa_id"]
+    recente = perguntar(client, "Pergunta recente sobre vacina").json()["conversa_id"]
+    Conversa.objects.filter(pk=antiga).update(atualizada=timezone.now() - timedelta(days=91))
+
+    lista = client.get("/api/chat/conversas").json()
+    assert [c["id"] for c in lista] == [recente]
+    assert not Conversa.objects.filter(pk=antiga).exists()
+    assert not Interacao.objects.filter(conversa_id=antiga).exists()
+
+
+def test_falha_do_banco_vetorial_ou_llm_devolve_503_distinto_e_retoma_consulta(client, pipeline, monkeypatch):
+    """CA-06 / R-ATAM-03: indisponibilidade técnica devolve 503 sem gravar e retoma após restauro."""
+    _, cliente = pipeline
+
+    def banco_fora():
+        raise OperationalErrorSimulado("conexao recusada")
+
+    class OperationalErrorSimulado(Exception):
+        pass
+
+    monkeypatch.setattr(recuperador_modulo, "conectar", banco_fora)
+    r_banco = perguntar(client, "Como funciona o TFD?")
+    assert r_banco.status_code == 503 and "indisponível" in r_banco.json()["erro"]
+    assert Interacao.objects.count() == 0
+
+    @contextmanager
+    def banco_ok():
+        yield object()
+
+    monkeypatch.setattr(recuperador_modulo, "conectar", banco_ok)
+
+    def llm_fora(mensagens):
+        raise RuntimeError("Ollama indisponível")
+
+    monkeypatch.setattr(cliente, "gerar_resposta", llm_fora)
+    r_llm = perguntar(client, "Como funciona o TFD?")
+    assert r_llm.status_code == 503 and "indisponível" in r_llm.json()["erro"]
+    assert Interacao.objects.count() == 0
+
+    monkeypatch.setattr(cliente, "gerar_resposta", lambda mensagens: "Resposta retomada [1].")
+    r_ok = perguntar(client, "Como funciona o TFD?")
+    assert r_ok.status_code == 200 and r_ok.json()["tipo"] == "resposta"
+    assert Interacao.objects.count() == 1

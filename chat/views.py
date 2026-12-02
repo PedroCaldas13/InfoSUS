@@ -1,10 +1,12 @@
 import logging
 import os
+from datetime import timedelta
 from functools import lru_cache
 
 from django.core.cache import cache
 from django.db import transaction
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 from rest_framework import serializers
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
@@ -12,11 +14,12 @@ from rest_framework.response import Response
 from .models import Conversa, Interacao
 from .services.escopo import VerificadorEscopo
 from .services.falhas import FalhaDoFiltro
-from .services.limitador import LimitadorDeRequisicoes
+from .services.limitador import LimitadorDeRequisicoes, chaves_cliente
 from .services.orquestrador import RESPOSTA_SEM_INFORMACAO
 
 SEM_BASE = "sem_base"  # pergunta permitida, mas a base oficial não sustenta resposta
 MOTIVOS_FEEDBACK = ["nao_respondeu", "incorreta", "dificil", "outro"]  # PT06
+RETENCAO_PADRAO_DIAS = 90
 
 @lru_cache(maxsize=1)
 def recursos():
@@ -26,8 +29,18 @@ def recursos():
     from knowledge.services.embeddings import GeradorDeEmbeddings
     return criar_filtro(), GeradorDeEmbeddings(), ClienteLLM(os.environ["INFOSUS_LLM_MODEL"])
 
+def expurgar_antigas() -> None:
+    """Remove conversas sem atividade acima do prazo de retenção da LGPD (ADR04, R10)."""
+    valor = os.environ.get("INFOSUS_RETENCAO_DIAS", "").strip()
+    dias = int(valor) if valor else RETENCAO_PADRAO_DIAS
+    if dias > 0:
+        limite = timezone.now() - timedelta(days=dias)
+        Conversa.objects.filter(atualizada__lt=limite).delete()
+
+
 def minhas(request):
     """Conversas do usuário logado ou, para visitante, da sessão do navegador."""
+    expurgar_antigas()
     if request.user.is_authenticated:
         return Conversa.objects.filter(usuario=request.user)
     if not request.session.session_key:
@@ -56,8 +69,7 @@ def perguntar(request):
     dados = entrada.validated_data
     conversas = minhas(request)
     conversa = get_object_or_404(conversas, pk=dados["conversa_id"]) if dados.get("conversa_id") else None
-    espera = LimitadorDeRequisicoes(cache).segundos_de_espera(
-        f"chat:{request.session.session_key or request.user.pk}")
+    espera = LimitadorDeRequisicoes(cache).verificar_chaves(chaves_cliente(request, "chat"))
     if espera:
         return Response({"esperar_s": espera}, status=429)
 
@@ -111,10 +123,17 @@ def perguntar(request):
     return Response({"tipo": "resposta", "id": item.pk, "conversa_id": conversa.pk, "resposta": item.resposta, "fontes": fontes})
 
 
-@api_view(["GET"])
+@api_view(["GET", "DELETE"])
 def historico(request, id=None):
-    """Lista as conversas do usuário ou abre uma delas (RF012)."""
+    """Lista, abre ou exclui definitivamente conversas do próprio usuário (RF012, RN02)."""
     conversas = minhas(request)
+    if request.method == "DELETE":
+        if id is None:
+            conversas.delete()
+        else:
+            conversa = get_object_or_404(conversas, pk=id)
+            conversa.delete()
+        return Response({"ok": True})
     if id is None:
         return Response([{"id": c.pk, "titulo": c.titulo, "atualizada": c.atualizada, "mensagens": mensagens_de(c)}
                          for c in conversas.order_by("-atualizada").prefetch_related("interacoes")])

@@ -12,7 +12,7 @@ from rest_framework.response import Response
 
 from accounts.dominio import dominio_recebe_email
 from chat.models import Conversa
-from chat.services.limitador import LimitadorDeRequisicoes
+from chat.services.limitador import LimitadorDeRequisicoes, chaves_cliente
 
 # Pedidos de recuperação de senha por sessão: evita usar o formulário para
 # disparar e-mails em massa.
@@ -108,8 +108,9 @@ def recuperar(request):
     entrada.is_valid(raise_exception=True)
     if not request.session.session_key:
         request.session.create()
-    espera = LimitadorDeRequisicoes(cache, LIMITE_RECUPERACAO, JANELA_RECUPERACAO_S, JANELA_RECUPERACAO_S).segundos_de_espera(
-        f"recuperar:{request.session.session_key}")
+    espera = LimitadorDeRequisicoes(
+        cache, LIMITE_RECUPERACAO, JANELA_RECUPERACAO_S, JANELA_RECUPERACAO_S
+    ).verificar_chaves(chaves_cliente(request, "recuperar"))
     if espera:
         return Response({"esperar_s": espera}, status=429)
 

@@ -14,32 +14,17 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 from dotenv import load_dotenv
-from presidio_analyzer import AnalyzerEngine, Pattern, PatternRecognizer
+from presidio_analyzer import AnalyzerEngine
 from presidio_analyzer.nlp_engine import NlpEngineProvider
 from presidio_anonymizer import AnonymizerEngine
 from presidio_anonymizer.entities import OperatorConfig
 
-# Só o que realmente não deveria estar nos documentos públicos (evita mascarar
-# nomes de autoridades/órgãos como <REDACTED>). Inclui CPF e CNS preventivos.
-ENTIDADES = ["PHONE_NUMBER", "BR_CPF", "BR_CNS"]
+from core.reconhecedores_br import reconhecedores_cpf_cns
 
-_RECONHECEDORES_DOCUMENTO = [
-    PatternRecognizer(
-        supported_entity="BR_CPF",
-        supported_language="pt",
-        name="CpfDocumentoRecognizer",
-        patterns=[Pattern("cpf", r"(?<!\d)\d{3}[.\s]?\d{3}[.\s]?\d{3}[-.\s]?\d{2}(?!\d)", 0.85)],
-    ),
-    PatternRecognizer(
-        supported_entity="BR_CNS",
-        supported_language="pt",
-        name="CnsDocumentoRecognizer",
-        patterns=[
-            Pattern("cns_definitivo", r"(?<!\d)[12]\d{2}\s?\d{4}\s?\d{4}\s?00[01]\d(?!\d)", 0.9),
-            Pattern("cns_provisorio", r"(?<!\d)[789]\d{2}\s?\d{4}\s?\d{4}\s?\d{4}(?!\d)", 0.9),
-        ],
-    ),
-]
+# Só o que realmente não deveria estar nos documentos públicos (evita mascarar
+# nomes de autoridades/órgãos como <REDACTED>). CPF e CNS usam core/reconhecedores_br.py
+# com dígito verificador: número de processo ou telefone com o mesmo formato fica no texto.
+ENTIDADES = ["PHONE_NUMBER", "BR_CPF", "BR_CNS"]
 
 
 def _forcar_cpu_torch() -> None:
@@ -66,7 +51,7 @@ class PresidioPIIObfuscator:
             "models": [{"lang_code": "pt", "model_name": "pt_core_news_sm"}],
         })
         self.analyzer = AnalyzerEngine(nlp_engine=provider.create_engine(), supported_languages=["pt"])
-        for reconhecedor in _RECONHECEDORES_DOCUMENTO:
+        for reconhecedor in reconhecedores_cpf_cns(validar=True):
             self.analyzer.registry.add_recognizer(reconhecedor)
         self.anonymizer = AnonymizerEngine()
 
@@ -155,8 +140,6 @@ class PresidioPIIObfuscator:
                 "PHONE_NUMBER": OperatorConfig("replace", {"new_value": "<PHONE>"}),
                 "BR_CPF": OperatorConfig("replace", {"new_value": "<CPF>"}),
                 "BR_CNS": OperatorConfig("replace", {"new_value": "<CNS>"}),
-                "CPF": OperatorConfig("replace", {"new_value": "<CPF>"}),
-                "CNS": OperatorConfig("replace", {"new_value": "<CNS>"}),
             }
         elif method == "mask":
             return {

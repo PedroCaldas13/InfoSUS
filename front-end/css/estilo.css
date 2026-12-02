@@ -65,6 +65,8 @@ img, svg { display: block; }
 .btn-contorno:hover { background: rgba(255, 255, 255, .06); }
 .btn-contorno-teal { border-color: var(--teal); color: var(--teal); }
 .btn-contorno-teal:hover { background: rgba(47, 224, 196, .08); }
+.btn-perigo { border-color: rgba(239, 91, 91, .55); color: #ffb0b0; }
+.btn-perigo:hover { background: rgba(239, 91, 91, .12); border-color: var(--perigo); }
 .btn-largo { width: 100%; }
 .btn[disabled] { opacity: .5; cursor: not-allowed; }
 .btn-icone {
@@ -265,6 +267,7 @@ textarea.campo { min-height: 72px; resize: vertical; }
 .previa h2 { margin: 0; font-size: 15px; }
 .previa time { font-size: 11px; color: var(--texto-3); }
 .previa .balao { max-width: 100%; }
+.previa-acoes { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
 .vazio { color: var(--texto-3); font-size: 14px; padding: 24px; text-align: center; }
 
 /* PT10 */

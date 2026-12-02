@@ -135,15 +135,22 @@ def test_obfuscator_da_ingestao_mascara_cpf_cns_e_telefone_preservando_portaria(
     assert spacy.util.is_package("pt_core_news_sm")
     obfuscator = leitor.PresidioPIIObfuscator()
     texto = (
-        "Portaria GM/MS nº 9.262/2025, Art. 29. "
-        "Telefone (61) 3315-2425, CPF 123.456.789-09 e CNS 898 0012 3456 7890."
+        "Portaria GM/MS nº 9.262/2025, Art. 29, registro 700 0000 0000 0000. "
+        "Telefone (61) 3315-2425, CPF 123.456.789-09 e CNS 700 0000 0000 0005."
     )
-    anonimizado, _ = obfuscator.obfuscate_text(texto, method="replace")
+    anonimizado, entidades = obfuscator.obfuscate_text(texto, method="replace")
 
     assert "123.456.789-09" not in anonimizado and "<CPF>" in anonimizado
-    assert "898 0012 3456 7890" not in anonimizado and "<CNS>" in anonimizado
+    assert "700 0000 0000 0005" not in anonimizado and "<CNS>" in anonimizado
     assert "3315-2425" not in anonimizado and "<PHONE>" in anonimizado
+    assert "700 0000 0000 0000" in anonimizado
     assert "Portaria GM/MS nº 9.262/2025, Art. 29" in anonimizado
+    tipos_detectados = {(e["entity_type"], e["original_text"]) for e in entidades}
+    assert ("BR_CPF", "123.456.789-09") in tipos_detectados
+    assert ("BR_CNS", "700 0000 0000 0005") in tipos_detectados
+    assert not any(
+        e["entity_type"] == "BR_CPF" for e in obfuscator.analyze_text("protocolo 123.456.789-00")
+    )
 
 
 def test_migrador_vetorial_aplica_apenas_sqls_pendentes_e_eh_idempotente():

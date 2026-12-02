@@ -20,8 +20,8 @@ def protegida(view):
 urlpatterns = [
     path("api/chat/perguntar", protegida(chat.perguntar)),
     path("api/chat/feedback", protegida(chat.feedback)),
-    path("api/chat/conversas", chat.historico),
-    path("api/chat/conversas/<uuid:id>", chat.historico),
+    path("api/chat/conversas", protegida(chat.historico)),
+    path("api/chat/conversas/<uuid:id>", protegida(chat.historico)),
     path("api/contas/entrar", protegida(contas.entrar)),
     path("api/contas/cadastrar", protegida(contas.cadastrar)),
     path("api/contas/sair", protegida(contas.sair)),
