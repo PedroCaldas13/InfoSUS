@@ -183,7 +183,7 @@ const InfoSUSApi = (() => {
     async listarConversas() {
       if (!DEMO) return http("GET", "/chat/conversas");
       let conversas = guardar.ler("infosus_conversas", null);
-      if (!conversas || !conversas.length) {
+      if (conversas === null) {
         conversas = conversasExemplo();
         guardar.gravar("infosus_conversas", conversas);
       }
@@ -199,6 +199,13 @@ const InfoSUSApi = (() => {
       if (!DEMO) return http("DELETE", `/chat/conversas/${encodeURIComponent(id)}`);
       const restantes = (guardar.ler("infosus_conversas", []) || []).filter((c) => c.id !== id);
       guardar.gravar("infosus_conversas", restantes);
+      return { ok: true };
+    },
+
+    // Apaga de vez todo o histórico do usuário (ou da sessão, se visitante).
+    async excluirHistorico() {
+      if (!DEMO) return http("DELETE", "/chat/conversas");
+      guardar.gravar("infosus_conversas", []);
       return { ok: true };
     },
 

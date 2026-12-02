@@ -361,3 +361,19 @@ tr:last-child td { border-bottom: 0; }
 .chip:hover { color: var(--texto); }
 .chip[aria-pressed="true"] { background: var(--painel-3); color: var(--texto); border-color: var(--primaria, #1fb99d); }
 .etiqueta { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: var(--painel-3); color: var(--texto-3); font-size: 11px; }
+
+/* RF003: linha "Fonte: Título - Link" ao fim da resposta */
+.linha-fonte { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--borda-forte); font-size: 13px; color: var(--texto-2); overflow-wrap: anywhere; }
+.linha-fonte .rotulo { font-weight: 700; color: var(--texto); }
+.linha-fonte a { color: var(--teal); }
+
+/* Exclusão de histórico (RN02): botão de confirmar na janela clara, aviso de retenção */
+.btn-perigo:disabled { opacity: .45; cursor: default; }
+.btn-perigo-solido { background: var(--perigo); color: #fff; }
+.btn-perigo-solido:hover { background: #d94848; }
+.modal-claro .acoes { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.modal-claro .btn-contorno { color: #0d2540; border-color: #9bb0c7; }
+.modal-claro .btn-contorno:hover { background: #eef3f9; }
+.gestao-historico { margin-top: 16px; display: grid; gap: 8px; }
+.nota-retencao { margin: 0; font-size: 12px; color: var(--texto-3); }
+.aviso-erro { color: var(--perigo); margin-left: 0; }
