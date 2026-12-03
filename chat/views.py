@@ -7,7 +7,7 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
 from .models import Interacao
-from .serializers import Avaliacao, Pergunta
+from .serializers import AlteracaoConversa, Avaliacao, Pergunta
 from .services import composicao
 from .services.avaliacao import InteracaoNaoAvaliavel, registrar_avaliacao
 from .services.consulta import ConsultaIndisponivel
@@ -78,9 +78,17 @@ def perguntar(request):
                      "resposta": com_rodape_de_fonte(item.resposta, fontes), "fontes": fontes})
 
 
-@api_view(["GET", "DELETE"])
+def resumo_da_conversa(conversa, com_mensagens=True):
+    """Conversa no formato que o front desenha (lista lateral e página de conversas)."""
+    dados = {"id": conversa.pk, "titulo": conversa.titulo, "fixada": conversa.fixada, "atualizada": conversa.atualizada}
+    if com_mensagens:
+        dados["mensagens"] = mensagens_de(conversa)
+    return dados
+
+
+@api_view(["GET", "DELETE", "PATCH"])
 def historico(request, id=None):
-    """Lista, abre ou exclui definitivamente conversas do próprio usuário (RF012, RN02)."""
+    """Lista, abre, altera (fixar/renomear) ou exclui definitivamente conversas do próprio usuário (RF012, RN02)."""
     conversas = minhas(request)
     if request.method == "DELETE":
         if id is None:
@@ -88,11 +96,32 @@ def historico(request, id=None):
         else:
             get_object_or_404(conversas, pk=id).delete()
         return Response({"ok": True})
+    if request.method == "PATCH":
+        if id is None:
+            return Response({"erro": "Informe a conversa."}, status=405)
+        return alterar_conversa(request, get_object_or_404(conversas, pk=id))
     if id is None:
-        return Response([{"id": c.pk, "titulo": c.titulo, "atualizada": c.atualizada, "mensagens": mensagens_de(c)}
-                         for c in conversas.order_by("-atualizada").prefetch_related("interacoes")])
-    conversa = get_object_or_404(conversas, pk=id)
-    return Response({"id": id, "titulo": conversa.titulo, "mensagens": mensagens_de(conversa)})
+        return Response([resumo_da_conversa(c) for c in conversas.order_by("-atualizada").prefetch_related("interacoes")])
+    return Response(resumo_da_conversa(get_object_or_404(conversas, pk=id)))
+
+
+def alterar_conversa(request, conversa):
+    """Fixa/desafixa ou renomeia. O novo título passa pelo filtro LGPD, como a pergunta (RN02);
+    usa update() para não mexer em "atualizada": fixar não deve reordenar as recentes."""
+    entrada = AlteracaoConversa(data=request.data)
+    entrada.is_valid(raise_exception=True)
+    mudancas = dict(entrada.validated_data)
+    if "titulo" in mudancas:
+        try:
+            mudancas["titulo"] = composicao.filtro_de_anonimizacao().filtrar(mudancas["titulo"])[:100]
+        except Exception as exc:
+            logging.getLogger(__name__).error("Falha no filtro de anonimização (%s)", type(exc).__name__)
+            return Response({"erro": "Não foi possível renomear com segurança. Tente novamente."}, status=503)
+        if not mudancas["titulo"].strip():
+            return Response({"titulo": ["O título não pode ficar vazio."]}, status=400)
+    type(conversa).objects.filter(pk=conversa.pk).update(**mudancas)
+    conversa.refresh_from_db()
+    return Response(resumo_da_conversa(conversa, com_mensagens=False))
 
 
 @api_view(["POST"])

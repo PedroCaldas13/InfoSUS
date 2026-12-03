@@ -478,7 +478,8 @@ def test_exclusao_de_conversa_remove_interacoes_e_impede_acesso_de_outra_conta(c
     assert Conversa.objects.filter(pk=conversa_bia).exists()
 
     assert "excluirConversa" in corpo_da_pagina(client, "/js/api.js")
-    assert "data-excluir" in corpo_da_pagina(client, "/js/conversas.js")
+    # a exclusão agora fica no menu "…" de cada conversa (barra lateral e página de conversas)
+    assert 'data-acao="excluir"' in corpo_da_pagina(client, "/js/lateral.js")
 
 
 def test_retencao_expurga_automaticamente_conversas_com_mais_de_90_dias(client, pipeline):
@@ -566,6 +567,106 @@ def test_pagina_de_conversas_pede_confirmacao_e_avisa_da_retencao(client):
     js = corpo_da_pagina(client, "/js/conversas.js")
     assert "confirmar(" in js and "excluirHistorico" in js
     assert "excluirHistorico" in corpo_da_pagina(client, "/js/api.js")
+
+
+# ======================= barra lateral: fixar e renomear conversas =======================
+def patch(client, caminho, corpo):
+    return client.patch(caminho, corpo, content_type="application/json")
+
+
+def test_fixar_conversa_nao_muda_a_ordem_das_recentes(client, pipeline):
+    primeira = perguntar(client, "Como funciona o TFD?").json()["conversa_id"]
+    segunda = perguntar(client, "O que é a Atenção Básica?").json()["conversa_id"]
+    antes = Conversa.objects.get(pk=primeira).atualizada
+    r = patch(client, f"/api/chat/conversas/{primeira}", {"fixada": True})
+    assert r.status_code == 200 and r.json()["fixada"] is True
+    assert Conversa.objects.get(pk=primeira).atualizada == antes
+    lista = client.get("/api/chat/conversas").json()
+    assert [c["id"] for c in lista] == [segunda, primeira]
+    assert [c["fixada"] for c in lista] == [False, True]
+    assert patch(client, f"/api/chat/conversas/{primeira}", {"fixada": False}).json()["fixada"] is False
+
+
+def test_renomear_conversa_passa_pelo_filtro_lgpd(client, pipeline):
+    cid = perguntar(client, "Como funciona o TFD?").json()["conversa_id"]
+    r = patch(client, f"/api/chat/conversas/{cid}", {"titulo": "  Dúvida da Maria sobre TFD  "})
+    assert r.status_code == 200 and r.json()["titulo"] == "Dúvida da <PERSON> sobre TFD"
+    assert client.get(f"/api/chat/conversas/{cid}").json()["titulo"] == "Dúvida da <PERSON> sobre TFD"
+
+
+def test_alterar_conversa_valida_entrada_e_dono(client, pipeline):
+    cid = perguntar(client, "Como funciona o TFD?").json()["conversa_id"]
+    assert patch(client, f"/api/chat/conversas/{cid}", {}).status_code == 400
+    assert patch(client, f"/api/chat/conversas/{cid}", {"titulo": "   "}).status_code == 400
+    assert patch(client, f"/api/chat/conversas/{cid}", {"titulo": "x" * 101}).status_code == 400
+    assert patch(client, "/api/chat/conversas", {"fixada": True}).status_code == 405
+    outra = Client()
+    assert patch(outra, f"/api/chat/conversas/{cid}", {"fixada": True}).status_code == 404
+    assert Conversa.objects.get(pk=cid).fixada is False
+
+
+def test_renomear_falha_fechado_se_o_filtro_falhar(client, pipeline):
+    filtro, _ = pipeline
+    cid = perguntar(client, "Como funciona o TFD?").json()["conversa_id"]
+    filtro.falhar = True
+    try:
+        assert patch(client, f"/api/chat/conversas/{cid}", {"titulo": "Novo"}).status_code == 503
+    finally:
+        filtro.falhar = False
+    assert Conversa.objects.get(pk=cid).titulo == "Como funciona o TFD?"
+
+
+def test_chat_e_conversas_usam_a_barra_lateral(client):
+    for pagina in ("/chat.html", "/conversas.html"):
+        html = corpo_da_pagina(client, pagina)
+        assert 'id="lateral-chat"' in html and "js/lateral.js" in html, pagina
+    js = corpo_da_pagina(client, "/js/lateral.js")
+    assert "Fixadas" in js and "Recentes" in js and "fixarConversa" in js and "renomearConversa" in js
+
+
+def test_depois_de_entrar_abre_conversa_nova_com_a_barra_aberta(client):
+    js = corpo_da_pagina(client, "/js/entrar.js")
+    assert 'location.href = "chat.html"' in js and '"infosus_lateral_fechada", "0"' in js
+    assert 'location.href = "conversas.html"' not in js
+    assert 'data-logado-vai="chat.html"' in corpo_da_pagina(client, "/index.html")
+    assert "logadoVai" in corpo_da_pagina(client, "/js/api.js")
+
+
+def test_conversa_pode_receber_nome_pelo_titulo_do_chat(client):
+    html = corpo_da_pagina(client, "/chat.html")
+    assert 'id="titulo-conversa"' in html and 'id="titulo-campo"' in html
+    js = corpo_da_pagina(client, "/js/chat.js")
+    assert "renomearConversa" in js and "nomePendente" in js
+
+
+# ======================= configurações da conta =======================
+def test_configuracoes_mostram_o_basico_da_conta(client, pipeline):
+    assert client.get("/api/contas/conta").status_code == 401
+    post(client, "/api/contas/cadastrar", {"nome": "Ana Souza", "email": "ana@email.com", "senha": "senha-forte-1"})
+    perguntar(client, "Como funciona o TFD?")
+    d = client.get("/api/contas/conta").json()
+    assert d["nome"] == "Ana Souza" and d["email"] == "ana@email.com"
+    assert d["admin"] is False and d["admin_fixo"] is False and d["conversas"] == 1
+    assert d["cadastro"] and d["ultimo_acesso"]
+
+
+def test_configuracoes_trocam_o_nome_com_a_mesma_regra_do_cadastro(client):
+    post(client, "/api/contas/cadastrar", {"nome": "Ana Souza", "email": "ana@email.com", "senha": "senha-forte-1"})
+    r = client.patch("/api/contas/conta", {"nome": "  Ana   Lima "}, content_type="application/json")
+    assert r.status_code == 200 and r.json()["nome"] == "Ana Lima"
+    assert client.get("/api/contas/eu").json()["nome"] == "Ana Lima"
+    assert client.patch("/api/contas/conta", {"nome": "😀😀"}, content_type="application/json").status_code == 400
+    assert client.patch("/api/contas/conta", {}, content_type="application/json").status_code == 400
+    assert Client().patch("/api/contas/conta", {"nome": "Bia"}, content_type="application/json").status_code == 401
+
+
+def test_menu_da_conta_leva_a_configuracoes_e_ao_painel_so_para_admin(client):
+    js = corpo_da_pagina(client, "/js/lateral.js")
+    assert "configuracoes.html" in js and "u.admin ?" in js and "admin/dashboard.html" in js
+    html = corpo_da_pagina(client, "/configuracoes.html")
+    assert 'id="lateral-chat"' in html and 'id="config-admin"' in html and "recuperar.html" in html
+    for pagina in ("/chat.html", "/conversas.html"):
+        assert 'id="link-admin"' not in corpo_da_pagina(client, pagina)
 
 
 # ======================= navegação: tela de limite e menu =======================

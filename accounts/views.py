@@ -5,7 +5,7 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAdminUser
 from rest_framework.response import Response
 
-from accounts.serializers import Cadastro, Login, NovaSenha, PedidoDeRecuperacao, PerfilDeAcesso
+from accounts.serializers import AlteracaoDaConta, Cadastro, Login, NovaSenha, PedidoDeRecuperacao, PerfilDeAcesso
 from accounts.services import administradores, contas, recuperacao
 from chat.services.limitador import LimitadorDeRequisicoes, chaves_cliente
 
@@ -53,6 +53,18 @@ def eu(request):
     if not request.user.is_authenticated:
         return Response({"erro": "Não autenticado."}, status=401)
     return Response(contas.perfil(request.user))
+
+
+@api_view(["GET", "PATCH"])
+def conta(request):
+    """Configurações: GET mostra o básico da conta; PATCH troca o nome. Visitante recebe 401."""
+    if not request.user.is_authenticated:
+        return Response({"erro": "Não autenticado."}, status=401)
+    if request.method == "PATCH":
+        entrada = AlteracaoDaConta(data=request.data)
+        entrada.is_valid(raise_exception=True)
+        contas.alterar_nome(request.user, entrada.validated_data["nome"])
+    return Response(contas.detalhes_da_conta(request.user))
 
 
 @api_view(["POST"])

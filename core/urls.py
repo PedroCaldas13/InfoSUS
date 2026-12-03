@@ -30,6 +30,7 @@ urlpatterns = [
     path("api/contas/cadastrar", protegida(contas.cadastrar)),
     path("api/contas/sair", protegida(contas.sair)),
     path("api/contas/eu", contas.eu),
+    path("api/contas/conta", protegida(contas.conta)),
     path("api/contas/recuperar", protegida(contas.recuperar)),
     path("api/contas/redefinir", protegida(contas.redefinir)),
     path("api/contas/usuarios", contas.usuarios),
