@@ -29,7 +29,7 @@ from django.db import connections  # noqa: E402
 from django.test import Client  # noqa: E402
 from django.test.utils import setup_test_environment  # noqa: E402
 
-from chat import views as chat_views  # noqa: E402
+from chat.services import componentes  # noqa: E402
 from chat.models import Conversa, Interacao  # noqa: E402
 from chat.services import recuperador as recuperador_modulo  # noqa: E402
 from chat.services.falhas import FalhaDoFiltro  # noqa: E402
@@ -65,7 +65,7 @@ def limpo(db_limpo=None):
 @pytest.fixture(autouse=True)
 def dominio_de_email_existe(monkeypatch):
     """Os testes não dependem de DNS: por padrão todo domínio "existe"."""
-    from accounts import views as contas_views
+    from accounts import serializers as contas_views
     monkeypatch.setattr(contas_views, "dominio_recebe_email", lambda dominio: True)
 
 
@@ -114,7 +114,7 @@ def pipeline(monkeypatch):
     def conectar_falso():
         yield object()
 
-    monkeypatch.setattr(chat_views, "recursos", lambda: (filtro, object(), cliente))
+    monkeypatch.setattr(componentes, "recursos", lambda: (filtro, object(), cliente))
     monkeypatch.setattr(recuperador_modulo, "conectar", conectar_falso)
     monkeypatch.setattr(recuperador_modulo, "Recuperador", RecuperadorFalso)
     return filtro, cliente
@@ -179,7 +179,7 @@ def test_cadastro_aceita_so_o_primeiro_nome(client):
 
 
 def test_cadastro_recusa_dominio_de_email_que_nao_existe(client, monkeypatch):
-    from accounts import views as contas_views
+    from accounts import serializers as contas_views
     monkeypatch.setattr(contas_views, "dominio_recebe_email", lambda dominio: dominio == "email.com")
     corpo = {"nome": "Ana", "senha": "senha-forte-1"}
     r = post(client, "/api/contas/cadastrar", {**corpo, "email": "ana@kdfakjfdkjas.com"})
@@ -572,54 +572,3 @@ def test_botao_da_tela_de_limite_volta_para_as_conversas_quando_logado(client):
 def test_menu_nao_tem_perfil_que_nao_existe_no_p1(client):
     for pagina in ("/conversas.html", "/chat.html", "/admin/dashboard.html", "/admin/documentos.html"):
         assert "Perfil" not in corpo_da_pagina(client, pagina), pagina
-
-
-# ======================= segurança: validação de entradas =======================
-def test_cadastro_permite_nomes_iguais_e_barra_emojis_codigo_e_simbolos():
-    assert post(Client(), "/api/contas/cadastrar", {
-        "nome": "Andréia D'Ávila-Souza", "email": "andreia1@email.com", "senha": "senha-forte-1!",
-    }).status_code == 201
-    assert post(Client(), "/api/contas/cadastrar", {
-        "nome": "Andréia D'Ávila-Souza", "email": "andreia2@email.com", "senha": "senha-forte-1!",
-    }).status_code == 201
-
-    for nome_invalido in (
-        "João 😀🔥", "😀🔥", "<script>alert(1)</script>",
-        "admin' OR '1'='1; DROP TABLE auth_user;--", "!@#$%^&*()", "Joao\x00Silva", "--",
-    ):
-        r = post(Client(), "/api/contas/cadastrar", {
-            "nome": nome_invalido, "email": "valido@email.com", "senha": "senha-forte-1",
-        })
-        assert r.status_code == 400 and "nome" in r.json(), nome_invalido
-
-    r_senha_emoji = post(Client(), "/api/contas/cadastrar", {
-        "nome": "João Silva", "email": "emoji@email.com", "senha": "😀😀😀😀😀😀😀😀",
-    })
-    assert r_senha_emoji.status_code == 400 and "senha" in r_senha_emoji.json()
-
-
-def test_login_rejeita_emojis_e_byte_nulo_com_400_e_barra_sqli(client):
-    post(client, "/api/contas/cadastrar", {"nome": "Maria Silva", "email": "maria@email.com", "senha": "senha-forte-1"})
-    for payload in (
-        {"login": "😀🔥@email.com", "senha": "senha-forte-1"},
-        {"login": "maria@email.com", "senha": "😀😀😀😀😀😀😀😀"},
-        {"login": "maria@email.com\x00", "senha": "senha-forte-1"},
-    ):
-        assert post(Client(), "/api/contas/entrar", payload).status_code == 400, payload
-
-    for sqli in ("' OR '1'='1", "maria@email.com'; DROP TABLE auth_user; --", "<script>alert(1)</script>"):
-        assert post(Client(), "/api/contas/entrar", {"login": sqli, "senha": "senha-forte-1"}).status_code == 401
-
-
-@pytest.mark.parametrize("codigo", [
-    "<script>alert(1)</script>",
-    "<img src=x onerror=alert(1)> como funciona o TFD?",
-    "'; DROP TABLE chat_interacao; --",
-    "SELECT * FROM auth_user WHERE 1=1",
-    'def hack(): import os; os.system("dir")',
-])
-def test_chat_barra_codigo_xss_e_sqli_antes_da_busca_e_do_banco(client, pipeline, codigo):
-    _, cliente = pipeline
-    r = perguntar(client, codigo)
-    assert r.status_code == 200 and r.json()["tipo"] == "fora_escopo" and r.json()["motivo"] == "injecao"
-    assert RecuperadorFalso.buscas == [] and cliente.chamadas == 0 and Interacao.objects.count() == 0

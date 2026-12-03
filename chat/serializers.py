@@ -1,0 +1,22 @@
+"""Formato e validação dos dados que chegam nas rotas do chat."""
+from rest_framework import serializers
+
+MOTIVOS_FEEDBACK = ["nao_respondeu", "incorreta", "dificil", "outro"]  # PT06
+
+
+class Pergunta(serializers.Serializer):
+    pergunta = serializers.CharField(max_length=4000)
+    conversa_id = serializers.UUIDField(required=False, allow_null=True)
+
+
+class Avaliacao(serializers.Serializer):
+    resposta_id = serializers.IntegerField(min_value=1)
+    util = serializers.BooleanField()
+    motivo = serializers.ChoiceField(choices=MOTIVOS_FEEDBACK, allow_blank=True, allow_null=True, required=False)
+    comentario = serializers.CharField(max_length=2000, allow_blank=True, required=False)
+
+    def validate(self, dados):
+        """Avaliação negativa exige o motivo (RF007, PT06)."""
+        if not dados["util"] and not dados.get("motivo"):
+            raise serializers.ValidationError({"motivo": ["Informe o motivo da avaliação negativa."]})
+        return dados
