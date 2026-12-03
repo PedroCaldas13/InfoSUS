@@ -22,3 +22,15 @@ class Avaliacao(serializers.Serializer):
         if not dados["util"] and not dados.get("motivo"):
             raise serializers.ValidationError({"motivo": ["Informe o motivo da avaliação negativa."]})
         return dados
+
+
+class AlteracaoConversa(serializers.Serializer):
+    """Mudança feita pelo menu da conversa: fixar/desafixar e/ou renomear."""
+    fixada = serializers.BooleanField(required=False)
+    titulo = serializers.CharField(max_length=100, required=False, trim_whitespace=True)
+
+    def validate(self, dados):
+        """Exige ao menos um dos dois campos."""
+        if not dados:
+            raise serializers.ValidationError("Informe fixada ou titulo.")
+        return dados

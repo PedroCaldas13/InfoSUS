@@ -8,13 +8,44 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="js/tema.js"></script>
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-  <header class="topo">
+  <div class="app" id="app" data-lateral="aberta">
+    <aside class="lateral-chat" id="lateral-chat" aria-label="Conversas">
+      <div class="lc-topo">
+        <a class="marca" href="index.html"><img src="img/logo.svg" alt=""><span>InfoSUS</span></a>
+        <div class="lc-topo-acoes">
+          <button class="btn-icone btn-tema" type="button" data-alternar-tema aria-label="Mudar para o tema claro"><span class="tema-sol"><i data-icone="sol"></i></span><span class="tema-lua"><i data-icone="lua"></i></span></button>
+          <button class="btn-icone" type="button" data-alternar-lateral aria-controls="lateral-chat" aria-expanded="true" aria-label="Fechar barra lateral"><i data-icone="barra-lateral"></i></button>
+        </div>
+      </div>
+      <nav class="lc-acoes" aria-label="Atalhos">
+        <a class="lc-item lc-nova" href="chat.html" title="Nova conversa"><i data-icone="conversa-mais"></i><span>Nova conversa</span></a>
+        <button class="lc-item" type="button" id="lc-buscar" aria-controls="lc-busca" aria-expanded="false" title="Buscar"><i data-icone="busca"></i><span>Buscar</span></button>
+        <a class="lc-item" href="conversas.html" title="Conversas"><i data-icone="conversa"></i><span>Conversas</span></a>
+      </nav>
+      <div class="lc-busca oculto" id="lc-busca">
+        <label class="sr" for="lc-campo-busca">Buscar conversas</label>
+        <input class="campo" id="lc-campo-busca" type="search" placeholder="Buscar conversas...">
+      </div>
+      <div class="lc-listas" id="lc-listas" aria-label="Histórico de conversas"></div>
+      <div class="lc-conta" id="lc-conta"></div>
+    </aside>
+    <div class="lc-fundo" data-fechar-lateral></div>
+
+  <div class="app-principal">
+  <header class="topo topo-chat">
+    <button class="btn-icone btn-abrir-lateral" type="button" data-abrir-lateral aria-controls="lateral-chat" aria-expanded="false" aria-label="Abrir conversas"><i data-icone="menu"></i></button>
     <a class="btn-icone" href="index.html" data-voltar="conversas.html" aria-label="Voltar para a página inicial"><i data-icone="voltar"></i></a>
     <a class="marca" href="index.html"><img src="img/logo.svg" alt="">InfoSUS</a>
-    <a class="topo-conta" href="entrar.html" data-conta="conversas.html"><span>Entrar / Cadastrar</span><i data-icone="usuario"></i></a>
+    <h1 class="sr">Conversa com o InfoSUS</h1>
+    <div class="topo-titulo">
+      <button class="titulo-botao" type="button" id="titulo-conversa" title="Dar nome à conversa" aria-label="Nome da conversa: Nova conversa. Clique para renomear"><span id="titulo-texto">Nova conversa</span><i data-icone="lapis"></i></button>
+      <label class="sr" for="titulo-campo">Nome da conversa</label>
+      <input class="campo titulo-campo oculto" id="titulo-campo" maxlength="100" placeholder="Dê um nome para esta conversa" autocomplete="off">
+    </div>
   </header>
 
   <main class="chat">
@@ -23,7 +54,7 @@
       <div class="msg">
         <div class="avatar"><img src="img/assistente.svg" alt=""></div>
         <div class="balao balao-bot">
-          <p>Olá! 👋</p>
+          <p id="saudacao">Olá! 👋</p>
           <p>Pode me fazer uma pergunta sobre o SUS. Estou aqui para ajudar!</p>
         </div>
       </div>
@@ -55,6 +86,8 @@
       <div class="contador" id="contador" aria-live="polite">0/500</div>
     </form>
   </main>
+  </div>
+  </div>
 
   <!-- PT05 — Feedback positivo -->
   <dialog id="modal-obrigado" aria-labelledby="obrigado-titulo">
@@ -97,6 +130,7 @@
   <script src="js/config.js"></script>
   <script src="js/icones.js"></script>
   <script src="js/api.js"></script>
+  <script src="js/lateral.js"></script>
   <script src="js/fonte.js"></script>
   <script src="js/chat.js"></script>
 </body>

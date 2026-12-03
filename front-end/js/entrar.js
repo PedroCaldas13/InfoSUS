@@ -2,6 +2,13 @@
 // Cada página tem só um dos formulários; o código de cada um roda se ele existir.
 
 (() => {
+  // Depois de entrar ou cadastrar, abre direto uma conversa nova com a barra lateral
+  // aberta (as conversas antigas ficam à esquerda), como nos assistentes de chat.
+  function abrirInfoSUS() {
+    try { localStorage.setItem("infosus_lateral_fechada", "0"); } catch { /* sem storage */ }
+    location.href = "chat.html";
+  }
+
   const formLogin = document.getElementById("form-login");
   const formCadastro = document.getElementById("form-cadastro");
 
@@ -67,7 +74,7 @@
     botao.disabled = true;
     try {
       await InfoSUSApi.entrar(valor, senha.value);
-      location.href = "conversas.html";
+      abrirInfoSUS();
     } catch (erro) {
       mensagem(formLogin, erro.status === 401 ? "E-mail ou senha incorretos."
         : mensagemDoServidor(erro, "Não foi possível entrar agora. Tente novamente."), "falha");
@@ -100,7 +107,7 @@
         email: email.value.trim(),
         senha: senha.value,
       });
-      location.href = "conversas.html";
+      abrirInfoSUS();
     } catch (erro) {
       mensagem(formCadastro, erro.status === 409 ? "Já existe uma conta com este e-mail."
         : erro.status === 400 ? mensagemDoServidor(erro, "Confira os dados informados.")

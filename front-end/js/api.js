@@ -156,6 +156,15 @@ const InfoSUSApi = (() => {
     { id: "d3", nome: "Portaria 1.234.pdf", enviado: "2025-09-18", status: "indexado" },
   ];
 
+  function alterarConversaDemo(id, mudancas) {
+    const conversas = guardar.ler("infosus_conversas", []) || [];
+    const c = conversas.find((x) => x.id === id);
+    if (!c) throw Object.assign(new Error("Erro 404"), { status: 404, dados: {} });
+    Object.assign(c, mudancas);
+    guardar.gravar("infosus_conversas", conversas);
+    return { id: c.id, titulo: c.titulo, fixada: !!c.fixada, atualizada: c.atualizada };
+  }
+
   // ---------- API pública ----------
   return {
     demo: DEMO,
@@ -208,6 +217,17 @@ const InfoSUSApi = (() => {
       return { ok: true };
     },
 
+    // Menu da conversa na barra lateral: fixar no topo e renomear.
+    async fixarConversa(id, fixada) {
+      if (!DEMO) return http("PATCH", `/chat/conversas/${encodeURIComponent(id)}`, { fixada });
+      return alterarConversaDemo(id, { fixada });
+    },
+
+    async renomearConversa(id, titulo) {
+      if (!DEMO) return http("PATCH", `/chat/conversas/${encodeURIComponent(id)}`, { titulo });
+      return alterarConversaDemo(id, { titulo: titulo.trim().slice(0, 100) });
+    },
+
     // Apaga de vez todo o histórico do usuário (ou da sessão, se visitante).
     async excluirHistorico() {
       if (!DEMO) return http("DELETE", "/chat/conversas");
@@ -255,6 +275,24 @@ const InfoSUSApi = (() => {
         if (e.status === 401) guardar.apagar("infosus_usuario");
         return e.status === 401 ? null : guardar.ler("infosus_usuario", null);
       }
+    },
+
+    // Configurações: o básico da conta (nome, e-mail, tipo, datas, quantas conversas).
+    async detalhesDaConta() {
+      if (!DEMO) return http("GET", "/contas/conta");
+      const u = guardar.ler("infosus_usuario", null);
+      if (!u) throw Object.assign(new Error("Erro 401"), { status: 401, dados: {} });
+      return { ...u, admin_fixo: false, cadastro: "2026-11-20T10:00:00", ultimo_acesso: new Date().toISOString(),
+        conversas: (guardar.ler("infosus_conversas", []) || []).length };
+    },
+
+    async alterarNome(nome) {
+      let conta;
+      if (!DEMO) conta = await http("PATCH", "/contas/conta", { nome });
+      else conta = { ...(await this.detalhesDaConta()), nome: nome.trim() };
+      const u = guardar.ler("infosus_usuario", null);
+      if (u) guardar.gravar("infosus_usuario", { ...u, nome: conta.nome });
+      return conta;
     },
 
     async recuperarSenha(email) {
@@ -392,6 +430,12 @@ function mensagemDoServidor(erro, padrao) {
 
 // Cabeçalho: mostra "Entrar / Cadastrar" ou o nome do usuário logado
 function prepararCabecalho() {
+  // Tela inicial é para visitantes: quem já está logado vai direto para uma conversa nova.
+  const destinoLogado = document.body.dataset.logadoVai;
+  if (destinoLogado) {
+    InfoSUSApi.sincronizarUsuario().then((u) => { if (u) location.replace(destinoLogado); }).catch(() => {});
+  }
+
   // Logo do InfoSUS: logado, leva para as conversas (a tela inicial é para visitantes).
   const logos = [...document.querySelectorAll("a.marca")];
   const conversas = location.pathname.includes("/admin/") ? "../conversas.html" : "conversas.html";

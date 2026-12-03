@@ -64,3 +64,12 @@ class NovaSenha(serializers.Serializer):
 class PerfilDeAcesso(serializers.Serializer):
     """Corpo do PATCH /api/contas/usuarios/<id>: só aceita true ou false."""
     admin = serializers.BooleanField()
+
+
+class AlteracaoDaConta(serializers.Serializer):
+    """Corpo do PATCH /api/contas/conta (Configurações): por enquanto, só o nome."""
+    nome = serializers.CharField(max_length=150)
+
+    def validate_nome(self, valor):
+        """Mesma regra do cadastro: só letras e separadores comuns de nome."""
+        return validar_nome_pessoa(valor)

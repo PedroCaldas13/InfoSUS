@@ -50,7 +50,15 @@
     try {
       const r = await InfoSUSApi.perguntar(texto, conversaId);
       espera.remove();
-      if (r.conversa_id) conversaId = r.conversa_id;
+      if (r.conversa_id && r.conversa_id !== conversaId) {
+        // conversa nova: o endereço passa a apontar para ela e a barra lateral a destaca
+        conversaId = r.conversa_id;
+        history.replaceState(null, "", `chat.html?conversa=${encodeURIComponent(conversaId)}`);
+        InfoSUSLateral.definirAtual(conversaId);
+        if (nomePendente) { const nome = nomePendente; nomePendente = null; salvarNome(conversaId, nome); }
+        else mostrarTitulo(texto);
+      }
+      if (r.conversa_id) InfoSUSLateral.recarregar();
       if (r.tipo === "limite") mostrarLimite(r.esperar_s);
       else if (r.tipo === "fora_escopo") adicionarForaEscopo(r.motivo);
       else adicionarResposta(r);
@@ -63,6 +71,66 @@
       atualizarCampo();
     }
   }
+
+  // ---------- título da conversa no cabeçalho (clique para dar nome) ----------
+  const botaoTitulo = $("#titulo-conversa");
+  const campoTitulo = $("#titulo-campo");
+  let tituloAtual = "";
+  let nomePendente = null; // nome dado antes da 1ª pergunta: aplicado quando a conversa nascer
+
+  function mostrarTitulo(titulo) {
+    tituloAtual = titulo || "";
+    $("#titulo-texto").textContent = tituloAtual || "Nova conversa";
+    botaoTitulo.setAttribute("aria-label", `Nome da conversa: ${tituloAtual || "Nova conversa"}. Clique para renomear`);
+    document.title = tituloAtual ? `${tituloAtual} · InfoSUS` : "InfoSUS · Pergunta";
+  }
+  document.addEventListener("infosus:conversa-renomeada", (e) => {
+    if (e.detail.id === conversaId) mostrarTitulo(e.detail.titulo);
+  });
+
+  async function salvarNome(id, nome) {
+    try {
+      const r = await InfoSUSApi.renomearConversa(id, nome);
+      mostrarTitulo(r.titulo);
+      InfoSUSLateral.recarregar();
+    } catch (erro) {
+      mostrarTitulo(tituloAtual);
+      console.error(erro);
+    }
+  }
+
+  function editarTitulo() {
+    campoTitulo.value = tituloAtual;
+    botaoTitulo.classList.add("oculto");
+    campoTitulo.classList.remove("oculto");
+    campoTitulo.focus();
+    campoTitulo.select();
+  }
+
+  function terminarEdicao(salvar) {
+    if (campoTitulo.classList.contains("oculto")) return;
+    const novo = campoTitulo.value.trim();
+    campoTitulo.classList.add("oculto");
+    botaoTitulo.classList.remove("oculto");
+    if (!salvar || !novo || novo === tituloAtual) return;
+    if (conversaId) salvarNome(conversaId, novo);
+    else { nomePendente = novo; mostrarTitulo(novo); }
+  }
+
+  botaoTitulo.addEventListener("click", editarTitulo);
+  campoTitulo.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); terminarEdicao(true); botaoTitulo.focus(); }
+    if (e.key === "Escape") { e.preventDefault(); terminarEdicao(false); botaoTitulo.focus(); }
+  });
+  campoTitulo.addEventListener("blur", () => terminarEdicao(true));
+
+  // saudação com o primeiro nome de quem está logado
+  function saudar(usuario) {
+    const nome = ((usuario && usuario.nome) || "").trim().split(/\s+/)[0];
+    $("#saudacao").textContent = nome ? `Olá, ${nome.charAt(0).toUpperCase()}${nome.slice(1)}! 👋` : "Olá! 👋";
+  }
+  saudar(InfoSUSApi.usuario());
+  InfoSUSApi.sincronizarUsuario().then(saudar).catch(() => {});
 
   // ---------- mensagens ----------
   function rolarAteFim(el) {
@@ -252,6 +320,7 @@
       const c = await InfoSUSApi.abrirConversa(id).catch(() => null);
       if (c) {
         conversaId = c.id;
+        mostrarTitulo(c.titulo);
         for (const m of c.mensagens || []) {
           if (m.autor === "usuario") adicionarUsuario(m.texto, m.quando);
           else if (m.tipo === "fora_escopo") adicionarForaEscopo(m.motivo);

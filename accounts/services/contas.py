@@ -2,7 +2,7 @@
 from django.contrib.auth import authenticate, get_user_model, login
 from django.db import IntegrityError, transaction
 
-from accounts.services.administradores import promover_admin_inicial
+from accounts.services.administradores import admin_fixo, promover_admin_inicial
 from chat.models import Conversa
 
 
@@ -13,6 +13,23 @@ class EmailJaCadastrado(Exception):
 def perfil(user) -> dict:
     """Dados do usuário que o front-end recebe."""
     return {"nome": user.first_name or user.username, "email": user.email, "admin": user.is_staff}
+
+
+def detalhes_da_conta(user) -> dict:
+    """O básico da conta para a página de Configurações: perfil, datas e quantas conversas há."""
+    return {
+        **perfil(user),
+        "admin_fixo": admin_fixo(user),
+        "cadastro": user.date_joined,
+        "ultimo_acesso": user.last_login,
+        "conversas": Conversa.objects.filter(usuario=user).count(),
+    }
+
+
+def alterar_nome(user, nome: str) -> None:
+    """Troca o nome mostrado na conta (o e-mail continua sendo o login)."""
+    user.first_name = nome
+    user.save(update_fields=["first_name"])
 
 
 def criar_usuario(email: str, nome: str, senha: str):

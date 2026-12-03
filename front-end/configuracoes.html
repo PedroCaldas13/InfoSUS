@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InfoSUS · Configurações</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="js/tema.js"></script>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <div class="app" id="app" data-lateral="aberta">
+    <aside class="lateral-chat" id="lateral-chat" aria-label="Conversas">
+      <div class="lc-topo">
+        <a class="marca" href="index.html"><img src="img/logo.svg" alt=""><span>InfoSUS</span></a>
+        <div class="lc-topo-acoes">
+          <button class="btn-icone btn-tema" type="button" data-alternar-tema aria-label="Mudar para o tema claro"><span class="tema-sol"><i data-icone="sol"></i></span><span class="tema-lua"><i data-icone="lua"></i></span></button>
+          <button class="btn-icone" type="button" data-alternar-lateral aria-controls="lateral-chat" aria-expanded="true" aria-label="Fechar barra lateral"><i data-icone="barra-lateral"></i></button>
+        </div>
+      </div>
+      <nav class="lc-acoes" aria-label="Atalhos">
+        <a class="lc-item lc-nova" href="chat.html" title="Nova conversa"><i data-icone="conversa-mais"></i><span>Nova conversa</span></a>
+        <button class="lc-item" type="button" id="lc-buscar" aria-controls="lc-busca" aria-expanded="false" title="Buscar"><i data-icone="busca"></i><span>Buscar</span></button>
+        <a class="lc-item" href="conversas.html" title="Conversas"><i data-icone="conversa"></i><span>Conversas</span></a>
+      </nav>
+      <div class="lc-busca oculto" id="lc-busca">
+        <label class="sr" for="lc-campo-busca">Buscar conversas</label>
+        <input class="campo" id="lc-campo-busca" type="search" placeholder="Buscar conversas...">
+      </div>
+      <div class="lc-listas" id="lc-listas" aria-label="Histórico de conversas"></div>
+      <div class="lc-conta" id="lc-conta"></div>
+    </aside>
+    <div class="lc-fundo" data-fechar-lateral></div>
+
+    <div class="app-principal">
+      <main class="pagina-config">
+        <div class="cabeca">
+          <button class="btn-icone btn-abrir-lateral" type="button" data-abrir-lateral aria-controls="lateral-chat" aria-expanded="false" aria-label="Abrir conversas"><i data-icone="menu"></i></button>
+          <h1>Configurações</h1>
+        </div>
+
+        <!-- Visitante: não há conta para mostrar -->
+        <section class="config-secao oculto" id="config-visitante">
+          <h2>Você está como visitante</h2>
+          <p>Entre na sua conta para ver e alterar suas informações. Suas conversas de agora vão junto.</p>
+          <a class="btn btn-primario" href="entrar.html">Entrar ou cadastrar</a>
+        </section>
+
+        <div id="config-conta" class="oculto">
+          <section class="config-secao" aria-labelledby="titulo-conta">
+            <h2 id="titulo-conta">Conta</h2>
+            <p>Suas informações no InfoSUS. Não pedimos CPF nem outros documentos.</p>
+            <div class="config-identidade">
+              <span class="lc-avatar" id="config-avatar" aria-hidden="true"></span>
+              <div><strong id="config-nome-exibido"></strong><small id="config-email-exibido"></small></div>
+            </div>
+            <dl class="config-linhas">
+              <div class="config-linha">
+                <dt><label for="config-nome">Nome</label></dt>
+                <dd>
+                  <form class="config-nome" id="form-nome" novalidate>
+                    <input class="campo" id="config-nome" name="nome" maxlength="150" autocomplete="name" required>
+                    <button class="btn btn-contorno-teal" type="submit" disabled>Salvar</button>
+                  </form>
+                  <span class="erro" id="erro-nome" role="alert"></span>
+                </dd>
+              </div>
+              <div class="config-linha"><dt>E-mail</dt><dd id="config-email"></dd></div>
+              <div class="config-linha"><dt>Tipo de conta</dt><dd id="config-tipo"></dd></div>
+              <div class="config-linha"><dt>Conta criada em</dt><dd id="config-cadastro"></dd></div>
+              <div class="config-linha"><dt>Último acesso</dt><dd id="config-acesso"></dd></div>
+            </dl>
+          </section>
+
+          <section class="config-secao oculto" id="config-admin" aria-labelledby="titulo-admin">
+            <h2 id="titulo-admin">Administração</h2>
+            <p>Você é administrador: pode enviar documentos para a base, ver os indicadores e gerenciar quem também é administrador.</p>
+            <div class="config-acao">
+              <div><strong>Painel administrativo</strong><small>Indicadores, documentos e usuários.</small></div>
+              <a class="btn btn-contorno-teal" href="admin/dashboard.html"><i data-icone="painel"></i>Abrir painel</a>
+            </div>
+          </section>
+
+          <section class="config-secao" aria-labelledby="titulo-privacidade">
+            <h2 id="titulo-privacidade">Privacidade e dados</h2>
+            <p>Por privacidade, conversas sem atividade há mais de 90 dias são apagadas automaticamente.</p>
+            <div class="config-acao">
+              <div><strong>Conversas salvas</strong><small id="config-conversas"></small></div>
+              <a class="btn btn-contorno" href="conversas.html">Gerenciar conversas</a>
+            </div>
+          </section>
+
+          <section class="config-secao" aria-labelledby="titulo-seguranca">
+            <h2 id="titulo-seguranca">Segurança</h2>
+            <p>Proteja o acesso à sua conta.</p>
+            <div class="config-acao">
+              <div><strong>Senha</strong><small>Enviamos um link para o seu e-mail para criar uma senha nova.</small></div>
+              <a class="btn btn-contorno" href="recuperar.html"><i data-icone="chave"></i>Alterar senha</a>
+            </div>
+            <div class="config-acao">
+              <div><strong>Sair da conta</strong><small>Encerra a sessão neste navegador.</small></div>
+              <button class="btn btn-perigo" type="button" id="config-sair"><i data-icone="sair"></i>Sair</button>
+            </div>
+          </section>
+        </div>
+        <p class="vazio" id="config-carregando">Carregando...</p>
+
+        <section class="config-secao" aria-labelledby="titulo-aparencia">
+          <h2 id="titulo-aparencia">Aparência</h2>
+          <p>Escolha o tema do InfoSUS. A escolha fica guardada neste navegador.</p>
+          <div class="opcoes-tema" role="group" aria-label="Tema">
+            <button type="button" data-tema-opcao="escuro" aria-pressed="true"><i data-icone="lua"></i>Escuro</button>
+            <button type="button" data-tema-opcao="claro" aria-pressed="false"><i data-icone="sol"></i>Claro</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/icones.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/lateral.js"></script>
+  <script src="js/configuracoes.js"></script>
+</body>
+</html>

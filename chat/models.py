@@ -9,6 +9,7 @@ class Conversa(models.Model):
     usuario = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.CASCADE)
     sessao = models.CharField(max_length=64, blank=True)
     titulo = models.CharField(max_length=100)
+    fixada = models.BooleanField(default=False)  # aparece no topo da barra lateral
     atualizada = models.DateTimeField(auto_now=True)
 
 class Interacao(models.Model):
