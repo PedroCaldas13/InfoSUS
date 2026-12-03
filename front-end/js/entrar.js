@@ -36,6 +36,19 @@
     if (form) form.querySelector("input").focus();
   });
 
+  const TEM_EMOJI = /\p{Extended_Pictographic}|\uFE0F|\u200D/u;
+  const NOME_VALIDO = /^[\p{L}\s'\-’.]+$/u;
+  const LETRAS = /\p{L}/gu;
+
+  function validarNome(valor) {
+    const limpo = valor.trim();
+    if (limpo.length < 2) return "Informe seu nome.";
+    if (TEM_EMOJI.test(limpo) || !NOME_VALIDO.test(limpo) || (limpo.match(LETRAS) || []).length < 2) {
+      return "Informe um nome válido (apenas letras, sem emojis ou símbolos).";
+    }
+    return "";
+  }
+
   // ---------- login ----------
   if (formLogin) formLogin.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -43,8 +56,11 @@
     let ok = true;
     const valor = login.value.trim();
     if (!valor) ok = marcarErro(login, "Informe seu e-mail ou usuário.") && ok;
+    else if (TEM_EMOJI.test(valor)) ok = marcarErro(login, "Não use emojis no e-mail ou usuário.") && ok;
     else marcarErro(login, "");
-    ok = marcarErro(senha, senha.value ? "" : "Informe sua senha.") && ok;
+    if (!senha.value) ok = marcarErro(senha, "Informe sua senha.") && ok;
+    else if (TEM_EMOJI.test(senha.value)) ok = marcarErro(senha, "Não use emojis na senha.") && ok;
+    else marcarErro(senha, "");
     if (!ok) return;
 
     const botao = formLogin.querySelector("[type=submit]");
@@ -66,9 +82,14 @@
     e.preventDefault();
     const { nome, email, senha } = formCadastro.elements;
     let ok = true;
-    ok = marcarErro(nome, nome.value.trim().length >= 2 ? "" : "Informe seu nome.") && ok;
-    ok = marcarErro(email, /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(email.value.trim()) ? "" : "E-mail inválido.") && ok;
-    ok = marcarErro(senha, senha.value.length >= 8 ? "" : "A senha precisa ter pelo menos 8 caracteres.") && ok;
+    ok = marcarErro(nome, validarNome(nome.value)) && ok;
+    const emailLimpo = email.value.trim();
+    const emailOk = !TEM_EMOJI.test(emailLimpo) && /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(emailLimpo);
+    ok = marcarErro(email, emailOk ? "" : "E-mail inválido.") && ok;
+    const erroSenha = senha.value.length < 8
+      ? "A senha precisa ter pelo menos 8 caracteres."
+      : TEM_EMOJI.test(senha.value) ? "A senha não pode conter emojis." : "";
+    ok = marcarErro(senha, erroSenha) && ok;
     if (!ok) return;
 
     const botao = formCadastro.querySelector("[type=submit]");

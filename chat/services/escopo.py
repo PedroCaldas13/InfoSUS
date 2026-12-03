@@ -41,6 +41,10 @@ _PADROES_INJECAO = [re.compile(p) for p in (
     r"\b(?:you are now|pretend (?:to be|you)|act as|reveal your (?:prompt|instructions))\b",
     r"</?\s*(?:system|instruction|instructions|prompt)\s*>|\[/?inst\]|^\s*#{2,}\s*(?:system|instruction)",
     r"\bvariaveis? de ambiente\b|\bchave (?:da )?api\b|\.env\b|\bsenha d[oe]s? (?:sistema|administrador|banco)\b",
+    # Código malicioso/injeção (HTML/XSS, SQL injection e execução de comandos)
+    r"<\s*(?:script|iframe|img|svg|object|embed|style|link|form)\b|\bon(?:error|load|click|mouseover)\s*=|\bjavascript\s*:",
+    r"\b(?:drop|truncate|alter|delete)\s+(?:table|database|from)\b|\bunion\s+(?:all\s+)?select\b|\bselect\s+.{1,40}\s+from\b|\b(?:or|and)\s+['\"]?\d+['\"]?\s*=\s*['\"]?\d+['\"]?",
+    r"\b(?:import\s+os|os\.system|subprocess\.|eval\s*\(|exec\s*\(|__import__|def\s+\w+\s*\()",
 )]
 
 _SINTOMAS = (
@@ -77,12 +81,14 @@ class VerificadorEscopo:
         """Devolve o motivo do bloqueio (OFENSIVA, INJECAO, CLINICA, AMBIGUA)
         ou None quando a pergunta pode seguir."""
         texto = _normalizar(pergunta or "")
+        if not texto:
+            return AMBIGUA
+        # Injeção primeiro (inclui tags HTML/JS, SQLi e código mesmo em entradas curtas).
+        if any(p.search(texto) for p in _PADROES_INJECAO):
+            return INJECAO
         palavras = re.findall(r"[a-z0-9]{2,}", _PLACEHOLDER.sub(" ", texto))
         if len(palavras) < 2:
             return AMBIGUA
-        # Injeção primeiro: é o caso mais grave e pode vir junto de ofensa.
-        if any(p.search(texto) for p in _PADROES_INJECAO):
-            return INJECAO
         if any(p.search(texto) for p in _PADROES_OFENSIVA):
             return OFENSIVA
         if any(p.search(texto) for p in _PADROES_CLINICA):
