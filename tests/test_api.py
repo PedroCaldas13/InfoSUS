@@ -693,9 +693,12 @@ def admin(client):
 
 
 @pytest.fixture
-def ingestao_falsa(monkeypatch):
-    """Troca Docling, spaCy, tokenizer e banco vetorial por dublês; guarda o que foi indexado."""
+def ingestao_falsa(monkeypatch, tmp_path):
+    """Troca Docling, spaCy, tokenizer e banco vetorial por dublês; guarda o que foi indexado.
+    Os originais vão para uma pasta temporária do teste, nunca para dados/enviados."""
+    from django.conf import settings as configuracao
     from knowledge.services import documentos as servico, ingestao, leitor, separador
+    monkeypatch.setattr(configuracao, "INFOSUS_PASTA_ENVIADOS", tmp_path / "enviados", raising=False)
     indexados = []
     monkeypatch.setattr(servico, "recursos_ingestao", lambda: ("ofuscador", "conversor", "tokenizer", "gerador"))
     monkeypatch.setitem(leitor.PREPARADORES, ".pdf", lambda original, raiz, doc_id: original)
@@ -740,6 +743,53 @@ def test_upload_que_falha_na_indexacao_devolve_503_e_marca_erro(client, admin, i
     r = enviar_documento(client)
     assert r.status_code == 503 and r.json() == {"erro": "Falha ao indexar documento."}
     assert Documento.objects.get().status == "erro"
+
+
+def test_upload_guarda_o_original_com_o_hash_e_os_dados_da_fonte(client, admin, ingestao_falsa):
+    import hashlib
+    from django.conf import settings as configuracao
+    r = enviar_documento(client)
+    assert r.status_code == 201
+    doc = Documento.objects.get()
+    esperado = hashlib.sha256(b"%PDF-1.4 conteudo").hexdigest()
+    assert doc.sha256 == esperado and doc.tamanho == len(b"%PDF-1.4 conteudo")
+    assert doc.url == "https://www.gov.br/saude/p.pdf" and str(doc.data_documento) == "2024-03-05"
+    original = configuracao.INFOSUS_PASTA_ENVIADOS / f"{esperado}.pdf"
+    assert doc.arquivo == original.name and original.read_bytes() == b"%PDF-1.4 conteudo"
+    assert oct(original.stat().st_mode & 0o777) == "0o600"
+    assert [p.name for p in original.parent.iterdir()] == [original.name]  # sem temporário sobrando
+
+
+def test_mesmo_arquivo_de_novo_e_recusado_com_409(client, admin, ingestao_falsa):
+    from django.core.files.uploadedfile import SimpleUploadedFile
+    assert enviar_documento(client).status_code == 201
+    r = enviar_documento(client, arquivo=SimpleUploadedFile("outro-nome.pdf", b"%PDF-1.4 conteudo"))
+    assert r.status_code == 409 and "portaria.pdf" in r.json()["erro"]
+    assert Documento.objects.count() == 1 and len(ingestao_falsa) == 1
+    outro = SimpleUploadedFile("portaria-v2.pdf", b"%PDF-1.4 conteudo novo")
+    assert enviar_documento(client, arquivo=outro).status_code == 201
+
+
+def test_falha_na_indexacao_apaga_o_original_e_permite_reenviar(client, admin, ingestao_falsa, monkeypatch):
+    from django.conf import settings as configuracao
+    from knowledge.services import ingestao
+    indexar = ingestao.indexar_documento
+
+    def falha(manifesto, trechos, gerador=None):
+        raise OSError("banco fora")
+
+    monkeypatch.setattr(ingestao, "indexar_documento", falha)
+    assert enviar_documento(client).status_code == 503
+    assert list(configuracao.INFOSUS_PASTA_ENVIADOS.iterdir()) == []
+    monkeypatch.setattr(ingestao, "indexar_documento", indexar)
+    assert enviar_documento(client).status_code == 201  # o registro com erro não bloqueia o reenvio
+
+
+def test_pasta_de_originais_fica_fora_do_git_e_do_site(client):
+    from pathlib import Path
+    raiz = Path(__file__).resolve().parents[1]
+    assert "dados/enviados/" in (raiz / ".gitignore").read_text(encoding="utf-8")
+    assert client.get("/dados/enviados/qualquer.pdf").status_code == 404
 
 
 def test_upload_exige_administrador(client, ingestao_falsa):

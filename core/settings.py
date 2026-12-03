@@ -41,3 +41,7 @@ if os.getenv("INFOSUS_EMAIL_HOST"):
     EMAIL_USE_TLS = True
 else:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
+# Originais dos documentos enviados pelo painel (PDF/HTML como chegaram, ainda com dados
+# pessoais): ficam só no servidor, fora do Git e fora do que o site serve.
+INFOSUS_PASTA_ENVIADOS = Path(os.getenv("INFOSUS_PASTA_ENVIADOS") or BASE_DIR / "dados" / "enviados")

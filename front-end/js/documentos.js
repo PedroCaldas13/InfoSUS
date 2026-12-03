@@ -35,7 +35,10 @@
       await InfoSUSApi.enviarDocumento(arquivo, url, data.split("-").reverse().join("/"));
       await desenhar();
     } catch (e) {
-      erro.textContent = "Não foi possível enviar o documento. Tente novamente.";
+      // 409 (arquivo repetido) e 400 trazem o motivo do servidor; o resto, mensagem genérica
+      erro.textContent = [400, 409].includes(e.status)
+        ? mensagemDoServidor(e, "Não foi possível enviar o documento.")
+        : "Não foi possível enviar o documento. Tente novamente.";
       console.error(e);
     }
   }

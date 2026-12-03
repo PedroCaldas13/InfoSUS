@@ -89,6 +89,10 @@ Sem o `migrate`, cadastro e login falham com "Não foi possível cadastrar agora
 e-mails, a conta vira administradora. A partir daí, em **Painel > Usuários** (`/admin/usuarios.html`), um
 administrador promove ou remove o acesso das outras contas. Em **Painel > Documentos** (`/admin/documentos.html`)
 envia PDFs e HTMLs oficiais, que passam por OCR, anonimização (Presidio) e indexação na base vetorial.
+O original de cada envio fica guardado em `dados/enviados/<sha256>.pdf|html` (fora do Git; outra pasta com
+`INFOSUS_PASTA_ENVIADOS` no `.env`), com URL, data e hash registrados. O mesmo arquivo enviado de novo é recusado
+(409), e um envio que falha na indexação não deixa o original guardado. Como o original ainda tem dados pessoais,
+a pasta fica só no servidor, com acesso apenas do dono, e nunca é servida pelo site.
 
 O histórico de conversas respeita retenção automática configurável (`INFOSUS_RETENCAO_DIAS=90`) e exclusão
 sob demanda pelo usuário (botão **Excluir conversa** em `conversas.html` / `DELETE /api/chat/conversas`).
