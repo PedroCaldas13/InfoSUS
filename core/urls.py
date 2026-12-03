@@ -10,8 +10,15 @@ from knowledge.views import documento, documentos
 
 @ensure_csrf_cookie
 def pagina(request, arquivo="index.html"):
-    """Serve uma página, CSS, JS ou imagem do front-end e garante o cookie de CSRF."""
-    return serve(request, arquivo, document_root=settings.BASE_DIR / "front-end")
+    """Serve uma página, CSS, JS ou imagem do front-end e garante o cookie de CSRF.
+
+    Cache-Control: no-cache faz o navegador conferir com o servidor a cada visita (304 se nada
+    mudou). Sem isso ele guardava o JS por conta própria e, depois de uma atualização, rodava o
+    script velho contra a API nova.
+    """
+    resposta = serve(request, arquivo, document_root=settings.BASE_DIR / "front-end")
+    resposta["Cache-Control"] = "no-cache"
+    return resposta
 
 def protegida(view):
     """Envolve a view com a verificação de CSRF."""

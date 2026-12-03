@@ -1209,3 +1209,13 @@ def test_f27_renomear_titulo_e_so_admin(client, admin, ingestao_falsa, monkeypat
     assert client.patch(f"/api/documentos/{doc.pk}", {"titulo": "x"}, content_type="application/json").status_code == 400
     outro = Client()
     assert outro.delete(f"/api/documentos/{doc.pk}").status_code in (401, 403)
+
+
+def test_paginas_e_scripts_sao_revalidados_a_cada_visita(client):
+    """Sem Cache-Control o navegador guarda JS/CSS por conta própria (heurística) e, depois de uma
+    atualização, roda o script velho contra a API nova (visto no painel de documentos). Com
+    no-cache ele sempre confere com o servidor; se nada mudou, recebe 304 e usa a cópia guardada."""
+    for caminho in ("/admin/documentos.html", "/js/documentos.js", "/css/estilo.css"):
+        r = client.get(caminho)
+        assert r.status_code == 200, caminho
+        assert "no-cache" in r["Cache-Control"], caminho
