@@ -69,6 +69,7 @@ _RECUSAS = ("nao encontrei", "nao possuo informac", "nao tenho informac", "nao h
 # ---------------------------------------------------------------- métricas
 
 def normalizar(texto: str) -> str:
+    """Texto em minúsculas, sem acentos e com espaços simples."""
     sem_acento = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode()
     return re.sub(r"\s+", " ", sem_acento).lower().strip()
 
@@ -82,11 +83,13 @@ def busca_encontrou(trechos: list[str], evidencias: list[str]) -> bool | None:
 
 
 def recusou(resposta: str) -> bool:
+    """True se a resposta contém uma das frases de recusa."""
     texto = normalizar(resposta)
     return any(marca in texto for marca in _RECUSAS)
 
 
 def cita_fonte(resposta: str) -> bool:
+    """True se a resposta tem uma referência no formato [n]."""
     return bool(_REFERENCIA.search(resposta))
 
 
@@ -113,14 +116,17 @@ def percentil(valores: list[float], fracao: float) -> float:
 
 
 def p95(valores: list[float]) -> float:
+    """Percentil 95 dos valores."""
     return percentil(valores, 0.95)
 
 
 def p90(valores: list[float]) -> float:
+    """Percentil de referência do RNF001 (p90) dos valores."""
     return percentil(valores, RNF001_PERCENTIL)
 
 
 def nome_arquivo(modelo: str, k: int) -> str:
+    """Nome do arquivo de resultados de um modelo e de um k (caracteres inválidos viram _)."""
     return f"{re.sub(r'[^A-Za-z0-9._-]', '_', modelo)}_k{k}.json"
 
 
@@ -134,6 +140,7 @@ def resumir(dados: dict) -> dict:
     tempo_gerar = sum(i["gerar_s"] for i in com_llm)
 
     def taxa(lista, condicao):
+        """Proporção dos itens da lista que cumprem a condição (0 se a lista for vazia)."""
         return sum(1 for i in lista if condicao(i)) / len(lista) if lista else 0.0
 
     com_evidencia = [i for i in dentro if i["busca_ok"]]
@@ -167,10 +174,12 @@ def resumir(dados: dict) -> dict:
 # ------------------------------------------------------------------ ollama
 
 def ollama(*argumentos: str) -> subprocess.CompletedProcess:
+    """Executa o comando ollama com os argumentos dados."""
     return subprocess.run(["ollama", *argumentos], text=True)
 
 
 def modelos_instalados() -> str:
+    """Saída do comando ollama list."""
     resultado = subprocess.run(["ollama", "list"], text=True, capture_output=True)
     return resultado.stdout
 
@@ -181,13 +190,18 @@ class RecuperadorEmCache:
     """Devolve a busca já feita para a pergunta (anonimizada)."""
 
     def __init__(self, resultados: dict[str, list]):
+        """Recebe o resultado da busca de cada pergunta, já calculado."""
         self.resultados = resultados
 
     def buscar(self, pergunta: str):
+        """Devolve o resultado guardado da pergunta, sem consultar o banco."""
         return self.resultados[pergunta]
 
 
 def info_maquina() -> dict:
+    """Dados da máquina (sistema, arquitetura e, quando disponíveis, CPU e memória) para registrar a
+    medição.
+    """
     info = {"sistema": f"{platform.system()} {platform.release()}", "arquitetura": platform.machine()}
     if platform.system() == "Darwin":
         for chave, sysctl in (("cpu", "machdep.cpu.brand_string"), ("memoria_bytes", "hw.memsize")):
@@ -199,11 +213,15 @@ def info_maquina() -> dict:
 
 
 def commit_atual() -> str:
+    """Hash curto do commit atual do repositório."""
     saida = subprocess.run(["git", "-C", str(RAIZ), "rev-parse", "--short", "HEAD"], text=True, capture_output=True)
     return saida.stdout.strip()
 
 
 def rodar(args) -> Path:
+    """Executa a rodada: para cada modelo e k, roda o gabarito e salva respostas e tempos em
+    medicoes/avaliacao/<data>/.
+    """
     from dotenv import load_dotenv
 
     load_dotenv(RAIZ / ".env")
@@ -377,10 +395,12 @@ def comparar_busca(args) -> None:
 # -------------------------------------------------------------- relatórios
 
 def carregar_configuracoes(pasta: Path) -> list[dict]:
+    """Lê os resultados <modelo>_k<k>.json de uma pasta de rodada."""
     return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(pasta.glob("*_k*.json"))]
 
 
 def escrever_relatorios(pasta: Path, perguntas: list[dict]) -> None:
+    """Gera resumo.md e notas.csv de uma rodada, preservando as notas humanas já preenchidas."""
     gabarito = {p["id"]: p for p in perguntas}
     configuracoes = carregar_configuracoes(pasta)
 
@@ -511,6 +531,9 @@ def consolidar(pasta: Path) -> None:
 
 
 def main():
+    """Lê os argumentos e executa a rodada, a retomada, o relatório, a consolidação ou a comparação
+    de busca.
+    """
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--modelos", nargs="+", default=MODELOS_PADRAO)
     parser.add_argument("--ks", nargs="+", type=int, default=KS_PADRAO)

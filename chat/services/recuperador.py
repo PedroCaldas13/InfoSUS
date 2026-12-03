@@ -126,6 +126,7 @@ def ler_distancia_maxima() -> float | None:
 
 
 class Recuperador:
+    """Busca no banco vetorial os trechos mais próximos da pergunta (busca híbrida: vetorial e textual)."""
     def __init__(
         self,
         gerador: EmbeddingDePergunta,
@@ -135,6 +136,10 @@ class Recuperador:
         hibrida: bool = True,
         peso_textual: float | None = None,
     ):
+        """gerador: embeddings da pergunta. conexao: banco vetorial. k: quantidade de trechos.
+        distancia_maxima: descarta trechos mais distantes. hibrida: combina busca vetorial e
+        textual. peso_textual: peso da busca textual.
+        """
         self.gerador = gerador
         self.hibrida = hibrida
         self.peso_textual = ler_peso_textual() if peso_textual is None else peso_textual
@@ -146,6 +151,9 @@ class Recuperador:
         self.ultimo_tempo_s = 0.0
 
     def buscar(self, pergunta: str) -> list[Trecho]:
+        """Devolve até k trechos (texto, título, URL e distância) mais relevantes para a pergunta e
+        guarda o tempo em ultimo_tempo_s.
+        """
         inicio = perf_counter()
         valores = self.gerador.gerar_pergunta(pergunta)
         parametros = {

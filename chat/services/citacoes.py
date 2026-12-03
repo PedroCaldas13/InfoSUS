@@ -33,6 +33,9 @@ def validar_citacoes(resposta: str, quantidade_trechos: int) -> tuple[str, int]:
     removidas = 0
 
     def corrigir(grupo: re.Match) -> str:
+        """Corrige um grupo entre colchetes: mantém só números de trechos que existem e devolve
+        vazio se nenhum for válido.
+        """
         nonlocal removidas
         conteudo = grupo.group(1)
         if not re.search(r"\d|\bart", conteudo, re.IGNORECASE):
@@ -65,5 +68,6 @@ def numeros_citados(resposta: str) -> set[int]:
 def e_recusa(resposta: str) -> bool:
     """True se o modelo respondeu com a frase padrão de "sem informação"."""
     def limpar(t: str) -> str:
+        """Deixa só palavras em minúsculas, para comparar textos sem pontuação."""
         return re.sub(r"\W+", " ", t.lower()).strip()
     return limpar(RESPOSTA_SEM_INFORMACAO)[:30] in limpar(resposta)

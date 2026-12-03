@@ -92,6 +92,7 @@ def popular_base(
 
 
 def main() -> None:
+    """Lê os argumentos (--so-migracoes), aplica as migrações SQL e popula a base vetorial."""
     load_dotenv(RAIZ / ".env")
     parser = argparse.ArgumentParser(description="Aplica migrações SQL e popula a base vetorial do InfoSUS.")
     parser.add_argument("--so-migracoes", action="store_true", help="Aplica apenas os scripts SQL pendentes em BDvetorial/.")

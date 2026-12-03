@@ -15,6 +15,7 @@ LIMITE_RECUPERACAO, JANELA_RECUPERACAO_S = 3, 15 * 60
 
 @api_view(["POST"])
 def cadastrar(request):
+    """Cria a conta e já inicia a sessão (201). E-mail repetido devolve 409."""
     entrada = Cadastro(data=request.data)
     entrada.is_valid(raise_exception=True)
     dados = entrada.validated_data
@@ -28,6 +29,7 @@ def cadastrar(request):
 
 @api_view(["POST"])
 def entrar(request):
+    """Autentica por e-mail ou usuário e senha. Credenciais erradas devolvem 401."""
     entrada = Login(data=request.data)
     entrada.is_valid(raise_exception=True)
     user = contas.autenticar(request, entrada.validated_data["login"], entrada.validated_data["senha"])
@@ -39,6 +41,7 @@ def entrar(request):
 
 @api_view(["POST"])
 def sair(request):
+    """Encerra a sessão do usuário."""
     logout(request)
     return Response({"ok": True})
 
@@ -70,6 +73,7 @@ def recuperar(request):
 
 @api_view(["POST"])
 def redefinir(request):
+    """Troca a senha a partir do link de recuperação. Link inválido ou expirado devolve 400."""
     entrada = NovaSenha(data=request.data)
     entrada.is_valid(raise_exception=True)
     dados = entrada.validated_data

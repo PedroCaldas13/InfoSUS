@@ -22,6 +22,7 @@ TOPICOS: list[tuple[str, re.Pattern]] = [(nome, re.compile(padrao)) for nome, pa
 
 
 def sem_acentos(texto: str) -> str:
+    """Texto em minúsculas e sem acentos."""
     base = unicodedata.normalize("NFD", texto.lower())
     return "".join(c for c in base if unicodedata.category(c) != "Mn")
 
@@ -37,11 +38,13 @@ def chave(pergunta: str) -> str:
 
 
 def limpar_para_exibir(pergunta: str) -> str:
+    """Tira horários (14h30, 14:30) e espaços repetidos da pergunta, para exibi-la."""
     texto = re.sub(r"\s*\b\d{1,2}[:h]\d{2}\b", "", pergunta.strip())
     return re.sub(r"\s+", " ", texto).strip()
 
 
 def classificar(pergunta: str) -> str:
+    """Devolve o tópico do SUS da pergunta (o primeiro padrão que casar) ou o tópico de outros assuntos."""
     texto = sem_acentos(pergunta)
     for nome, padrao in TOPICOS:
         if padrao.search(texto):

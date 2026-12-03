@@ -13,6 +13,7 @@ logger = logging.getLogger(__name__)
 
 
 class ClienteLLM:
+    """Cliente do Ollama: envia as mensagens ao modelo local e devolve o texto da resposta."""
     def __init__(
         self,
         modelo: str,
@@ -20,6 +21,9 @@ class ClienteLLM:
         timeout: float = 120,
         max_tokens: int = 300,
     ):
+        """modelo: nome no Ollama. url_base: endereço do Ollama (padrão: INFOSUS_LLM_URL). timeout:
+        segundos de espera. max_tokens: teto de tokens da resposta.
+        """
         self.modelo = modelo
         # Teto de tokens da resposta: cada token custa tempo (RNF001).
         self.max_tokens = max_tokens
@@ -28,6 +32,9 @@ class ClienteLLM:
         self.ultima_medicao: dict[str, float] = {}
 
     def gerar_resposta(self, mensagens: list[dict[str, str]]) -> str:
+        """Envia o prompt ao Ollama e devolve a resposta, guardando os tempos em ultima_medicao.
+        Falha de rede, erro HTTP ou resposta vazia levantam FalhaDoLLM.
+        """
         dados = {
             "model": self.modelo,
             "messages": mensagens,
@@ -61,6 +68,7 @@ class ClienteLLM:
             raise FalhaDoLLM(f"Falha ao consultar o Ollama em {self.url_base}.") from erro
 
         def segundos(chave: str) -> float:
+            """Converte uma duração do Ollama, em nanossegundos, para segundos."""
             return resultado.get(chave, 0) / 1_000_000_000
 
         tokens_gerados = resultado.get("eval_count", 0)

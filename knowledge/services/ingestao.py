@@ -43,6 +43,9 @@ def _limpar_transacao_externa(sql: str) -> str:
 
 
 def _bloco_transacional(conn):
+    """Devolve o bloco de transação da conexão ou a própria conexão, se ela não tiver transaction
+    (dublês de teste).
+    """
     return conn.transaction() if hasattr(conn, "transaction") else conn
 
 
@@ -81,6 +84,7 @@ def aplicar_migracoes_vetoriais(conn, pasta_sql: Path | None = None) -> list[str
 
 
 def _gravar_documento_e_trechos(conn, documento_id: UUID, manifesto: dict, data_documento, registros: list[tuple]) -> None:
+    """Grava ou atualiza o documento e refaz os seus trechos, tudo numa única transação."""
     with _bloco_transacional(conn):
         conn.execute(
             """

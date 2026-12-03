@@ -27,6 +27,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 
 
 def distancias(recuperador, perguntas: list[dict]) -> list[tuple[float, dict]]:
+    """Distância do trecho mais próximo de cada pergunta (infinito se nada voltou), em ordem crescente."""
     resultado = []
     for pergunta in perguntas:
         linhas = recuperador.buscar(pergunta["pergunta"])
@@ -41,6 +42,9 @@ def tabela_de_limiares(dentro: list[float], fora: list[float]) -> list[tuple[flo
 
 
 def main():
+    """Lê o gabarito, calcula as distâncias das perguntas dentro e fora do escopo e imprime a tabela
+    de limiares.
+    """
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--gabarito", default=str(RAIZ / "avaliacao" / "gabarito.json"))
     args = parser.parse_args()

@@ -13,6 +13,9 @@ ROTULOS_MOTIVO = {"nao_respondeu": "Não respondeu à minha pergunta", "incorret
 @api_view(["GET"])
 @permission_classes([IsAdminUser])
 def indicadores(request):
+    """Indicadores do painel no período (?dias=1 a 365): total e variação, avaliações, perguntas
+    frequentes por tópico, motivos e comentários. Só administradores.
+    """
     try:
         dias = int(request.query_params.get("dias", 7))
         if not 1 <= dias <= 365:

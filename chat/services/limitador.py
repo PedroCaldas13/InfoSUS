@@ -23,6 +23,7 @@ BLOQUEIO_PADRAO_S = 15
 
 
 def _ler_inteiro(nome: str, padrao: int) -> int:
+    """Lê um inteiro da variável de ambiente; usa o padrão se ela estiver vazia."""
     valor = os.environ.get(nome, "").strip()
     return int(valor) if valor else padrao
 
@@ -49,8 +50,14 @@ def chaves_cliente(request, prefixo: str) -> list[str]:
 
 
 class LimitadorDeRequisicoes:
+    """Limita as mensagens por chave (conta, sessão ou IP): passado o limite na janela, bloqueia por
+    alguns segundos (RNF004).
+    """
     def __init__(self, cache, limite: int | None = None, janela_s: int | None = None,
                  bloqueio_s: int | None = None, relogio=time.time):
+        """Sem argumentos, lê os limites das variáveis INFOSUS_LIMITE_*. O cache e o relógio podem
+        ser trocados nos testes.
+        """
         self.cache = cache
         self.limite = limite if limite is not None else _ler_inteiro("INFOSUS_LIMITE_MENSAGENS", LIMITE_PADRAO)
         self.janela_s = janela_s if janela_s is not None else _ler_inteiro("INFOSUS_LIMITE_JANELA_S", JANELA_PADRAO_S)

@@ -82,7 +82,13 @@ def _eh_termo_do_sus(trecho: str) -> bool:
 
 
 class FiltroAnonimizacao:
+    """Filtro LGPD: troca dados pessoais do texto por marcadores (RF009, RN02). Se falhar, levanta
+    FalhaDoFiltro.
+    """
     def __init__(self, analisador, anonimizador, entidades=None):
+        """Recebe o analisador e o anonimizador do Presidio e as entidades a procurar (padrão:
+        ENTIDADES_PERGUNTA).
+        """
         self.analisador = analisador
         self.anonimizador = anonimizador
         self.entidades = entidades or ENTIDADES_PERGUNTA

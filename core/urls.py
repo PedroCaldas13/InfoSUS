@@ -9,11 +9,14 @@ from knowledge.views import documentos
 
 @ensure_csrf_cookie
 def pagina(request, arquivo="index.html"):
+    """Serve uma página, CSS, JS ou imagem do front-end e garante o cookie de CSRF."""
     return serve(request, arquivo, document_root=settings.BASE_DIR / "front-end")
 
 def protegida(view):
+    """Envolve a view com a verificação de CSRF."""
     @csrf_protect
     def endpoint(request, *args, **kwargs):
+        """Repassa a requisição à view original, já com o CSRF verificado."""
         return view(request, *args, **kwargs)
     return endpoint
 

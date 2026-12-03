@@ -14,12 +14,14 @@ class EnvioInvalido(Exception):
 
 @dataclass(frozen=True)
 class EnvioValido:
+    """Envio já validado: URL oficial, extensão do arquivo e data de publicação."""
     url: str
     extensao: str
     data_documento: str   # dd/mm/aaaa, já conferida
 
 
 def _url_oficial(url) -> bool:
+    """True se for uma URL https de domínio .gov.br."""
     if not isinstance(url, str):
         return False
     try:

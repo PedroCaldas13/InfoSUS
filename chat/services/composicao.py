@@ -31,6 +31,7 @@ def servico_de_consulta() -> ServicoDeConsulta:
         from knowledge.services.embeddings import GeradorDeEmbeddings
 
         def criar_buscador(gerador: EmbeddingDePergunta, conexao) -> BuscadorDeTrechos:
+            """Cria o Recuperador sobre a conexão aberta, com o limiar de distância configurado."""
             return recuperador.Recuperador(gerador, conexao, distancia_maxima=recuperador.ler_distancia_maxima())
 
         return ServicoDeConsulta(

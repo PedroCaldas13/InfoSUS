@@ -10,6 +10,7 @@ from chat.services.recuperador import recuperar_documento
 
 
 def testar_recuperacao():
+    """Confere que a pergunta de exemplo recupera de 1 a 3 trechos."""
     pergunta = "Para que serve o transporte sanitário eletivo no SUS?"
     resultados = recuperar_documento(pergunta)
 

@@ -29,6 +29,9 @@ class ServicoDeConsulta:
         abrir_conexao: Callable[[], ContextManager[Any]],
         criar_buscador: Callable[[EmbeddingDePergunta, Any], BuscadorDeTrechos],
     ):
+        """Recebe os componentes prontos: filtro, gerador de embeddings, cliente do LLM, função que
+        abre a conexão e função que cria o buscador.
+        """
         self.filtro = filtro
         self.gerador = gerador
         self.cliente = cliente

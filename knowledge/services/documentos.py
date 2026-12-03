@@ -25,6 +25,7 @@ def recursos_ingestao():
 
 
 def _indexar(arquivo, envio: EnvioValido, documento: Documento) -> None:
+    """Grava o arquivo, extrai o texto, divide em trechos e indexa no banco vetorial."""
     # imports aqui: o painel só carrega Docling, OCR e spaCy quando há envio de fato
     from knowledge.services.ingestao import indexar_documento
     from knowledge.services.leitor import PREPARADORES, process_document

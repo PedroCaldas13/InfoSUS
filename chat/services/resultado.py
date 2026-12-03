@@ -28,4 +28,5 @@ class ResultadoDaConsulta:
 
     @classmethod
     def recusa(cls, resposta_bruta: str = "", citacoes_removidas: int = 0) -> "ResultadoDaConsulta":
+        """Resultado de recusa padrão: sem resposta fundamentada e sem fontes."""
         return cls(RESPOSTA_SEM_INFORMACAO, [], True, resposta_bruta, citacoes_removidas)

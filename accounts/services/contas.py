@@ -6,7 +6,7 @@ from chat.models import Conversa
 
 
 class EmailJaCadastrado(Exception):
-    pass
+    """Já existe uma conta com este e-mail."""
 
 
 def perfil(user) -> dict:

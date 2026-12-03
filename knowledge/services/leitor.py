@@ -237,6 +237,9 @@ def process_document(
 
 
 def main():
+    """Converte os documentos listados em dados/manifestos para Markdown anonimizado em
+    dados/markdowns_extraidos, pulando os que já existem.
+    """
     DIRETORIO_ATUAL = Path(__file__).resolve().parent  # le e descoibri o path em que extrair ttexto esta rodando, se utilizar parents ele vai pra raiz(pula todas)
     PASTA_PROJETO = DIRETORIO_ATUAL.parent.parent  # Raiz do repositório InfoSUS
 

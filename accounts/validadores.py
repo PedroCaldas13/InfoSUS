@@ -33,6 +33,7 @@ def validar_nome_pessoa(valor: str) -> str:
 
 
 def validar_senha_sem_emoji(valor: str) -> str:
+    """Devolve a senha se não tiver emoji nem caractere de controle; senão levanta ValidationError."""
     if contem_emoji_ou_controle(valor):
         raise ValidationError("A senha não pode conter emojis ou caracteres inválidos.")
     return valor

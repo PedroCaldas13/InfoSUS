@@ -31,6 +31,7 @@ def montar_prompt(
     pergunta: str,
     resultados: list[tuple[str, str, str, float]],
 ) -> list[dict[str, str]]:
+    """Monta as mensagens do LLM com a pergunta e os trechos numerados, para a resposta poder citar [n]."""
     trechos = []
 
     for numero, (texto, titulo, url, distancia) in enumerate(resultados, start=1):

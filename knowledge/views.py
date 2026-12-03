@@ -11,6 +11,9 @@ from knowledge.services.validacao import EnvioInvalido, validar_envio
 @api_view(["GET", "POST"])
 @permission_classes([IsAdminUser])
 def documentos(request):
+    """GET lista os documentos enviados. POST valida e indexa um novo (400 dado inválido, 503 falha
+    ao indexar, 201 sucesso). Só administradores.
+    """
     if request.method == "GET":
         return Response(list(Documento.objects.order_by("-enviado").values()))
     arquivo = request.FILES.get("arquivo")

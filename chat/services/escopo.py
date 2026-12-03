@@ -70,6 +70,7 @@ _PLACEHOLDER = re.compile(r"<[^<>]{1,40}>")
 
 
 def _normalizar(texto: str) -> str:
+    """Texto em minúsculas, sem acentos e com espaços simples, para casar os padrões."""
     sem_acento = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode()
     return re.sub(r"\s+", " ", sem_acento.lower()).strip()
 

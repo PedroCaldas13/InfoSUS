@@ -13,6 +13,7 @@ class OrquestradorDeChat:
     """
 
     def __init__(self, filtro: FiltroDeTexto, recuperador: BuscadorDeTrechos, cliente: ClienteDeLLM):
+        """Recebe o filtro de anonimização, o buscador de trechos e o cliente do LLM."""
         self.filtro = filtro
         self.recuperador = recuperador
         self.cliente = cliente

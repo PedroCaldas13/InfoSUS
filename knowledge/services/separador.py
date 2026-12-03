@@ -41,6 +41,7 @@ _TOKEN = re.compile(r"\S+")
 
 
 def _eh_ruido(token: str) -> bool:
+    """True se o token parece resíduo de OCR: palavra de até 2 letras que não é comum nem inciso romano."""
     palavra = token.strip(".,;:()")
     return (
         palavra.isalpha()
@@ -83,6 +84,7 @@ _VOGAIS = set("aeiouáéíóúâêôãõàAEIOUÁÉÍÓÚÂÊÔÃÕÀ")
 
 
 def _palavra_ilegivel(token: str) -> bool:
+    """True se a palavra parece ilegível: ruído de OCR ou 3 letras ou mais sem nenhuma vogal."""
     palavra = token.strip(".,;:()-–\"'")
     if not palavra.isalpha():
         return False
@@ -98,6 +100,7 @@ def eh_ilegivel(paragrafo: str) -> bool:
 
 
 def contar_tokens(texto: str, tokenizer) -> int:
+    """Quantidade de tokens do texto segundo o tokenizer do modelo de embeddings."""
     return len(tokenizer(texto, add_special_tokens=False, verbose=False)["input_ids"])
 
 
@@ -241,6 +244,9 @@ def separar_por_secoes(
     tamanho: int = TAMANHO_PADRAO,
     sobreposicao: int = SOBREPOSICAO_PADRAO,
 ) -> list[str]:
+    """Divide o texto em trechos de até tamanho tokens, respeitando seções e artigos e repetindo o
+    título da seção em cada trecho. Parágrafos muito longos são partidos com sobreposição.
+    """
     trechos: list[str] = []
 
     for titulo, paragrafos in separar_secoes(texto):
@@ -251,6 +257,7 @@ def separar_por_secoes(
         tokens_atual = 0
 
         def fechar():
+            """Fecha o trecho em montagem e começa um novo."""
             nonlocal atual, tokens_atual
             if atual:
                 trechos.append(prefixo + "\n\n".join(atual))

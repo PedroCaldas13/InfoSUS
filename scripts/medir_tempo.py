@@ -59,10 +59,14 @@ def percentil(valores: list[float], fracao: float) -> float:
 
 
 def p95(valores: list[float]) -> float:
+    """Percentil 95 dos valores."""
     return percentil(valores, 0.95)
 
 
 def main():
+    """Mede o tempo de resposta das perguntas com o modelo configurado no .env e salva o resultado
+    em medicoes/.
+    """
     load_dotenv(RAIZ / ".env")
     modelo = os.environ["INFOSUS_LLM_MODEL"]
 

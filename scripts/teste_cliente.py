@@ -19,6 +19,9 @@ from chat.services.recuperador import Recuperador, conectar, ler_distancia_maxim
 
 
 def main():
+    """Loop interativo no terminal: lê perguntas, roda o pipeline completo (filtro, busca e LLM) e
+    imprime a resposta, o tempo e as fontes.
+    """
     load_dotenv()
     logging.basicConfig(level=logging.INFO, format="%(name)s | %(message)s")
 

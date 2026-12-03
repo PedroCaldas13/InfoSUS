@@ -5,11 +5,13 @@ MOTIVOS_FEEDBACK = ["nao_respondeu", "incorreta", "dificil", "outro"]  # PT06
 
 
 class Pergunta(serializers.Serializer):
+    """Pergunta do cidadão (até 4000 caracteres) e, opcionalmente, a conversa que ela continua."""
     pergunta = serializers.CharField(max_length=4000)
     conversa_id = serializers.UUIDField(required=False, allow_null=True)
 
 
 class Avaliacao(serializers.Serializer):
+    """Avaliação de utilidade de uma resposta, com motivo (obrigatório se negativa) e comentário opcional."""
     resposta_id = serializers.IntegerField(min_value=1)
     util = serializers.BooleanField()
     motivo = serializers.ChoiceField(choices=MOTIVOS_FEEDBACK, allow_blank=True, allow_null=True, required=False)

@@ -37,10 +37,16 @@ class _ReconhecedorValidado(PatternRecognizer):
     """PatternRecognizer que opcionalmente valida o resultado por função verificadora."""
 
     def __init__(self, *, validador=None, **kwargs):
+        """validador: função que confere o texto achado (por exemplo, o dígito verificador). Sem
+        ela, vale só o formato.
+        """
         super().__init__(**kwargs)
         self._validador = validador
 
     def validate_result(self, pattern_text: str) -> bool | None:
+        """Aplica o validador ao texto achado: True confirma, False descarta e None (sem validador)
+        mantém o resultado do padrão.
+        """
         if self._validador is None:
             return None
         return self._validador(pattern_text)
