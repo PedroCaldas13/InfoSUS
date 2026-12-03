@@ -19,7 +19,7 @@ from presidio_analyzer.nlp_engine import NlpEngineProvider
 from presidio_anonymizer import AnonymizerEngine
 from presidio_anonymizer.entities import OperatorConfig
 
-from core.reconhecedores_br import reconhecedores_cpf_cns
+from core.reconhecedores_br import reconhecedores_cpf_cns, telefone_plausivel
 
 # Só o que realmente não deveria estar nos documentos públicos (evita mascarar
 # nomes de autoridades/órgãos como <REDACTED>). CPF e CNS usam core/reconhecedores_br.py
@@ -55,6 +55,12 @@ class PresidioPIIObfuscator:
             self.analyzer.registry.add_recognizer(reconhecedor)
         self.anonymizer = AnonymizerEngine()
 
+    def _analisar(self, text: str, language: str = "pt"):
+        """Roda o Presidio e descarta "telefones" que são CPF ou número de processo (F12)."""
+        resultados = self.analyzer.analyze(text=text, language=language, entities=ENTIDADES)
+        return [r for r in resultados
+                if r.entity_type != "PHONE_NUMBER" or telefone_plausivel(text[r.start:r.end])]
+
     def analyze_text(self, text: str, language: str = "pt") -> List[Dict[str, Any]]:
         """
         Analyze text for PII entities
@@ -66,7 +72,7 @@ class PresidioPIIObfuscator:
         Returns:
             List of detected PII entities
         """
-        results = self.analyzer.analyze(text=text, language=language, entities=ENTIDADES)  # [MUDANÇA] entities
+        results = self._analisar(text, language)
         return [
             {
                 "entity_type": result.entity_type,
@@ -96,7 +102,7 @@ class PresidioPIIObfuscator:
             Tuple of (obfuscated_text, detected_entities)
         """
         # Analyze text for PII
-        analyzer_results = self.analyzer.analyze(text=text, language=language, entities=ENTIDADES)  # [MUDANÇA] entities
+        analyzer_results = self._analisar(text, language)
 
         # Get operator configuration based on method
         operators = self._get_operator_config(method)

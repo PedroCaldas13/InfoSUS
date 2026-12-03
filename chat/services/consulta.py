@@ -2,7 +2,7 @@
 import logging
 from typing import Any, Callable, ContextManager
 
-from chat.services.falhas import FalhaDoLLM
+from chat.services.falhas import FalhaDoLLM, ServicoOcupado
 from chat.services.orquestrador import OrquestradorDeChat
 from chat.services.resultado import ResultadoDaConsulta
 from core.contratos import BuscadorDeTrechos, ClienteDeLLM, EmbeddingDePergunta, FiltroDeTexto
@@ -38,8 +38,10 @@ class ServicoDeConsulta:
         self.abrir_conexao = abrir_conexao
         self.criar_buscador = criar_buscador
 
-    def consultar(self, texto_filtrado: str) -> ResultadoDaConsulta:
-        """Falhas de infraestrutura viram `ConsultaIndisponivel` (o detalhe vai só para o log)."""
+    def consultar(self, texto_filtrado: str, historico=None) -> ResultadoDaConsulta:
+        """Falhas de infraestrutura viram `ConsultaIndisponivel` (o detalhe vai só para o log);
+        fila do LLM cheia sobe como `ServicoOcupado` (F9).
+        historico: trocas anteriores da conversa, já anonimizadas (F6)."""
         try:
             conexao = self.abrir_conexao()
         except Exception as exc:
@@ -50,7 +52,9 @@ class ServicoDeConsulta:
         try:
             with conexao:
                 buscador = self.criar_buscador(self.gerador, conexao)
-                return OrquestradorDeChat(self.filtro, buscador, self.cliente).responder_filtrada(texto_filtrado)
+                return OrquestradorDeChat(self.filtro, buscador, self.cliente).responder_filtrada(texto_filtrado, historico)
+        except ServicoOcupado:
+            raise  # fila do LLM cheia (F9): o serviço está de pé, a view avisa para tentar já já
         except Exception as exc:
             motivo = f": {exc}" if isinstance(exc, FalhaDoLLM) else ""  # só o motivo do LLM é seguro para o log
             log.error("Falha ao responder pelo RAG (%s)%s", type(exc).__name__, motivo)

@@ -177,6 +177,8 @@ const InfoSUSApi = (() => {
           return await http("POST", "/chat/perguntar", { pergunta, conversa_id: conversaId });
         } catch (e) {
           if (e.status === 429) return { tipo: "limite", esperar_s: e.dados.esperar_s || 60 };
+          // F9: fila do LLM cheia; não é falha, é para tentar de novo em instantes
+          if (e.status === 503 && e.dados && e.dados.ocupado) return { tipo: "ocupado", esperar_s: e.dados.esperar_s || 5 };
           throw e;
         }
       }
@@ -362,17 +364,32 @@ const InfoSUSApi = (() => {
       return conta;
     },
 
+    async renomearDocumento(id, titulo) {
+      if (!DEMO) return http("PATCH", `/documentos/${encodeURIComponent(id)}`, { titulo });
+      const docs = guardar.ler("infosus_documentos", DOCUMENTOS_DEMO);
+      const d = docs.find((x) => x.id === id);
+      if (d) { d.titulo = titulo; guardar.gravar("infosus_documentos", docs); }
+      return { ok: true, titulo };
+    },
+
+    async excluirDocumento(id) {
+      if (!DEMO) return http("DELETE", `/documentos/${encodeURIComponent(id)}`);
+      guardar.gravar("infosus_documentos", guardar.ler("infosus_documentos", DOCUMENTOS_DEMO).filter((x) => x.id !== id));
+      return { ok: true };
+    },
+
     async listarDocumentos() {
       if (!DEMO) return http("GET", "/documentos");
       return guardar.ler("infosus_documentos", DOCUMENTOS_DEMO);
     },
 
-    async enviarDocumento(arquivo, url, dataDocumento) {
+    async enviarDocumento(arquivo, url, dataDocumento, titulo = "") {
       if (!DEMO) {
         const corpo = new FormData();
         corpo.append("arquivo", arquivo);
         corpo.append("url", url);
         corpo.append("data_documento", dataDocumento);
+        corpo.append("titulo", titulo);
         return http("POST", "/documentos", corpo);
       }
       await esperar(600);
@@ -393,6 +410,20 @@ const InfoSUSApi = (() => {
 })();
 
 // Utilidades compartilhadas pelas páginas
+// Marcadores do anonimizador mostrados de forma legível no histórico (relatório F20):
+// "<BR_CPF>" vira "[CPF removido]". O texto gravado continua com o marcador.
+const MARCADORES_AMIGAVEIS = {
+  PERSON: "nome removido", BR_CPF: "CPF removido", BR_CNS: "cartão SUS removido",
+  PHONE_NUMBER: "telefone removido", BR_TELEFONE: "telefone removido", EMAIL_ADDRESS: "e-mail removido",
+  BR_CEP: "CEP removido", BR_ENDERECO: "endereço removido", BR_RG: "RG removido",
+  BR_DATA_NASCIMENTO: "data de nascimento removida", DADO_DE_SAUDE: "informação de saúde removida",
+};
+
+function textoAmigavel(texto) {
+  return String(texto ?? "").replace(/<([A-Z_]+)>/g, (marcador, nome) =>
+    MARCADORES_AMIGAVEIS[nome] ? `[${MARCADORES_AMIGAVEIS[nome]}]` : marcador);
+}
+
 function escaparHtml(texto) {
   return String(texto ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }

@@ -13,6 +13,7 @@ Configuração no .env:
 O cache é recebido de fora (o cache do Django nas views), para o módulo ser
 testado sem Django.
 """
+import ipaddress
 import math
 import os
 import time
@@ -28,10 +29,31 @@ def _ler_inteiro(nome: str, padrao: int) -> int:
     return int(valor) if valor else padrao
 
 
+def _proxies_confiaveis() -> set[str]:
+    """IPs do proxy reverso (INFOSUS_PROXY_CONFIAVEL, separados por vírgula)."""
+    return {ip.strip() for ip in os.environ.get("INFOSUS_PROXY_CONFIAVEL", "").split(",") if ip.strip()}
+
+
 def endereco_ip(request) -> str:
-    """Extrai o IP de conexão direta (REMOTE_ADDR), sem confiar em cabeçalhos forjáveis."""
+    """IP do cliente. Vale a conexão direta (REMOTE_ADDR); o X-Forwarded-For só é lido quando a
+    conexão vem de um proxy confiável (F22), porque qualquer um pode mandar esse cabeçalho.
+
+    Atrás do proxy, o IP real é o último da lista que não é um dos proxies: o começo da lista
+    vem do próprio cliente e pode ser forjado.
+    """
     meta = getattr(request, "META", None) or {}
-    return str(meta.get("REMOTE_ADDR") or "").strip()
+    direto = str(meta.get("REMOTE_ADDR") or "").strip()
+    proxies = _proxies_confiaveis()
+    if direto not in proxies:
+        return direto
+    for ip in reversed(str(meta.get("HTTP_X_FORWARDED_FOR") or "").split(",")):
+        ip = ip.strip()
+        if ip and ip not in proxies:
+            try:
+                return str(ipaddress.ip_address(ip))
+            except ValueError:
+                return direto  # cabeçalho estragado: melhor contar pelo proxy do que errar o cliente
+    return direto
 
 
 def chaves_cliente(request, prefixo: str) -> list[str]:

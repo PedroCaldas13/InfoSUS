@@ -110,7 +110,7 @@
       abrirInfoSUS();
     } catch (erro) {
       mensagem(formCadastro, erro.status === 409 ? "Já existe uma conta com este e-mail."
-        : erro.status === 400 ? mensagemDoServidor(erro, "Confira os dados informados.")
+        : [400, 429].includes(erro.status) ? mensagemDoServidor(erro, "Confira os dados informados.")
         : "Não foi possível cadastrar agora. Tente novamente.", "falha");
     } finally {
       botao.disabled = false;

@@ -589,3 +589,36 @@ td .btn { padding: 6px 12px; font-size: 12px; white-space: nowrap; }
 .menu .btn-tema .tema-lua { display: none; }
 :root[data-tema="claro"] .menu .btn-tema .tema-sol { display: none; }
 :root[data-tema="claro"] .menu .btn-tema .tema-lua { display: inline-flex; }
+
+/* F1/F2: contatos de ajuda (crise e emergência) */
+.contato-ajuda { display: grid; gap: 2px; padding: 12px 14px; border-radius: var(--raio-p); background: var(--painel); border: 1px solid var(--borda-forte); color: var(--texto); text-decoration: none; }
+.contato-ajuda:hover, .contato-ajuda:focus-visible { border-color: var(--teal); }
+.contato-ajuda strong { font-size: 15px; }
+.contato-ajuda small { font-size: 12.5px; color: var(--texto-2); }
+.fora-escopo-crise header .icone-alerta { background: var(--teal-claro); color: var(--teal-texto); }
+.fora-escopo-emergencia header .icone-alerta { background: #ff6b6b; color: #fff; }
+
+/* F25: rosca sem avaliações */
+.rosca.rosca-vazia::after { content: attr(data-vazia); display: grid; place-items: center; padding: 6px; text-align: center; font-size: 11.5px; line-height: 1.3; color: var(--texto-3); }
+
+/* Painel > Documentos: formulário de envio e lista da base (relatórios F11, F27, F28) */
+.form-envio { display: grid; grid-template-columns: 1fr 220px; gap: 12px 16px; margin-bottom: 14px; }
+.campo-envio { display: grid; gap: 6px; font-size: 13.5px; color: var(--texto-2); min-width: 0; }
+.campo-envio .campo { min-height: 40px; }
+.campo-envio small { font-size: 12px; color: var(--texto-3); }
+.campo-envio-largo { grid-column: 1 / -1; }
+.tabela-documentos td { vertical-align: top; }
+.doc-titulo { display: block; font-weight: 500; }
+.doc-titulo a { color: var(--texto); text-decoration: none; }
+.doc-titulo a:hover { color: var(--teal); text-decoration: underline; }
+.doc-origem { display: block; font-size: 12px; color: var(--texto-3); margin-top: 2px; word-break: break-word; }
+.doc-acoes { white-space: nowrap; text-align: right; }
+@media (max-width: 700px) {
+  .form-envio { grid-template-columns: minmax(0, 1fr); }
+  .tabela-documentos { min-width: 560px; }
+  .tabela-area { -webkit-overflow-scrolling: touch; }
+}
+.principal, .bloco { min-width: 0; }
+/* position: relative segura os textos .sr (absolutos) dentro da rolagem da tabela; sem isso
+   eles escapam e a página inteira ganha rolagem horizontal no celular (F28) */
+.tabela-area { max-width: 100%; position: relative; }

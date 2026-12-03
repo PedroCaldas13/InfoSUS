@@ -71,3 +71,14 @@ def e_recusa(resposta: str) -> bool:
         """Deixa só palavras em minúsculas, para comparar textos sem pontuação."""
         return re.sub(r"\W+", " ", t.lower()).strip()
     return limpar(RESPOSTA_SEM_INFORMACAO)[:30] in limpar(resposta)
+
+
+# Texto mínimo para uma resposta valer como resposta (F17): "[1], [2], [3]" sozinho, sem nenhuma
+# palavra, não informa nada.
+MINIMO_DE_TEXTO = 3
+
+
+def so_citacoes(resposta: str) -> bool:
+    """True quando, tirando as citações [n] e a pontuação, sobra quase nada de texto."""
+    texto = _GRUPO_ENTRE_COLCHETES.sub(" ", resposta or "")
+    return len(re.sub(r"[\W_]+", "", texto)) < MINIMO_DE_TEXTO

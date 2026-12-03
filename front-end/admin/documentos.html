@@ -36,8 +36,18 @@
         </div>
       </div>
 
-      <label>URL oficial do documento <input type="url" id="fonte-url" placeholder="https://...gov.br/..."></label>
-      <label>Data de publicação <input type="date" id="fonte-data"></label>
+      <form class="form-envio" id="form-envio" novalidate>
+        <label class="campo-envio campo-envio-largo">Título oficial do documento
+          <input class="campo" type="text" id="fonte-titulo" maxlength="255" placeholder="Ex.: Portaria GM/MS nº 9.262, de 30 de dezembro de 2025" required>
+          <small>É o nome que aparece para o cidadão como fonte da resposta.</small>
+        </label>
+        <label class="campo-envio">URL oficial do documento
+          <input class="campo" type="url" id="fonte-url" placeholder="https://...gov.br/..." required>
+        </label>
+        <label class="campo-envio">Data de publicação
+          <input class="campo" type="date" id="fonte-data" required>
+        </label>
+      </form>
       <label class="soltar" id="soltar" for="arquivo">
         <i data-icone="nuvem"></i>
         <strong>Arraste um arquivo aqui ou clique para selecionar</strong>
@@ -47,14 +57,40 @@
       <p class="erro" id="erro-envio" role="alert"></p>
 
       <section class="bloco" style="margin-top:16px" aria-labelledby="titulo-enviados">
-        <h2 id="titulo-enviados">Documentos enviados</h2>
+        <h2 id="titulo-enviados">Documentos na base</h2>
+        <p class="aviso oculto" id="aviso-base" role="status">A base de documentos não respondeu: a lista mostra só os envios feitos pelo painel.</p>
         <div class="tabela-area">
-          <table>
-            <thead><tr><th scope="col">Nome</th><th scope="col">Data de envio</th><th scope="col">Status</th></tr></thead>
+          <table class="tabela-documentos">
+            <thead><tr><th scope="col">Título</th><th scope="col">Publicação</th><th scope="col">Trechos</th><th scope="col">Status</th><th scope="col"><span class="sr">Ações</span></th></tr></thead>
             <tbody id="documentos"></tbody>
           </table>
         </div>
       </section>
+
+      <dialog id="modal-titulo">
+        <form class="modal modal-escuro" method="dialog">
+          <header><div><h2>Editar título oficial</h2><p>É o nome citado como fonte nas respostas.</p></div></header>
+          <div>
+            <label class="rotulo" for="novo-titulo">Título</label>
+            <input class="campo" id="novo-titulo" maxlength="255" required>
+          </div>
+          <div class="acoes">
+            <button class="btn btn-contorno" value="cancelar" formnovalidate>Cancelar</button>
+            <button class="btn btn-primario" value="salvar">Salvar</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="modal-excluir-doc">
+        <form class="modal modal-claro" method="dialog">
+          <h2>Excluir documento?</h2>
+          <p id="texto-excluir-doc"></p>
+          <div class="acoes">
+            <button class="btn btn-contorno" value="cancelar" autofocus>Cancelar</button>
+            <button class="btn btn-perigo-solido" value="confirmar">Excluir</button>
+          </div>
+        </form>
+      </dialog>
     </main>
   </div>
 

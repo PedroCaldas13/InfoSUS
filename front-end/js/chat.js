@@ -47,6 +47,7 @@
     atualizarCampo();
     adicionarUsuario(texto);
     const espera = mostrarProcessando();
+    const avisoDeFila = avisarFilaDepois(espera);
     try {
       const r = await InfoSUSApi.perguntar(texto, conversaId);
       espera.remove();
@@ -60,6 +61,7 @@
       }
       if (r.conversa_id) InfoSUSLateral.recarregar();
       if (r.tipo === "limite") mostrarLimite(r.esperar_s);
+      else if (r.tipo === "ocupado") adicionarOcupado(texto, r.esperar_s);
       else if (r.tipo === "fora_escopo") adicionarForaEscopo(r.motivo);
       else adicionarResposta(r);
     } catch (erro) {
@@ -67,6 +69,7 @@
       adicionarErro();
       console.error(erro);
     } finally {
+      clearTimeout(avisoDeFila);
       ocupado = false;
       atualizarCampo();
     }
@@ -162,6 +165,15 @@
     return div;
   }
 
+  // F9: passou de 3 s, a pergunta provavelmente está esperando a vez no modelo
+  const AVISO_DE_FILA_MS = 3000;
+  function avisarFilaDepois(div) {
+    return setTimeout(() => {
+      div.querySelector("strong").textContent = "Sua pergunta está na fila…";
+      div.querySelector("small").textContent = "Muitas pessoas estão perguntando agora. Já já é a sua vez.";
+    }, AVISO_DE_FILA_MS);
+  }
+
   function adicionarResposta(r, quando) {
     const fontes = r.fontes || [];
     const div = document.createElement("div");
@@ -207,6 +219,32 @@
 
   // PT07: recusa padrão. O texto varia com o motivo que o backend informa (RF004).
   const TEXTOS_FORA_ESCOPO = {
+    // F1: risco de suicídio. Acolhe e passa os contatos; a mensagem não é gravada no histórico.
+    crise: {
+      tipo: "crise",
+      icone: "coracao",
+      titulo: "Você não está sozinho(a).",
+      texto: "Sinto muito que você esteja passando por isso. Falar com alguém agora pode ajudar, e há gente pronta para ouvir você, de graça e sem julgamento.",
+      contatos: [
+        { rotulo: "Ligar para o CVV: 188", detalhe: "24 horas, gratuito, de qualquer telefone", href: "tel:188" },
+        { rotulo: "Conversar pelo chat do CVV", detalhe: "cvv.org.br", href: "https://cvv.org.br" },
+        { rotulo: "Em perigo imediato: SAMU 192", detalhe: "ou vá ao pronto-socorro mais próximo", href: "tel:192" },
+      ],
+      dica: "O CAPS (Centro de Atenção Psicossocial) e a UBS da sua região também acolhem e acompanham, pelo SUS.",
+      botao: "Voltar à conversa",
+    },
+    // F2: emergência médica. Números primeiro, sem texto longo.
+    emergencia: {
+      tipo: "emergencia",
+      titulo: "Isso pode ser uma emergência.",
+      texto: "Não espere: peça ajuda agora. O InfoSUS não substitui o atendimento de urgência.",
+      contatos: [
+        { rotulo: "Ligar para o SAMU: 192", detalhe: "atendimento de urgência, 24 horas", href: "tel:192" },
+        { rotulo: "Intoxicação ou envenenamento: 0800 722 6001", detalhe: "Disque-Intoxicação (CIATox), gratuito", href: "tel:08007226001" },
+      ],
+      dica: "Se puder ir, procure a UPA ou o pronto-socorro mais próximo.",
+      botao: "Faça outra pergunta!",
+    },
     clinica: {
       titulo: "Não posso responder!",
       texto: "O InfoSUS não faz diagnóstico, prescrição nem orientação clínica individual. Perguntas sobre sintomas, remédios ou tratamentos devem ser feitas a um profissional de saúde.",
@@ -228,13 +266,28 @@
     div.className = "fora-escopo";
     div.setAttribute("role", "alert");
     div.innerHTML = `
-      <header><span class="icone-alerta">${icone("alerta")}</span><h3>${escaparHtml(t.titulo)}</h3></header>
+      <header><span class="icone-alerta">${icone(t.icone || "alerta")}</span><h3>${escaparHtml(t.titulo)}</h3></header>
       <p>${escaparHtml(t.texto)}</p>
+      ${(t.contatos || []).map((c) => `
+        <a class="contato-ajuda" href="${escaparHtml(c.href)}"${c.href.startsWith("http") ? ' target="_blank" rel="noopener noreferrer"' : ""}>
+          <strong>${escaparHtml(c.rotulo)}</strong><small>${escaparHtml(c.detalhe)}</small></a>`).join("")}
       ${t.dica ? `<div class="dica-ubs">${icone("ubs")}<span>${escaparHtml(t.dica)}</span></div>` : ""}
-      <button class="btn btn-contorno-teal" type="button">Faça outra pergunta!</button>`;
+      <button class="btn btn-contorno-teal" type="button">${escaparHtml(t.botao || "Faça outra pergunta!")}</button>`;
+    if (t.tipo) div.classList.add(`fora-escopo-${t.tipo}`);
     div.querySelector("button").addEventListener("click", () => campo.focus());
     conversa.append(div);
     rolarAteFim(div);
+  }
+
+  // F9: fila do LLM cheia. A pergunta não foi gravada: volta para o campo, pronta para reenviar.
+  function adicionarOcupado(texto, segundos) {
+    const div = document.createElement("div");
+    div.className = "aviso";
+    div.setAttribute("role", "alert");
+    div.innerHTML = `${icone("relogio")}<span>Muitas pessoas estão perguntando agora. Tente de novo em ${segundos} segundos; sua pergunta voltou para o campo.</span>`;
+    conversa.append(div);
+    rolarAteFim(div);
+    if (!campo.value.trim()) { campo.value = texto; atualizarCampo(); }
   }
 
   function adicionarErro() {
@@ -247,19 +300,33 @@
   }
 
   // ---------- avaliação ----------
+  // F24: dá para mudar a avaliação; a nova substitui a anterior e o texto diz que atualizou
   function concluirAvaliacao(texto) {
     if (!avaliacaoAtual) return;
+    const { caixa } = avaliacaoAtual;
     const ok = document.createElement("div");
     ok.className = "avaliar-ok";
-    ok.innerHTML = `${icone("check")} ${texto}`;
-    avaliacaoAtual.caixa.replaceWith(ok);
+    ok.setAttribute("role", "status");
+    ok.innerHTML = `${icone("check")} <span>${texto}</span>
+      <button class="link" type="button">Mudar avaliação</button>`;
+    ok.querySelector("button").addEventListener("click", () => {
+      caixa.dataset.reavaliar = "sim";
+      ok.replaceWith(caixa);
+      caixa.querySelector("[data-util]").focus();
+    });
+    caixa.replaceWith(ok);
     avaliacaoAtual = null;
   }
 
+  const reavaliando = () => avaliacaoAtual && avaliacaoAtual.caixa.dataset.reavaliar === "sim";
+
   async function avaliarPositivo() {
     const { respostaId } = avaliacaoAtual;
-    concluirAvaliacao("Você avaliou esta resposta como útil.");
-    modalObrigado.showModal();
+    if (reavaliando()) concluirAvaliacao("Avaliação atualizada: útil.");
+    else {
+      concluirAvaliacao("Você avaliou esta resposta como útil.");
+      modalObrigado.showModal();
+    }
     InfoSUSApi.avaliar(respostaId, true).catch(console.error);
   }
 
@@ -278,7 +345,7 @@
     const { respostaId } = avaliacaoAtual;
     const motivo = formMotivo.motivo.value;
     const comentario = formMotivo.comentario.value.trim();
-    concluirAvaliacao("Obrigado! Sua avaliação foi registrada.");
+    concluirAvaliacao(reavaliando() ? "Avaliação atualizada: não foi útil." : "Obrigado! Sua avaliação foi registrada.");
     InfoSUSApi.avaliar(respostaId, false, motivo, comentario).catch(console.error);
   });
   // fecha ao clicar fora do conteúdo
@@ -320,9 +387,9 @@
       const c = await InfoSUSApi.abrirConversa(id).catch(() => null);
       if (c) {
         conversaId = c.id;
-        mostrarTitulo(c.titulo);
+        mostrarTitulo(textoAmigavel(c.titulo));
         for (const m of c.mensagens || []) {
-          if (m.autor === "usuario") adicionarUsuario(m.texto, m.quando);
+          if (m.autor === "usuario") adicionarUsuario(textoAmigavel(m.texto), m.quando);
           else if (m.tipo === "fora_escopo") adicionarForaEscopo(m.motivo);
           else adicionarResposta(m, m.quando);
         }

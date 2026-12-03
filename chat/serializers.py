@@ -5,8 +5,9 @@ MOTIVOS_FEEDBACK = ["nao_respondeu", "incorreta", "dificil", "outro"]  # PT06
 
 
 class Pergunta(serializers.Serializer):
-    """Pergunta do cidadão (até 4000 caracteres) e, opcionalmente, a conversa que ela continua."""
-    pergunta = serializers.CharField(max_length=4000)
+    """Pergunta do cidadão (até 500 caracteres, o mesmo limite do campo do site, F18) e,
+    opcionalmente, a conversa que ela continua."""
+    pergunta = serializers.CharField(max_length=500)
     conversa_id = serializers.UUIDField(required=False, allow_null=True)
 
 
@@ -28,6 +29,12 @@ class AlteracaoConversa(serializers.Serializer):
     """Mudança feita pelo menu da conversa: fixar/desafixar e/ou renomear."""
     fixada = serializers.BooleanField(required=False)
     titulo = serializers.CharField(max_length=100, required=False, trim_whitespace=True)
+
+    def validate_titulo(self, valor):
+        """Título é texto simples: sem < e > (relatório F23)."""
+        if "<" in valor or ">" in valor:
+            raise serializers.ValidationError("O nome não pode ter os sinais < e >.")
+        return valor
 
     def validate(self, dados):
         """Exige ao menos um dos dois campos."""

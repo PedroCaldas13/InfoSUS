@@ -42,9 +42,10 @@
 
   async function carregar() {
     const d = await InfoSUSApi.indicadores(Number(periodo.value));
-    const avaliadas = d.avaliacoes_positivas + d.avaliacoes_negativas || 1;
-    const pPos = (d.avaliacoes_positivas / avaliadas) * 100;
-    const pNeg = 100 - pPos;
+    // F25: sem avaliação no período, 0% nos dois e gráfico vazio (antes o negativo dava 100%).
+    const avaliadas = d.avaliacoes_positivas + d.avaliacoes_negativas;
+    const pPos = d.percentual_positivas ?? (avaliadas ? (d.avaliacoes_positivas / avaliadas) * 100 : 0);
+    const pNeg = d.percentual_negativas ?? (avaliadas ? 100 - pPos : 0);
 
     document.getElementById("kpi-total").textContent = numero(d.total_perguntas);
     const v = d.variacao_percentual;
@@ -61,8 +62,12 @@
     desenharRanking(d.perguntas_frequentes);
 
     const rosca = document.getElementById("rosca");
-    rosca.style.background = `conic-gradient(var(--sucesso) 0 ${pPos}%, var(--perigo) ${pPos}% 100%)`;
-    rosca.setAttribute("aria-label", `Positivo ${pct(pPos)}, negativo ${pct(pNeg)}`);
+    rosca.style.background = avaliadas
+      ? `conic-gradient(var(--sucesso) 0 ${pPos}%, var(--perigo) ${pPos}% 100%)`
+      : "var(--painel-3)";
+    rosca.classList.toggle("rosca-vazia", !avaliadas);
+    rosca.dataset.vazia = avaliadas ? "" : "Sem avaliações no período";
+    rosca.setAttribute("aria-label", avaliadas ? `Positivo ${pct(pPos)}, negativo ${pct(pNeg)}` : "Sem avaliações no período");
     const lista = (id, itens, vazio) => {
       document.getElementById(id).innerHTML = itens.length ? itens.join("") : `<li class="vazio">${vazio}</li>`;
     };

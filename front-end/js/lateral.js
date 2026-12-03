@@ -97,7 +97,10 @@ const InfoSUSLateral = (() => {
     try {
       const lista = await InfoSUSApi.listarConversas();
       if (meu !== pedido) return;
-      conversas = ordenar(lista.map((c) => ({ ...c, fixada: !!c.fixada })));
+      conversas = ordenar(lista.map((c) => ({
+        ...c, fixada: !!c.fixada, titulo: textoAmigavel(c.titulo),
+        mensagens: (c.mensagens || []).map((m) => (m.texto ? { ...m, texto: textoAmigavel(m.texto) } : m)),
+      })));
       carregou = true;
     } catch {
       if (meu !== pedido) return;
