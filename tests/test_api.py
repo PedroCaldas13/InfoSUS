@@ -29,11 +29,11 @@ from django.db import connections  # noqa: E402
 from django.test import Client  # noqa: E402
 from django.test.utils import setup_test_environment  # noqa: E402
 
-from chat.services import componentes  # noqa: E402
-from chat.models import Conversa, Interacao  # noqa: E402
-from chat.services import recuperador as recuperador_modulo  # noqa: E402
+from chat.services import composicao  # noqa: E402
+from chat.services.consulta import ServicoDeConsulta  # noqa: E402
+from chat.models import Conversa, Documento, Interacao  # noqa: E402
 from chat.services.falhas import FalhaDoFiltro  # noqa: E402
-from chat.services.orquestrador import RESPOSTA_SEM_INFORMACAO  # noqa: E402
+from chat.services.resultado import RESPOSTA_SEM_INFORMACAO  # noqa: E402
 
 TRECHOS = [
     ("texto a", "Portaria A", "https://a.gov.br", 0.10),
@@ -57,6 +57,7 @@ def limpo(db_limpo=None):
     cache.clear()
     Interacao.objects.all().delete()
     Conversa.objects.all().delete()
+    Documento.objects.all().delete()
     from django.contrib.auth import get_user_model
     get_user_model().objects.all().delete()
     mail.outbox.clear()
@@ -106,18 +107,25 @@ class RecuperadorFalso:
 
 
 @pytest.fixture
-def pipeline(monkeypatch):
-    filtro, cliente = FiltroFalso(), ClienteFalso()
+def servico_falso():
+    """Serviço de consulta montado com dublês: sem banco, embeddings nem Ollama."""
     RecuperadorFalso.trechos, RecuperadorFalso.buscas = TRECHOS, []
 
     @contextmanager
     def conectar_falso():
         yield object()
 
-    monkeypatch.setattr(componentes, "recursos", lambda: (filtro, object(), cliente))
-    monkeypatch.setattr(recuperador_modulo, "conectar", conectar_falso)
-    monkeypatch.setattr(recuperador_modulo, "Recuperador", RecuperadorFalso)
-    return filtro, cliente
+    return ServicoDeConsulta(
+        filtro=FiltroFalso(), gerador=object(), cliente=ClienteFalso(),
+        abrir_conexao=conectar_falso, criar_buscador=lambda gerador, conexao: RecuperadorFalso(gerador, conexao),
+    )
+
+
+@pytest.fixture
+def pipeline(monkeypatch, servico_falso):
+    monkeypatch.setattr(composicao, "filtro_de_anonimizacao", lambda: servico_falso.filtro)
+    monkeypatch.setattr(composicao, "servico_de_consulta", lambda: servico_falso)
+    return servico_falso.filtro, servico_falso.cliente
 
 
 def corpo_da_pagina(client, caminho):
@@ -488,7 +496,7 @@ def test_retencao_expurga_automaticamente_conversas_com_mais_de_90_dias(client, 
     assert not Interacao.objects.filter(conversa_id=antiga).exists()
 
 
-def test_falha_do_banco_vetorial_ou_llm_devolve_503_distinto_e_retoma_consulta(client, pipeline, monkeypatch):
+def test_falha_do_banco_vetorial_ou_llm_devolve_503_distinto_e_retoma_consulta(client, pipeline, servico_falso, monkeypatch):
     """CA-06 / R-ATAM-03: indisponibilidade técnica devolve 503 sem gravar e retoma após restauro."""
     _, cliente = pipeline
 
@@ -498,7 +506,7 @@ def test_falha_do_banco_vetorial_ou_llm_devolve_503_distinto_e_retoma_consulta(c
     class OperationalErrorSimulado(Exception):
         pass
 
-    monkeypatch.setattr(recuperador_modulo, "conectar", banco_fora)
+    monkeypatch.setattr(servico_falso, "abrir_conexao", banco_fora)
     r_banco = perguntar(client, "Como funciona o TFD?")
     assert r_banco.status_code == 503 and "indisponível" in r_banco.json()["erro"]
     assert Interacao.objects.count() == 0
@@ -507,7 +515,7 @@ def test_falha_do_banco_vetorial_ou_llm_devolve_503_distinto_e_retoma_consulta(c
     def banco_ok():
         yield object()
 
-    monkeypatch.setattr(recuperador_modulo, "conectar", banco_ok)
+    monkeypatch.setattr(servico_falso, "abrir_conexao", banco_ok)
 
     def llm_fora(mensagens):
         raise RuntimeError("Ollama indisponível")
@@ -572,3 +580,66 @@ def test_botao_da_tela_de_limite_volta_para_as_conversas_quando_logado(client):
 def test_menu_nao_tem_perfil_que_nao_existe_no_p1(client):
     for pagina in ("/conversas.html", "/chat.html", "/admin/dashboard.html", "/admin/documentos.html"):
         assert "Perfil" not in corpo_da_pagina(client, pagina), pagina
+
+
+# ======================= painel de documentos (upload) =======================
+@pytest.fixture
+def admin(client):
+    from django.contrib.auth import get_user_model
+    usuario = get_user_model().objects.create_user("adm@saude.gov.br", "adm@saude.gov.br", "senha-forte-1", is_staff=True)
+    client.force_login(usuario)
+    return usuario
+
+
+@pytest.fixture
+def ingestao_falsa(monkeypatch):
+    """Troca Docling, spaCy, tokenizer e banco vetorial por dublês; guarda o que foi indexado."""
+    from knowledge.services import documentos as servico, ingestao, leitor, separador
+    indexados = []
+    monkeypatch.setattr(servico, "recursos_ingestao", lambda: ("ofuscador", "conversor", "tokenizer", "gerador"))
+    monkeypatch.setitem(leitor.PREPARADORES, ".pdf", lambda original, raiz, doc_id: original)
+    monkeypatch.setattr(leitor, "process_document", lambda preparado, ofuscador, conversor: ("# Texto", None))
+    monkeypatch.setattr(separador, "separar_por_secoes", lambda texto, tokenizer: ["trecho 1", "trecho 2"])
+    monkeypatch.setattr(ingestao, "indexar_documento",
+                        lambda manifesto, trechos, gerador=None: indexados.append((manifesto, trechos)))
+    return indexados
+
+
+def enviar_documento(client, **campos):
+    from django.core.files.uploadedfile import SimpleUploadedFile
+    dados = {"url": "https://www.gov.br/saude/p.pdf", "data_documento": "05/03/2024",
+             "arquivo": SimpleUploadedFile("portaria.pdf", b"%PDF-1.4 conteudo"), **campos}
+    return client.post("/api/documentos", {k: v for k, v in dados.items() if v is not None})
+
+
+def test_upload_indexa_o_documento_e_devolve_201(client, admin, ingestao_falsa):
+    r = enviar_documento(client)
+    assert r.status_code == 201 and r.json()["status"] == "indexado" and r.json()["nome"] == "portaria.pdf"
+    (manifesto, trechos), = ingestao_falsa
+    assert manifesto["title"] == "portaria.pdf" and manifesto["date"] == "05/03/2024"
+    assert manifesto["url"] == "https://www.gov.br/saude/p.pdf" and trechos == ["trecho 1", "trecho 2"]
+    assert [d["nome"] for d in client.get("/api/documentos").json()] == ["portaria.pdf"]
+
+
+def test_upload_com_dado_invalido_devolve_400_sem_criar_registro(client, admin, ingestao_falsa):
+    for campos, trecho in (({"url": "https://exemplo.com/x"}, "gov.br"), ({"arquivo": None}, "10 MB"),
+                           ({"data_documento": "31/02/2024"}, "Data")):
+        r = enviar_documento(client, **campos)
+        assert r.status_code == 400 and trecho in r.json()["erro"]
+    assert Documento.objects.count() == 0 and ingestao_falsa == []
+
+
+def test_upload_que_falha_na_indexacao_devolve_503_e_marca_erro(client, admin, ingestao_falsa, monkeypatch):
+    from knowledge.services import ingestao
+
+    def falha(manifesto, trechos, gerador=None):
+        raise OSError("banco fora")
+
+    monkeypatch.setattr(ingestao, "indexar_documento", falha)
+    r = enviar_documento(client)
+    assert r.status_code == 503 and r.json() == {"erro": "Falha ao indexar documento."}
+    assert Documento.objects.get().status == "erro"
+
+
+def test_upload_exige_administrador(client, ingestao_falsa):
+    assert enviar_documento(client).status_code in (401, 403)
