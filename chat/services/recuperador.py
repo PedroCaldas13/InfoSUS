@@ -1,3 +1,4 @@
+"""Busca híbrida (vetorial e textual) no banco vetorial, que devolve os trechos mais próximos da pergunta."""
 import logging
 import os
 from time import perf_counter

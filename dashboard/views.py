@@ -1,3 +1,4 @@
+"""Endpoint dos indicadores do painel administrativo (RF005, RF006)."""
 from datetime import timedelta
 from django.utils import timezone
 from django.db.models import Count

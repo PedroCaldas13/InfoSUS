@@ -1,3 +1,4 @@
+"""Modelos do chat: conversas, interações (pergunta, resposta, fontes e avaliação) e registro dos documentos enviados."""
 import uuid
 from django.conf import settings
 from django.db import models

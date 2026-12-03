@@ -1,3 +1,6 @@
+"""Configurações do Django, lidas do ambiente (.env): chave secreta, banco da aplicação (SQLite ou
+Postgres), REST framework, validade do link de nova senha e remetente dos e-mails.
+"""
 import os
 from pathlib import Path
 from dotenv import load_dotenv

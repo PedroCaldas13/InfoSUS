@@ -1,3 +1,4 @@
+"""Cliente do Ollama: envia o prompt ao modelo local e devolve a resposta, tratando falhas como FalhaDoLLM."""
 # cliente_llm.py
 
 import json

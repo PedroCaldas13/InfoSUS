@@ -1,3 +1,4 @@
+"""Geração de embeddings (modelo multilingual-e5-small) para perguntas e trechos de documentos."""
 from sentence_transformers import SentenceTransformer
 
 # Gerador embeddings

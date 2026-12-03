@@ -1,3 +1,6 @@
+"""Teste de fumaça do prompt: monta as mensagens do LLM com trechos de exemplo e imprime o conteúdo
+para conferência.
+"""
 if __package__ in (None, ""):  # executado como arquivo (python scripts/testar_montador.py)
     import sys
     from pathlib import Path as _Path

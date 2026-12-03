@@ -1,3 +1,4 @@
+"""Comando de linha para indexar um documento: divide o Markdown em trechos, gera os embeddings e grava no banco vetorial."""
 if __package__ in (None, ""):  # executado como arquivo (python knowledge/tasks.py)
     import sys
     from pathlib import Path as _Path

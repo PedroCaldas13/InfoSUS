@@ -1,3 +1,4 @@
+"""Instruções do sistema e montagem do prompt com a pergunta e os trechos numerados para citação [n]."""
 # montador_prompt.py
 
 INSTRUCOES = """

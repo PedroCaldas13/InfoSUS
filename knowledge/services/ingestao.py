@@ -1,3 +1,4 @@
+"""Gravação dos documentos e trechos no banco vetorial, em uma transação, e controle das migrações SQL."""
 if __package__ in (None, ""):  # executado como arquivo (python knowledge/services/ingestao.py)
     import sys
     from pathlib import Path as _Path

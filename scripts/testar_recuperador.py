@@ -1,3 +1,4 @@
+"""Teste de fumaça da busca: confere, com o banco vetorial e o modelo reais, que uma pergunta de exemplo recupera de 1 a 3 trechos."""
 if __package__ in (None, ""):  # executado como arquivo (python scripts/testar_recuperador.py)
     import sys
     from pathlib import Path as _Path
