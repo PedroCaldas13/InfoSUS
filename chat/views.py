@@ -8,9 +8,9 @@ from rest_framework.response import Response
 
 from .models import Interacao
 from .serializers import Avaliacao, Pergunta
-from .services import componentes
+from .services import composicao
 from .services.avaliacao import InteracaoNaoAvaliavel, registrar_avaliacao
-from .services.consulta import ConsultaIndisponivel, consultar_base
+from .services.consulta import ConsultaIndisponivel
 from .services.escopo import VerificadorEscopo
 from .services.falhas import FalhaDoFiltro
 from .services.fonte import com_rodape_de_fonte
@@ -50,8 +50,7 @@ def perguntar(request):
     # 1. Anonimização: primeira etapa, antes de busca, LLM e banco (RN02, RF009).
     #    Se o filtro falhar, nada segue e nada é gravado (fail-closed).
     try:
-        filtro, gerador, cliente = componentes.recursos()
-        texto = filtro.filtrar(dados["pergunta"])
+        texto = composicao.filtro_de_anonimizacao().filtrar(dados["pergunta"])
     except Exception as exc:
         logging.getLogger(__name__).error("Falha no filtro de anonimização (%s)", type(exc).__name__)
         return Response({"erro": "Não foi possível processar sua pergunta com segurança. Tente novamente."}, status=503)
@@ -64,16 +63,16 @@ def perguntar(request):
 
     # 3. Busca na base oficial e geração com citações (RN01, RN04).
     try:
-        resultado = consultar_base(filtro, gerador, cliente, texto)
+        resultado = composicao.servico_de_consulta().consultar(texto)
     except ConsultaIndisponivel:
         return Response({"erro": "Serviço de consulta indisponível."}, status=503)
 
-    fontes = [{"titulo": f["titulo"], "url": f["url"], "numeros": f["trechos"]} for f in resultado["fontes"]]
+    fontes = [f.registro() for f in resultado.fontes]
     conversa, item = gravar_interacao(request.user, request.session.session_key, conversa,
-                                      texto, resultado["resposta"], fontes)
+                                      texto, resultado.resposta, fontes)
     # Sem base oficial para responder: fica no histórico (o painel mostra os temas
     # sem documento), mas o cidadão vê a recusa padrão, sem fontes nem avaliação.
-    if resultado["fora_escopo"]:
+    if resultado.fora_escopo:
         return fora_do_escopo(SEM_BASE, conversa, item)
     return Response({"tipo": "resposta", "id": item.pk, "conversa_id": conversa.pk,
                      "resposta": com_rodape_de_fonte(item.resposta, fontes), "fontes": fontes})
@@ -104,7 +103,7 @@ def feedback(request):
     dados = entrada.validated_data
     item = get_object_or_404(Interacao, pk=dados["resposta_id"], conversa__in=minhas(request))
     try:
-        registrar_avaliacao(item, componentes.recursos()[0], dados["util"], dados.get("motivo"),
+        registrar_avaliacao(item, composicao.filtro_de_anonimizacao(), dados["util"], dados.get("motivo"),
                             dados.get("comentario", ""))
     except InteracaoNaoAvaliavel:
         return Response({"erro": "Esta interação não tem resposta para avaliar."}, status=400)

@@ -90,7 +90,7 @@ def main():
                 "total_s": total,
                 "recuperacao_s": recuperador.ultimo_tempo_s,
                 **llm,
-                "resposta": resultado["resposta"],
+                "resposta": resultado.resposta,
             })
             print(
                 f"[{numero:2}] {total:5.2f} s | busca {recuperador.ultimo_tempo_s:4.2f} s"

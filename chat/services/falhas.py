@@ -8,3 +8,9 @@ class FalhaDoFiltro(Exception):
     o banco (fail-closed, RN02/RF009). A mensagem leva só o tipo do erro,
     nunca o texto do cidadão.
     """
+
+
+class FalhaDoLLM(RuntimeError):
+    """O modelo de linguagem não respondeu (Ollama fora do ar, modelo ausente,
+    erro HTTP, resposta vazia). A mensagem traz só o motivo, nunca o texto do
+    cidadão, e pode ir para o log. Herda de RuntimeError por compatibilidade."""

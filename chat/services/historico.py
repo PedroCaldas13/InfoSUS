@@ -7,7 +7,7 @@ from django.utils import timezone
 
 from chat.models import Conversa, Interacao
 from chat.services.fonte import com_rodape_de_fonte
-from chat.services.orquestrador import RESPOSTA_SEM_INFORMACAO
+from chat.services.resultado import RESPOSTA_SEM_INFORMACAO
 
 SEM_BASE = "sem_base"  # pergunta permitida, mas a base oficial não sustenta resposta
 RETENCAO_PADRAO_DIAS = 90

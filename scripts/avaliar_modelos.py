@@ -287,8 +287,8 @@ def rodar(args) -> Path:
                     inicio = perf_counter()
                     try:
                         resultado = chat.responder(item["pergunta"])
-                        resposta = resultado["resposta"]
-                        resposta_bruta = resultado.get("resposta_bruta", resposta)
+                        resposta = resultado.resposta
+                        resposta_bruta = resultado.resposta_bruta or resposta
                         erro = None
                     except Exception as excecao:  # registra e segue
                         resposta, resposta_bruta, erro = "", "", str(excecao)

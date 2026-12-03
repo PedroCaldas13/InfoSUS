@@ -1,5 +1,5 @@
 """Avaliação de utilidade das respostas (RF007)."""
-from chat.services.orquestrador import RESPOSTA_SEM_INFORMACAO
+from chat.services.resultado import RESPOSTA_SEM_INFORMACAO
 
 
 class InteracaoNaoAvaliavel(Exception):

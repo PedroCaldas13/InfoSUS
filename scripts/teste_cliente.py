@@ -48,14 +48,14 @@ def main():
             inicio = perf_counter()
             resultado = chat.responder(pergunta)
             duracao = perf_counter() - inicio
-            print(resultado["resposta"])
+            print(resultado.resposta)
             print(f"Tempo de resposta: {duracao:.2f} s")
 
-            if resultado["fontes"]:
+            if resultado.fontes:
                 print("\nFontes:")
-                for fonte in resultado["fontes"]:
-                    numeros = ", ".join(f"[{n}]" for n in fonte["trechos"])
-                    print(f"{numeros} {fonte['titulo']} — {fonte['url']}")
+                for fonte in resultado.fontes:
+                    numeros = ", ".join(f"[{n}]" for n in fonte.trechos)
+                    print(f"{numeros} {fonte.titulo} — {fonte.url}")
 
 
 if __name__ == "__main__":

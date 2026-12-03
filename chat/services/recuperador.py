@@ -6,6 +6,8 @@ import psycopg
 from pgvector import Vector
 from pgvector.psycopg import register_vector
 
+from core.contratos import EmbeddingDePergunta, Trecho
+
 logger = logging.getLogger(__name__)
 
 CONSULTA_VETORIAL = """
@@ -126,7 +128,7 @@ def ler_distancia_maxima() -> float | None:
 class Recuperador:
     def __init__(
         self,
-        gerador,
+        gerador: EmbeddingDePergunta,
         conexao,
         k: int = 3,
         distancia_maxima: float | None = None,
@@ -143,7 +145,7 @@ class Recuperador:
         self.distancia_maxima = distancia_maxima
         self.ultimo_tempo_s = 0.0
 
-    def buscar(self, pergunta: str) -> list[tuple[str, str, str, float]]:
+    def buscar(self, pergunta: str) -> list[Trecho]:
         inicio = perf_counter()
         valores = self.gerador.gerar_pergunta(pergunta)
         parametros = {

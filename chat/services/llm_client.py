@@ -7,6 +7,8 @@ from time import perf_counter
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+from chat.services.falhas import FalhaDoLLM
+
 logger = logging.getLogger(__name__)
 
 
@@ -54,9 +56,9 @@ class ClienteLLM:
                 detalhe = str(json.loads(erro.read().decode("utf-8", errors="replace")).get("error", ""))[:200]
             except ValueError:
                 detalhe = ""
-            raise RuntimeError(f"Ollama retornou HTTP {erro.code}: {detalhe}") from erro
+            raise FalhaDoLLM(f"Ollama retornou HTTP {erro.code}: {detalhe}") from erro
         except (URLError, TimeoutError) as erro:
-            raise RuntimeError(f"Falha ao consultar o Ollama em {self.url_base}.") from erro
+            raise FalhaDoLLM(f"Falha ao consultar o Ollama em {self.url_base}.") from erro
 
         def segundos(chave: str) -> float:
             return resultado.get(chave, 0) / 1_000_000_000
@@ -80,7 +82,7 @@ class ClienteLLM:
 
         texto = resultado["message"]["content"].strip()
         if not texto:
-            raise RuntimeError("O modelo retornou uma resposta vazia.")
+            raise FalhaDoLLM("O modelo retornou uma resposta vazia.")
 
         logger.info("chamada ao LLM: %.2f s", perf_counter() - inicio)
         return texto

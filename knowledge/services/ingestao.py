@@ -16,6 +16,8 @@ import psycopg
 from pgvector import Vector
 from pgvector.psycopg import register_vector
 
+from core.contratos import EmbeddingDeTrecho
+
 PASTA_BD_VETORIAL = Path(__file__).resolve().parents[2] / "BDvetorial"
 
 
@@ -107,7 +109,7 @@ def indexar_documento(
     manifesto: dict,
     trechos: list[str],
     *,
-    gerador=None,
+    gerador: EmbeddingDeTrecho | None = None,
     conexao=None,
     aplicar_migracoes: bool = True,
 ) -> int:
