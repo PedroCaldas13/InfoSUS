@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="js/tema.js"></script>
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body data-logado-vai="chat.html">
@@ -16,7 +17,10 @@
   <main class="inicio">
     <header class="inicio-topo">
       <a class="marca marca-grande" href="index.html"><img src="img/logo.svg" alt="">InfoSUS</a>
-      <span class="selo" aria-label="Sistema Único de Saúde">SUS</span>
+      <div class="inicio-topo-acoes">
+        <button class="btn-icone btn-tema" type="button" data-alternar-tema aria-label="Mudar para o tema claro"><span class="tema-sol"><i data-icone="sol"></i></span><span class="tema-lua"><i data-icone="lua"></i></span></button>
+        <span class="selo" aria-label="Sistema Único de Saúde">SUS</span>
+      </div>
     </header>
 
     <section class="inicio-hero">

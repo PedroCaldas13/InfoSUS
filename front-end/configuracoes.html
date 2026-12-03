@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="js/tema.js"></script>
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
@@ -15,7 +16,10 @@
     <aside class="lateral-chat" id="lateral-chat" aria-label="Conversas">
       <div class="lc-topo">
         <a class="marca" href="index.html"><img src="img/logo.svg" alt=""><span>InfoSUS</span></a>
-        <button class="btn-icone" type="button" data-alternar-lateral aria-controls="lateral-chat" aria-expanded="true" aria-label="Fechar barra lateral"><i data-icone="barra-lateral"></i></button>
+        <div class="lc-topo-acoes">
+          <button class="btn-icone btn-tema" type="button" data-alternar-tema aria-label="Mudar para o tema claro"><span class="tema-sol"><i data-icone="sol"></i></span><span class="tema-lua"><i data-icone="lua"></i></span></button>
+          <button class="btn-icone" type="button" data-alternar-lateral aria-controls="lateral-chat" aria-expanded="true" aria-label="Fechar barra lateral"><i data-icone="barra-lateral"></i></button>
+        </div>
       </div>
       <nav class="lc-acoes" aria-label="Atalhos">
         <a class="lc-item lc-nova" href="chat.html" title="Nova conversa"><i data-icone="conversa-mais"></i><span>Nova conversa</span></a>
@@ -103,6 +107,15 @@
           </section>
         </div>
         <p class="vazio" id="config-carregando">Carregando...</p>
+
+        <section class="config-secao" aria-labelledby="titulo-aparencia">
+          <h2 id="titulo-aparencia">Aparência</h2>
+          <p>Escolha o tema do InfoSUS. A escolha fica guardada neste navegador.</p>
+          <div class="opcoes-tema" role="group" aria-label="Tema">
+            <button type="button" data-tema-opcao="escuro" aria-pressed="true"><i data-icone="lua"></i>Escuro</button>
+            <button type="button" data-tema-opcao="claro" aria-pressed="false"><i data-icone="sol"></i>Claro</button>
+          </div>
+        </section>
       </main>
     </div>
   </div>

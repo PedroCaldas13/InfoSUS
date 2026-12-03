@@ -95,3 +95,13 @@ def test_verificacao_detecta_pagina_fora_do_padrao(tmp_path):
     assert pagina.blocos_style == 1
     assert _locais(pagina.estilos) == ["outro.css"]
     assert pagina.lang is None and not pagina.viewport
+
+
+@pytest.mark.parametrize("caminho", PAGINAS, ids=_nome)
+def test_pagina_carrega_o_tema_antes_de_desenhar(caminho):
+    """Tema claro/escuro: js/tema.js no <head>, antes da folha de estilo, para não piscar."""
+    html = caminho.read_text(encoding="utf-8")
+    cabeca = html[:html.index("</head>")]
+    assert "js/tema.js" in cabeca, f"{_nome(caminho)}: falta js/tema.js no <head>"
+    assert cabeca.index("js/tema.js") < cabeca.index('rel="stylesheet" href'), _nome(caminho)
+    assert "data-alternar-tema" in html or "data-tema-opcao" in html, f"{_nome(caminho)}: falta o botão de tema"
