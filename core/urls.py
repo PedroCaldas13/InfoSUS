@@ -32,6 +32,8 @@ urlpatterns = [
     path("api/contas/eu", contas.eu),
     path("api/contas/recuperar", protegida(contas.recuperar)),
     path("api/contas/redefinir", protegida(contas.redefinir)),
+    path("api/contas/usuarios", contas.usuarios),
+    path("api/contas/usuarios/<int:id>", protegida(contas.usuario)),
     path("api/painel/indicadores", indicadores),
     path("api/documentos", documentos),
     path("", pagina),

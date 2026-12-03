@@ -82,8 +82,13 @@ python manage.py runserver    # abra http://localhost:8000 (ou informe outra por
 
 O servidor Django entrega tanto o front-end (`front-end/`) quanto a API em `/api/*`.
 Sem o `migrate`, cadastro e login falham com "Não foi possível cadastrar agora". O banco local fica em
-`infosus-local.sqlite3` (fora do Git). Para tornar uma conta administradora:
-`python manage.py shell -c "from django.contrib.auth.models import User; User.objects.filter(email='voce@exemplo.com').update(is_staff=True)"`.
+`infosus-local.sqlite3` (fora do Git).
+
+**Administradores, sem terminal.** Coloque o e-mail dos primeiros administradores no `.env`
+(`INFOSUS_ADMINS_INICIAIS=voce@exemplo.com,colega@exemplo.com`). Ao se cadastrar ou entrar com um desses
+e-mails, a conta vira administradora. A partir daí, em **Painel > Usuários** (`/admin/usuarios.html`), um
+administrador promove ou remove o acesso das outras contas. Em **Painel > Documentos** (`/admin/documentos.html`)
+envia PDFs e HTMLs oficiais, que passam por OCR, anonimização (Presidio) e indexação na base vetorial.
 
 O histórico de conversas respeita retenção automática configurável (`INFOSUS_RETENCAO_DIAS=90`) e exclusão
 sob demanda pelo usuário (botão **Excluir conversa** em `conversas.html` / `DELETE /api/chat/conversas`).

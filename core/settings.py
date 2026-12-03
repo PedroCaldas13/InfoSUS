@@ -21,6 +21,13 @@ REST_FRAMEWORK = {"DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRen
 USE_TZ = True
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+# Primeiros administradores (e-mails separados por vírgula). Quem entra ou se
+# cadastra com um desses e-mails vira administrador; os demais são promovidos
+# pela tela Usuários do painel, sem terminal.
+INFOSUS_ADMINS_INICIAIS = frozenset(
+    email.strip().casefold() for email in os.getenv("INFOSUS_ADMINS_INICIAIS", "").split(",") if email.strip()
+)
+
 # E-mail (recuperação de senha). Sem INFOSUS_EMAIL_HOST, o e-mail é impresso no
 # terminal do runserver, o que basta para desenvolvimento e testes.
 PASSWORD_RESET_TIMEOUT = 60 * 60  # o link de nova senha vale 1 hora

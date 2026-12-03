@@ -59,3 +59,8 @@ class NovaSenha(serializers.Serializer):
     def validate_senha(self, valor):
         """Recusa senha com emoji ou caractere de controle."""
         return validar_senha_sem_emoji(valor)
+
+
+class PerfilDeAcesso(serializers.Serializer):
+    """Corpo do PATCH /api/contas/usuarios/<id>: só aceita true ou false."""
+    admin = serializers.BooleanField()

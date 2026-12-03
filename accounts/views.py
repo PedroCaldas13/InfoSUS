@@ -1,11 +1,12 @@
 """Camada HTTP das contas: lê a requisição, chama os serviços e monta a resposta."""
-from django.contrib.auth import logout
+from django.contrib.auth import get_user_model, logout
 from django.core.cache import cache
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAdminUser
 from rest_framework.response import Response
 
-from accounts.serializers import Cadastro, Login, NovaSenha, PedidoDeRecuperacao
-from accounts.services import contas, recuperacao
+from accounts.serializers import Cadastro, Login, NovaSenha, PedidoDeRecuperacao, PerfilDeAcesso
+from accounts.services import administradores, contas, recuperacao
 from chat.services.limitador import LimitadorDeRequisicoes, chaves_cliente
 
 # Pedidos de recuperação de senha por sessão: evita usar o formulário para
@@ -80,3 +81,26 @@ def redefinir(request):
     if not recuperacao.redefinir_senha(dados["uid"], dados["token"], dados["senha"]):
         return Response({"erro": "Link inválido ou expirado. Peça um novo."}, status=400)
     return Response({"ok": True})
+
+
+@api_view(["GET"])
+@permission_classes([IsAdminUser])
+def usuarios(request):
+    """Lista as contas para a tela Usuários do painel. Só administradores."""
+    return Response(administradores.listar_usuarios(request.user))
+
+
+@api_view(["PATCH"])
+@permission_classes([IsAdminUser])
+def usuario(request, id):
+    """Promove ou remove o acesso de administrador ({"admin": true|false}).
+    404 conta inexistente; 409 regra impede (o próprio acesso ou admin fixo)."""
+    entrada = PerfilDeAcesso(data=request.data)
+    entrada.is_valid(raise_exception=True)
+    try:
+        alvo = administradores.definir_admin(id, entrada.validated_data["admin"], request.user)
+    except get_user_model().DoesNotExist:
+        return Response({"erro": "Conta não encontrada."}, status=404)
+    except administradores.AlteracaoNegada as erro:
+        return Response({"erro": str(erro)}, status=409)
+    return Response(administradores.resumo(alvo, request.user))

@@ -2,6 +2,7 @@
 from django.contrib.auth import authenticate, get_user_model, login
 from django.db import IntegrityError, transaction
 
+from accounts.services.administradores import promover_admin_inicial
 from chat.models import Conversa
 
 
@@ -40,8 +41,10 @@ def autenticar(request, identificador: str, senha: str):
 
 def entrar_na_conta(request, user) -> None:
     """Faz o login e leva para a conta as conversas que a pessoa teve como
-    visitante nesta sessão (o Django troca a chave da sessão no login)."""
+    visitante nesta sessão (o Django troca a chave da sessão no login).
+    Quem está em INFOSUS_ADMINS_INICIAIS vira administrador aqui."""
     sessao_anterior = request.session.session_key
+    promover_admin_inicial(user)
     login(request, user)
     if sessao_anterior:
         Conversa.objects.filter(usuario=None, sessao=sessao_anterior).update(usuario=user, sessao="")
