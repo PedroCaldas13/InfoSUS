@@ -144,6 +144,12 @@ const InfoSUSApi = (() => {
     });
   }
 
+  const USUARIOS_DEMO = [
+    { id: 1, nome: "Pedro", email: "pedro@exemplo.com", admin: true, fixo: true, voce: true, cadastro: "2026-11-01T10:00:00", ultimo_acesso: new Date().toISOString() },
+    { id: 2, nome: "Gabriel", email: "gabriel@exemplo.com", admin: true, fixo: false, voce: false, cadastro: "2026-11-05T14:30:00", ultimo_acesso: "2026-12-01T09:12:00" },
+    { id: 3, nome: "Maria", email: "maria@exemplo.com", admin: false, fixo: false, voce: false, cadastro: "2026-11-20T18:45:00", ultimo_acesso: null },
+  ];
+
   const DOCUMENTOS_DEMO = [
     { id: "d1", nome: "Manual de Vacinação.pdf", enviado: "2025-09-23", status: "processando" },
     { id: "d2", nome: "Cartilha SUS.pdf", enviado: "2025-09-20", status: "indexado" },
@@ -294,6 +300,28 @@ const InfoSUSApi = (() => {
           { util: false, comentario: "Faltou citar o documento do Ministério.", quando: new Date().toISOString() },
         ],
       };
+    },
+
+    // ---------- usuários (painel administrativo) ----------
+    async listarUsuarios() {
+      if (!DEMO) return http("GET", "/contas/usuarios");
+      return guardar.ler("infosus_usuarios", USUARIOS_DEMO);
+    },
+
+    async definirAdmin(id, admin) {
+      if (!DEMO) return http("PATCH", `/contas/usuarios/${encodeURIComponent(id)}`, { admin });
+      await esperar(300);
+      const contas = guardar.ler("infosus_usuarios", USUARIOS_DEMO);
+      const conta = contas.find((c) => c.id === id);
+      if (!admin && (conta.voce || conta.fixo)) {
+        const erro = new Error("Este acesso não pode ser removido pelo painel.");
+        erro.status = 409;
+        erro.dados = { erro: erro.message };
+        throw erro;
+      }
+      conta.admin = admin;
+      guardar.gravar("infosus_usuarios", contas);
+      return conta;
     },
 
     async listarDocumentos() {

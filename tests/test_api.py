@@ -26,7 +26,7 @@ from django.core import mail  # noqa: E402
 from django.core.cache import cache  # noqa: E402
 from django.core.management import call_command  # noqa: E402
 from django.db import connections  # noqa: E402
-from django.test import Client  # noqa: E402
+from django.test import Client, override_settings  # noqa: E402
 from django.test.utils import setup_test_environment  # noqa: E402
 
 from chat.services import composicao  # noqa: E402
@@ -643,6 +643,100 @@ def test_upload_que_falha_na_indexacao_devolve_503_e_marca_erro(client, admin, i
 
 def test_upload_exige_administrador(client, ingestao_falsa):
     assert enviar_documento(client).status_code in (401, 403)
+
+
+# ======================= painel: usuários e administradores =======================
+def criar_conta(email, admin=False, **extra):
+    from django.contrib.auth import get_user_model
+    return get_user_model().objects.create_user(email, email, "senha-forte-1", first_name=email.split("@")[0],
+                                                is_staff=admin, **extra)
+
+
+def mudar_perfil(client, conta, admin):
+    return client.patch(f"/api/contas/usuarios/{conta.pk}", {"admin": admin}, content_type="application/json")
+
+
+def test_lista_de_usuarios_so_para_admin(client):
+    comum = criar_conta("maria@saude.gov.br")
+    assert client.get("/api/contas/usuarios").status_code in (401, 403)
+    client.force_login(comum)
+    assert client.get("/api/contas/usuarios").status_code == 403
+    assert mudar_perfil(client, comum, True).status_code == 403
+
+
+def test_admin_promove_e_remove_outra_conta(client, admin):
+    maria = criar_conta("maria@saude.gov.br")
+    contas = client.get("/api/contas/usuarios").json()
+    assert [c["email"] for c in contas] == ["adm@saude.gov.br", "maria@saude.gov.br"]  # admins primeiro
+    assert contas[0]["voce"] and not contas[1]["admin"] and "password" not in contas[1]
+
+    r = mudar_perfil(client, maria, True)
+    assert r.status_code == 200 and r.json()["admin"] is True
+    maria.refresh_from_db()
+    assert maria.is_staff
+
+    r = mudar_perfil(client, maria, False)
+    assert r.status_code == 200 and r.json()["admin"] is False
+    maria.refresh_from_db()
+    assert not maria.is_staff
+
+
+def test_promovido_passa_a_acessar_o_painel_de_documentos(client, admin):
+    maria = criar_conta("maria@saude.gov.br")
+    outro = Client()
+    outro.force_login(maria)
+    assert outro.get("/api/documentos").status_code == 403
+    mudar_perfil(client, maria, True)
+    assert outro.get("/api/documentos").status_code == 200
+
+
+def test_admin_nao_remove_o_proprio_acesso(client, admin):
+    r = mudar_perfil(client, admin, False)
+    assert r.status_code == 409 and "próprio acesso" in r.json()["erro"]
+    admin.refresh_from_db()
+    assert admin.is_staff
+
+
+@override_settings(INFOSUS_ADMINS_INICIAIS=frozenset({"pedro@saude.gov.br"}))
+def test_admin_fixo_do_env_e_do_terminal_nao_e_removido(client, admin):
+    pedro = criar_conta("pedro@saude.gov.br", admin=True)
+    raiz = criar_conta("raiz@saude.gov.br", admin=True, is_superuser=True)
+    for conta in (pedro, raiz):
+        r = mudar_perfil(client, conta, False)
+        assert r.status_code == 409 and "fixo" in r.json()["erro"]
+    assert {c["email"] for c in client.get("/api/contas/usuarios").json() if c["fixo"]} == {
+        "pedro@saude.gov.br", "raiz@saude.gov.br"}
+
+
+def test_perfil_invalido_ou_conta_inexistente(client, admin):
+    maria = criar_conta("maria@saude.gov.br")
+    r = client.patch(f"/api/contas/usuarios/{maria.pk}", {"admin": "talvez"}, content_type="application/json")
+    assert r.status_code == 400
+    assert client.patch("/api/contas/usuarios/999999", {"admin": True},
+                        content_type="application/json").status_code == 404
+
+
+@override_settings(INFOSUS_ADMINS_INICIAIS=frozenset({"pedro@saude.gov.br", "gabriel@saude.gov.br"}))
+def test_email_do_env_vira_admin_no_cadastro_e_no_login(client):
+    from django.contrib.auth import get_user_model
+    r = post(client, "/api/contas/cadastrar", {"email": "Pedro@Saude.gov.br", "nome": "Pedro", "senha": "senha-forte-1"})
+    assert r.status_code == 201 and r.json()["admin"] is True
+
+    criar_conta("gabriel@saude.gov.br")  # conta criada antes de entrar na lista
+    outro = Client()
+    r = post(outro, "/api/contas/entrar", {"login": "gabriel@saude.gov.br", "senha": "senha-forte-1"})
+    assert r.status_code == 200 and r.json()["admin"] is True
+    assert get_user_model().objects.get(email="gabriel@saude.gov.br").is_staff
+
+    r = post(Client(), "/api/contas/cadastrar", {"email": "maria@saude.gov.br", "nome": "Maria", "senha": "senha-forte-1"})
+    assert r.json()["admin"] is False
+
+
+def test_pagina_de_usuarios_no_menu_do_painel(client):
+    for pagina in ("/admin/dashboard.html", "/admin/documentos.html", "/admin/usuarios.html"):
+        html = corpo_da_pagina(client, pagina)
+        assert 'href="usuarios.html"' in html and "em breve" not in html.split("Usuários")[1][:60]
+    assert "js/usuarios.js" in corpo_da_pagina(client, "/admin/usuarios.html")
 
 
 # ======================= segurança: validação de entradas =======================
