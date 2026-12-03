@@ -27,3 +27,16 @@ def test_instrucoes_exigem_trecho_que_responda_diretamente_e_frase_de_recusa():
     sistema = montar_prompt("x", [("t", "D", "u", 0.1)])[0]["content"]
     assert "DIRETAMENTE" in sistema
     assert "Não encontrei informação suficiente nos documentos consultados." in sistema
+
+
+def test_f17_instrucoes_pedem_resposta_direta_em_texto_corrido():
+    sistema = montar_prompt("x", [("t", "D", "u", 0.1)])[0]["content"]
+    assert "primeira frase responde DIRETAMENTE" in sistema
+    assert "sem JSON" in sistema and "sempre em português" in sistema
+
+
+def test_f17_resposta_so_com_citacoes_vira_recusa():
+    from chat.services.citacoes import so_citacoes
+    assert so_citacoes("As portarias tratam disso [1], [2], [3]") is False
+    assert so_citacoes("[1], [2], [3]") is True
+    assert so_citacoes(" [1],. [2]") is True

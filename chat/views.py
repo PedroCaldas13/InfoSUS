@@ -12,10 +12,14 @@ from .services import composicao
 from .services.avaliacao import InteracaoNaoAvaliavel, registrar_avaliacao
 from .services.consulta import ConsultaIndisponivel
 from .services.escopo import VerificadorEscopo
-from .services.falhas import FalhaDoFiltro
+from .services.falhas import FalhaDoFiltro, ServicoOcupado
 from .services.fonte import com_rodape_de_fonte
-from .services.historico import SEM_BASE, conversas_de, gravar_interacao, mensagens_de
+from .services.historico import SEM_BASE, conversas_de, gravar_interacao, mensagens_de, trocas_anteriores
 from .services.limitador import LimitadorDeRequisicoes, chaves_cliente
+
+
+# F9: segundos sugeridos ao cidadão (e no Retry-After) quando a fila do LLM está cheia.
+ESPERA_SE_OCUPADO_S = 5
 
 
 def minhas(request):
@@ -23,6 +27,15 @@ def minhas(request):
     if not request.user.is_authenticated and not request.session.session_key:
         request.session.create()
     return conversas_de(request.user, request.session.session_key)
+
+
+def filtrar_com_tema(filtro, pergunta: str) -> tuple[str, str]:
+    """(texto para gravar, texto para consultar). Filtros sem a versão "com tema" (dublês, outras
+    implementações) usam o mesmo texto anonimizado nos dois (F20)."""
+    if hasattr(filtro, "filtrar_com_tema"):
+        return filtro.filtrar_com_tema(pergunta)
+    texto = filtro.filtrar(pergunta)
+    return texto, texto
 
 
 def fora_do_escopo(motivo, conversa=None, interacao=None):
@@ -50,7 +63,7 @@ def perguntar(request):
     # 1. Anonimização: primeira etapa, antes de busca, LLM e banco (RN02, RF009).
     #    Se o filtro falhar, nada segue e nada é gravado (fail-closed).
     try:
-        texto = composicao.filtro_de_anonimizacao().filtrar(dados["pergunta"])
+        texto, texto_consulta = filtrar_com_tema(composicao.filtro_de_anonimizacao(), dados["pergunta"])
     except Exception as exc:
         logging.getLogger(__name__).error("Falha no filtro de anonimização (%s)", type(exc).__name__)
         return Response({"erro": "Não foi possível processar sua pergunta com segurança. Tente novamente."}, status=503)
@@ -63,7 +76,12 @@ def perguntar(request):
 
     # 3. Busca na base oficial e geração com citações (RN01, RN04).
     try:
-        resultado = composicao.servico_de_consulta().consultar(texto)
+        resultado = composicao.servico_de_consulta().consultar(texto_consulta, trocas_anteriores(conversa))
+    except ServicoOcupado:
+        # F9: fila do LLM cheia. Nada é gravado; o front avisa e devolve a pergunta ao campo.
+        return Response({"erro": "Muitas pessoas estão perguntando agora. Tente de novo em instantes.",
+                         "ocupado": True, "esperar_s": ESPERA_SE_OCUPADO_S}, status=503,
+                        headers={"Retry-After": str(ESPERA_SE_OCUPADO_S)})
     except ConsultaIndisponivel:
         return Response({"erro": "Serviço de consulta indisponível."}, status=503)
 
@@ -132,10 +150,10 @@ def feedback(request):
     dados = entrada.validated_data
     item = get_object_or_404(Interacao, pk=dados["resposta_id"], conversa__in=minhas(request))
     try:
-        registrar_avaliacao(item, composicao.filtro_de_anonimizacao(), dados["util"], dados.get("motivo"),
-                            dados.get("comentario", ""))
+        atualizada = registrar_avaliacao(item, composicao.filtro_de_anonimizacao(), dados["util"],
+                                         dados.get("motivo"), dados.get("comentario", ""))
     except InteracaoNaoAvaliavel:
         return Response({"erro": "Esta interação não tem resposta para avaliar."}, status=400)
     except FalhaDoFiltro:
         return Response({"erro": "Não foi possível registrar o comentário com segurança."}, status=503)
-    return Response({"ok": True})
+    return Response({"ok": True, "atualizada": atualizada})

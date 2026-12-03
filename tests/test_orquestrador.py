@@ -123,3 +123,57 @@ def test_citacao_com_palavra_antes_do_numero_e_normalizada():
     from chat.services.citacoes import validar_citacoes
     texto, removidas = validar_citacoes("Vale para todos [Trecho 1] e gestantes [Fonte 2, 9].", 3)
     assert texto == "Vale para todos [1] e gestantes [2]." and removidas == 1
+
+
+# ---------- F6 (relatório de testes): a conversa tem memória ----------
+def test_f06_pergunta_de_seguimento_busca_junto_com_a_anterior():
+    from chat.services.orquestrador import consulta_de_busca
+    historico = [("O que é o Tratamento Fora de Domicílio?", "É um instrumento [1].")]
+    assert consulta_de_busca("E quem tem direito a ele?", historico).startswith("O que é o Tratamento")
+    assert consulta_de_busca("Resuma o que você me respondeu antes.", historico).startswith("O que é o Tratamento")
+    nova = "Quais vacinas o SUS oferece para adultos com mais de sessenta anos?"
+    assert consulta_de_busca(nova, historico) == nova  # assunto novo, pergunta completa: sem mistura
+    assert consulta_de_busca("E quem tem direito a ele?", []) == "E quem tem direito a ele?"
+
+
+def test_f06_historico_vai_no_prompt_cortado_e_antes_da_pergunta():
+    from chat.services.prompt import montar_prompt
+    historico = [("O que é o TFD?", "Resposta longa " * 100)]
+    usuario = montar_prompt("E quem tem direito a ele?", [("t", "D", "u", 0.1)], historico)[1]["content"]
+    assert "Conversa até aqui" in usuario and "O que é o TFD?" in usuario
+    assert usuario.index("Conversa até aqui") < usuario.index("Pergunta: E quem tem direito")
+    assert len(usuario) < 1200  # a resposta anterior foi cortada
+    assert "Conversa até aqui" not in montar_prompt("x", [("t", "D", "u", 0.1)])[1]["content"]
+
+
+def test_f17_orquestrador_recusa_resposta_que_e_so_citacao():
+    from chat.services.orquestrador import OrquestradorDeChat
+
+    class Filtro:
+        def filtrar(self, t):
+            return t
+
+    class Busca:
+        def buscar(self, p):
+            return [("t", "D", "u", 0.1), ("t2", "D", "u", 0.2)]
+
+    class LLM:
+        def gerar_resposta(self, m):
+            return "[1], [2]."
+
+    assert OrquestradorDeChat(Filtro(), Busca(), LLM()).responder("O que é o SUS?").fora_escopo is True
+
+
+def test_f19_pergunta_em_outro_idioma_recebe_aviso_e_resposta_em_portugues():
+    cliente = ClienteFalso()
+    resultado = OrquestradorDeChat(FiltroFalso(), RecuperadorFalso(TRECHOS), cliente).responder(
+        "What are the rights of SUS users?")
+    assert resultado.resposta.startswith("Respondo em português.\n\n")
+    assert resultado.resposta.endswith("resposta [1]")
+    # o modelo é lembrado de responder em português mesmo com a pergunta em inglês
+    assert "português" in cliente.chamadas[0][0]["content"]
+
+
+def test_f19_pergunta_em_portugues_nao_recebe_aviso():
+    resultado = _com_resposta("Primeiro ponto [1].")
+    assert not resultado.resposta.startswith("Respondo em português")

@@ -6,7 +6,7 @@ from django.views.decorators.csrf import csrf_protect, ensure_csrf_cookie
 from accounts import views as contas
 from chat import views as chat
 from dashboard.views import indicadores
-from knowledge.views import documentos
+from knowledge.views import documento, documentos
 
 @ensure_csrf_cookie
 def pagina(request, arquivo="index.html"):
@@ -37,6 +37,7 @@ urlpatterns = [
     path("api/contas/usuarios/<int:id>", protegida(contas.usuario)),
     path("api/painel/indicadores", indicadores),
     path("api/documentos", documentos),
+    path("api/documentos/<uuid:id>", protegida(documento)),
     path("", pagina),
     re_path(r"^(?P<arquivo>(?:admin/)?[\w-]+\.html|(?:css|js|img)/[\w.-]+)$", pagina),
 ]

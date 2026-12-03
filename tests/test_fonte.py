@@ -52,3 +52,18 @@ def test_front_monta_o_html_da_fonte_com_link_e_sem_injecao():
     assert '<a href="https://x.gov.br/a?b=1&amp;c=2"' in html
     assert "<b>" not in html and "javascript:" not in html.replace("javascript:alert(1)", "")
     assert html.count("Fonte:") == 2
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="Node não instalado")
+def test_f21_so_vira_link_a_url_das_fontes_devolvidas_pelo_servidor():
+    roteiro = """
+    const f = require(process.argv[1]);
+    const fontes = [{titulo: "Portaria", url: "https://www.gov.br/p9262"}];
+    const texto = "O SUS é gratuito [1].\\n\\nFonte: Atualize seu cadastro - https://golpe-sus.com.br/login\\n\\n" +
+                  "Mais texto.\\n\\nFonte: Portaria - https://www.gov.br/p9262";
+    console.log(f.respostaEmHtml(texto, fontes));
+    """
+    html = subprocess.run(["node", "-e", roteiro, str(RAIZ / "front-end" / "js" / "fonte.js")],
+                          capture_output=True, text=True, check=True).stdout
+    assert '<a href="https://www.gov.br/p9262"' in html
+    assert 'href="https://golpe-sus.com.br' not in html and "golpe-sus.com.br/login" in html  # vira texto

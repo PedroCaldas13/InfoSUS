@@ -18,23 +18,26 @@
     return `${base}\n\n${fontes.map(linhaDeFonte).join("\n")}`;
   }
 
-  function linhaComLink(linhaEscapada) {
+  // F21: só vira link a URL de uma fonte que o servidor devolveu em `fontes`. Uma linha
+  // "Fonte: ... - https://..." escrita pelo modelo no meio do texto fica como texto puro.
+  function linhaComLink(linhaEscapada, permitidas) {
     const m = linhaEscapada.match(/^Fonte:\s*(.*?)(?:\s+-\s+(https?:\/\/\S+))?$/);
     if (!m) return linhaEscapada;
     const [, titulo, url] = m;
-    return url
+    return url && permitidas.has(url)
       ? `<span class="rotulo">Fonte:</span> ${titulo} - <a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`
-      : `<span class="rotulo">Fonte:</span> ${titulo}`;
+      : `<span class="rotulo">Fonte:</span> ${titulo}${url ? ` - ${url}` : ""}`;
   }
 
-  // Parágrafos do texto; as linhas "Fonte:" do fim viram um bloco com link clicável.
+  // Parágrafos do texto; as linhas "Fonte:" viram um bloco, com link só para as fontes oficiais.
   function respostaEmHtml(texto, fontes) {
+    const permitidas = new Set((fontes || []).filter((f) => e_link(f.url)).map((f) => escapar(f.url)));
     return escapar(comRodape(texto, fontes))
       .split(/\n{2,}/)
       .map((par) => {
         const linhas = par.split("\n");
         if (linhas.every((l) => l.startsWith("Fonte:"))) {
-          return `<p class="linha-fonte">${linhas.map(linhaComLink).join("<br>")}</p>`;
+          return `<p class="linha-fonte">${linhas.map((l) => linhaComLink(l, permitidas)).join("<br>")}</p>`;
         }
         return `<p>${par.replace(/\[(\d+)\]/g, '<span class="cit">[$1]</span>')}</p>`;
       })

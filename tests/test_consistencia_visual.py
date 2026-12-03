@@ -1,4 +1,5 @@
 """RNF006: as telas mantêm consistência visual (mesmos estilos e componentes em todas as páginas)."""
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -105,3 +106,15 @@ def test_pagina_carrega_o_tema_antes_de_desenhar(caminho):
     assert "js/tema.js" in cabeca, f"{_nome(caminho)}: falta js/tema.js no <head>"
     assert cabeca.index("js/tema.js") < cabeca.index('rel="stylesheet" href'), _nome(caminho)
     assert "data-alternar-tema" in html or "data-tema-opcao" in html, f"{_nome(caminho)}: falta o botão de tema"
+
+
+def test_f28_area_de_tabela_segura_textos_de_leitor_de_tela():
+    """F28: no celular a tabela rola dentro da própria área, sem rolagem horizontal na página.
+
+    Os textos só para leitor de tela (.sr) são absolutos; se a .tabela-area não for posicionada,
+    eles escapam da rolagem e alargam a página inteira (visto a 375px em Documentos e Usuários).
+    """
+    css = (FRONT / "css" / "estilo.css").read_text(encoding="utf-8")
+    regras = " ".join(re.findall(r"\.tabela-area\s*\{([^}]*)\}", css))
+    assert re.search(r"overflow(-x)?\s*:\s*auto", regras), "a .tabela-area precisa rolar sozinha"
+    assert re.search(r"position\s*:\s*relative", regras), "a .tabela-area precisa ser posicionada"

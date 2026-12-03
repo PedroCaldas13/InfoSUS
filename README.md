@@ -56,14 +56,19 @@ Os comandos abaixo rodam a partir da raiz do repositório.
 
 1. **Manifesto**: cada documento tem um JSON em `dados/manifestos/` com `id`, `title`,
    `url` (oficial, usada na citação), `date` (`dd/mm/aaaa`) e `path` (cópia local `.pdf` ou `.html`).
+   A Lei 8.080/1990 já tem manifesto (`lei_8080.json`), mas o arquivo não vem no repositório: salve a
+   página https://www.planalto.gov.br/ccivil_03/leis/l8080.htm como `dados/originais/l8080.htm`
+   (no navegador: Arquivo → Salvar como → "Página da Web, somente HTML") e rode os passos 2 e 3.
 2. **Extração e anonimização** → `dados/markdowns_extraidos/<id>.md`
    ```bash
    python knowledge/services/leitor.py
    ```
 3. **Chunking e indexação** no pgvector
    ```bash
-   # Indexar todos os 4 documentos oficiais (e aplicar migrações SQL pendentes) de uma só vez:
+   # Indexar todos os documentos oficiais (e aplicar migrações SQL pendentes) de uma só vez:
    python scripts/popular_base.py
+   # Pode rodar de novo sem medo: atualiza os mesmos documentos, pula o que já entrou pelo
+   # painel com a mesma URL e lista os manifestos que ainda não têm Markdown extraído.
 
    # Ou indexar um documento individualmente:
    python knowledge/tasks.py dados/manifestos/portaria_1.json dados/markdowns_extraidos/<id>.md
@@ -91,12 +96,69 @@ administrador promove ou remove o acesso das outras contas. Em **Painel > Docume
 envia PDFs e HTMLs oficiais, que passam por OCR, anonimização (Presidio) e indexação na base vetorial.
 O original de cada envio fica guardado em `dados/enviados/<sha256>.pdf|html` (fora do Git; outra pasta com
 `INFOSUS_PASTA_ENVIADOS` no `.env`), com URL, data e hash registrados. O mesmo arquivo enviado de novo é recusado
-(409), e um envio que falha na indexação não deixa o original guardado. Como o original ainda tem dados pessoais,
+(409), e um envio que falha na indexação não deixa o original guardado. A indexação roda em segundo plano: o
+documento aparece como **processando** e a página atualiza sozinha até virar **indexado** (ou **erro**); se o
+servidor reiniciar no meio, os pendentes são retomados. Na mesma tela dá para renomear e excluir documentos,
+inclusive os que entraram pelo `popular_base.py`. Como o original ainda tem dados pessoais,
 a pasta fica só no servidor, com acesso apenas do dono, e nunca é servida pelo site.
 
 O histórico de conversas respeita retenção automática configurável (`INFOSUS_RETENCAO_DIAS=90`) e exclusão
 sob demanda pelo usuário (botão **Excluir conversa** em `conversas.html` / `DELETE /api/chat/conversas`).
+O painel guarda à parte só métricas anônimas (data, se a resposta foi útil e o motivo), apagadas depois de
+`INFOSUS_RETENCAO_METRICAS_DIAS` (padrão 365), para os indicadores não zerarem quando alguém apaga o histórico.
 Na recuperação de senha, sem `INFOSUS_EMAIL_HOST` no `.env` o e-mail com o link é impresso no terminal do `runserver`.
+
+## Idioma
+
+O InfoSUS **responde sempre em português** (a base oficial é em português). Perguntas em **inglês ou espanhol**
+são aceitas: a resposta começa com "Respondo em português." e a busca usa uma margem de 0,03 no limiar de
+distância (`MARGEM_OUTRO_IDIOMA`, em `chat/services/recuperador.py`), porque a mesma pergunta em outro idioma
+fica um pouco mais longe dos trechos. A detecção (`chat/services/idioma.py`) conta palavras típicas de cada
+idioma; na dúvida (pergunta muito curta), trata como português. Outros idiomas seguem o fluxo normal. Mensagens
+de erro da API saem em português (`LANGUAGE_CODE = "pt-br"`), e a pergunta tem até 500 caracteres, o mesmo
+limite do campo do site.
+
+## Várias pessoas ao mesmo tempo
+
+O Ollama responde poucas perguntas de cada vez; as outras esperam. Para o site não passar dos 15 s do RNF001:
+
+1. **No Ollama**, permita respostas em paralelo. Cada vaga a mais reserva outro contexto do modelo na memória
+   (o uso cresce com o número de vagas), então comece com 2 e confira a memória com `ollama ps`:
+   ```bash
+   # Mac (app do Ollama): defina a variável e reabra o app
+   launchctl setenv OLLAMA_NUM_PARALLEL 2
+   # Linux (ollama serve no terminal)
+   OLLAMA_NUM_PARALLEL=2 ollama serve
+   # Windows (PowerShell): defina a variável de usuário e reabra o Ollama
+   setx OLLAMA_NUM_PARALLEL 2
+   ```
+2. **No `.env`**, use o mesmo número em `INFOSUS_LLM_SIMULTANEAS` (padrão 2). O site manda no máximo esse
+   tanto de perguntas ao Ollama; as demais entram numa fila. Quem esperar mais que `INFOSUS_LLM_ESPERA_MAXIMA_S`
+   (padrão 10 s) recebe "Muitas pessoas estão perguntando agora", e a pergunta volta para o campo, sem ser gravada.
+   Depois de 3 s de espera, o chat mostra "Sua pergunta está na fila…".
+3. **Meça** com o site rodando:
+   ```bash
+   python scripts/medir_concorrencia.py --simultaneas 4 --rodadas 2   # p90 deve ficar em até 15 s
+   ```
+   O resultado vai para `medicoes/concorrencia_<data>.json`. Se o p90 passar de 15 s, diminua a espera máxima
+   ou aumente as vagas (se houver memória).
+
+## Publicar num servidor
+
+No computador de desenvolvimento nada disso é necessário. No servidor, além do `.env` normal:
+
+| Variável | Para quê |
+|---|---|
+| `INFOSUS_PRODUCAO=1` | O site roda em HTTPS: cookies de sessão e CSRF só cifrados e HSTS (30 dias) |
+| `INFOSUS_HOSTS=infosus.exemplo.br` | Domínios aceitos (além de localhost) |
+| `INFOSUS_PROXY_CONFIAVEL=10.0.0.2` | IP do proxy reverso. Só dele o Django aceita `X-Forwarded-For` (IP real do cidadão, usado pelo limitador) e `X-Forwarded-Proto`; o proxy deve **sobrescrever** esses cabeçalhos, nunca repassar os do cliente |
+| `INFOSUS_CACHE=banco` ou `redis://…` | Limitador compartilhado entre processos (ex.: `gunicorn -w 4`). Com `banco`, rode `python manage.py createcachetable` uma vez |
+
+Em qualquer ambiente as respostas saem com `X-Frame-Options: DENY` (o site não abre dentro de outro site),
+`X-Content-Type-Options: nosniff` e `Referrer-Policy: same-origin`. Antes de publicar, confira com
+`python manage.py check --deploy`. Com a configuração acima sobram três avisos, de propósito: o redirecionamento
+de HTTP para HTTPS fica no proxy (W008), e HSTS para subdomínios e *preload* (W005, W021) dependem de quem
+administra o domínio. Um aviso sobre `SECRET_KEY` (W009) significa que a chave do `.env` é fraca: gere outra.
 
 ## Testes e verificação (CI)
 

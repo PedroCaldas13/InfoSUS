@@ -1,4 +1,6 @@
 """Camada HTTP das contas: lê a requisição, chama os serviços e monta a resposta."""
+import hashlib
+
 from django.contrib.auth import get_user_model, logout
 from django.core.cache import cache
 from rest_framework.decorators import api_view, permission_classes
@@ -12,6 +14,18 @@ from chat.services.limitador import LimitadorDeRequisicoes, chaves_cliente
 # Pedidos de recuperação de senha por sessão: evita usar o formulário para
 # disparar e-mails em massa.
 LIMITE_RECUPERACAO, JANELA_RECUPERACAO_S = 3, 15 * 60
+# Força bruta (relatório F7): 5 tentativas de login a cada 5 min por cliente e por e-mail;
+# 5 contas novas por hora por cliente.
+LIMITE_LOGIN, JANELA_LOGIN_S = 5, 5 * 60
+LIMITE_CADASTRO, JANELA_CADASTRO_S = 5, 60 * 60
+
+
+def _espera(request, prefixo: str, limite: int, janela_s: int, extras=()) -> int:
+    """Segundos que o cliente ainda precisa esperar (0 = pode seguir) para esta ação."""
+    if not request.session.session_key:
+        request.session.create()
+    return LimitadorDeRequisicoes(cache, limite, janela_s, janela_s).verificar_chaves(
+        [*chaves_cliente(request, prefixo), *extras])
 
 
 @api_view(["POST"])
@@ -20,6 +34,10 @@ def cadastrar(request):
     entrada = Cadastro(data=request.data)
     entrada.is_valid(raise_exception=True)
     dados = entrada.validated_data
+    # conta só os cadastros válidos: quem erra o formulário não gasta o limite
+    espera = _espera(request, "cadastro", LIMITE_CADASTRO, JANELA_CADASTRO_S)
+    if espera:
+        return Response({"esperar_s": espera, "erro": "Muitas contas criadas daqui. Tente mais tarde."}, status=429)
     try:
         user = contas.criar_usuario(dados["email"], dados["nome"], dados["senha"])
     except contas.EmailJaCadastrado:
@@ -33,6 +51,11 @@ def entrar(request):
     """Autentica por e-mail ou usuário e senha. Credenciais erradas devolvem 401."""
     entrada = Login(data=request.data)
     entrada.is_valid(raise_exception=True)
+    login = hashlib.sha256(entrada.validated_data["login"].strip().casefold().encode()).hexdigest()[:32]
+    espera = _espera(request, "entrar", LIMITE_LOGIN, JANELA_LOGIN_S, [f"entrar:login:{login}"])
+    if espera:
+        return Response({"esperar_s": espera,
+                         "erro": f"Muitas tentativas. Tente de novo em {espera} segundos."}, status=429)
     user = contas.autenticar(request, entrada.validated_data["login"], entrada.validated_data["senha"])
     if user is None:
         return Response({"erro": "Credenciais inválidas."}, status=401)

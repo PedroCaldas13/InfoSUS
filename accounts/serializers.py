@@ -1,4 +1,6 @@
 """Formato e validação dos dados que chegam nas rotas de contas."""
+from django.contrib.auth import get_user_model
+from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from rest_framework import serializers
 
@@ -27,6 +29,20 @@ class Cadastro(serializers.Serializer):
     def validate_senha(self, valor):
         """Recusa senha com emoji ou caractere de controle."""
         return validar_senha_sem_emoji(valor)
+
+    def validate(self, dados):
+        """Senha forte (relatório F8): validadores do Django, comparando com e-mail e nome."""
+        provisorio = get_user_model()(username=dados["email"], email=dados["email"], first_name=dados["nome"])
+        _exigir_senha_forte(dados["senha"], provisorio)
+        return dados
+
+
+def _exigir_senha_forte(senha: str, usuario=None) -> None:
+    """Aplica AUTH_PASSWORD_VALIDATORS; os motivos voltam no campo "senha", em português."""
+    try:
+        validate_password(senha, usuario)
+    except ValidationError as erro:
+        raise serializers.ValidationError({"senha": list(erro.messages)}) from None
 
 
 class Login(serializers.Serializer):
@@ -57,8 +73,10 @@ class NovaSenha(serializers.Serializer):
     senha = serializers.CharField(min_length=8, max_length=128, trim_whitespace=False)
 
     def validate_senha(self, valor):
-        """Recusa senha com emoji ou caractere de controle."""
-        return validar_senha_sem_emoji(valor)
+        """Recusa senha com emoji ou caractere de controle e senha fraca (relatório F8)."""
+        valor = validar_senha_sem_emoji(valor)
+        _exigir_senha_forte(valor)
+        return valor
 
 
 class PerfilDeAcesso(serializers.Serializer):

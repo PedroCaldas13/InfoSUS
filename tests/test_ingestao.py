@@ -55,6 +55,10 @@ class ConexaoVetorialSimulada:
         if "SELECT arquivo FROM schema_migrations" in compacto:
             itens = [(nome,) for nome in sorted(self.migracoes)]
             return types.SimpleNamespace(fetchall=lambda: itens)
+        if "SELECT id FROM documentos WHERE url" in compacto:
+            url, doc_id = params
+            achados = [(i,) for i, (_, u, _) in self.documentos.items() if u == url and str(i) != str(doc_id)]
+            return types.SimpleNamespace(fetchone=lambda: achados[0] if achados else None)
         if "INSERT INTO schema_migrations" in compacto:
             self.migracoes.add(params[0])
         elif "INSERT INTO documentos" in compacto:
@@ -205,3 +209,28 @@ def test_popular_base_indexa_todos_os_quatro_documentos_oficiais(tokenizer):
     assert resumo["trechos"] >= 100
     assert len(conn.documentos) == 4
     assert sum(len(v) for v in conn.trechos.values()) == resumo["trechos"]
+
+
+def test_f04_popular_base_nao_duplica_documento_enviado_pelo_painel(tokenizer):
+    """A CaSAPS entrou pelo painel (outro id, mesma URL): a carga pula o manifesto dela."""
+    from uuid import uuid4
+    conn = ConexaoVetorialSimulada()
+    url_casaps = "https://bvsms.saude.gov.br/bvs/publicacoes/carteira_servicos_atencao_primaria_saude_populacao.pdf"
+    conn.documentos[uuid4()] = ("carteira (painel)", url_casaps, None)
+    resumo = popular_base(conexao=conn, tokenizer=tokenizer, gerador=GeradorFalso())
+    assert resumo["documentos"] == 3 and len(resumo["ja_na_base"]) == 1
+    assert len(conn.documentos) == 4  # 3 do seed + o do painel, sem duplicar
+
+
+def test_f04_popular_base_pula_manifesto_sem_markdown_e_avisa(tokenizer, tmp_path):
+    import json
+    import shutil
+    from scripts.popular_base import PASTA_MANIFESTOS_PADRAO
+    pasta = tmp_path / "manifestos"
+    shutil.copytree(PASTA_MANIFESTOS_PADRAO, pasta)
+    (pasta / "novo.json").write_text(json.dumps({"id": "00000000-0000-0000-0000-000000000001", "title": "Novo",
+                                                 "url": "https://www.gov.br/x", "date": "01/01/2020",
+                                                 "path": "dados/originais/novo.pdf"}), encoding="utf-8")
+    resumo = popular_base(pasta_manifestos=pasta, conexao=ConexaoVetorialSimulada(), tokenizer=tokenizer,
+                          gerador=GeradorFalso())
+    assert "novo.json" in resumo["sem_markdown"] and resumo["documentos"] >= 4

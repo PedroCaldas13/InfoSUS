@@ -8,6 +8,8 @@ from pgvector import Vector
 from pgvector.psycopg import register_vector
 
 from core.contratos import EmbeddingDePergunta, Trecho
+from chat.services.idioma import e_outro_idioma
+from chat.services.siglas import expandir_para_busca
 
 logger = logging.getLogger(__name__)
 
@@ -112,6 +114,11 @@ def conectar() -> psycopg.Connection:
 
 
 PESO_TEXTUAL_PADRAO = 0.5
+# F19: perguntas em inglês ou espanhol ficam um pouco mais longe dos trechos em português.
+# Medido na base (03/12): assuntos do SUS chegaram a 0,208 em inglês e 0,187 em espanhol, e
+# assuntos de fora começaram em 0,198. Com 0,18 + 0,03 todas as do SUS passam; as de fora que
+# escapam param na validação de citações, como já acontece em português.
+MARGEM_OUTRO_IDIOMA = 0.03
 
 
 def ler_peso_textual() -> float:
@@ -156,6 +163,7 @@ class Recuperador:
         guarda o tempo em ultimo_tempo_s.
         """
         inicio = perf_counter()
+        pergunta = expandir_para_busca(pergunta)  # F3: sigla e nome por extenso acham os mesmos trechos
         valores = self.gerador.gerar_pergunta(pergunta)
         parametros = {
             "vetor": Vector(valores),
@@ -172,7 +180,8 @@ class Recuperador:
         logger.info("recuperação (embedding + busca): %.2f s", self.ultimo_tempo_s)
 
         if self.distancia_maxima is not None:
-            linhas = [linha for linha in linhas if linha[3] <= self.distancia_maxima]
+            limite = self.distancia_maxima + (MARGEM_OUTRO_IDIOMA if e_outro_idioma(pergunta) else 0)
+            linhas = [linha for linha in linhas if linha[3] <= limite]
         return linhas
 
 

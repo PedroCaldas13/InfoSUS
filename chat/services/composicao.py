@@ -27,6 +27,7 @@ def servico_de_consulta() -> ServicoDeConsulta:
     try:
         modelo_llm = os.environ["INFOSUS_LLM_MODEL"]  # lido antes: falha rápido, sem carregar modelos
         from chat.services import recuperador
+        from chat.services.fila_llm import FilaDoLLM, ler_configuracao
         from chat.services.llm_client import ClienteLLM
         from knowledge.services.embeddings import GeradorDeEmbeddings
 
@@ -37,7 +38,7 @@ def servico_de_consulta() -> ServicoDeConsulta:
         return ServicoDeConsulta(
             filtro=filtro_de_anonimizacao(),
             gerador=GeradorDeEmbeddings(),
-            cliente=ClienteLLM(modelo_llm),
+            cliente=FilaDoLLM(ClienteLLM(modelo_llm), *ler_configuracao()),  # F9: poucas por vez
             abrir_conexao=recuperador.conectar,
             criar_buscador=criar_buscador,
         )

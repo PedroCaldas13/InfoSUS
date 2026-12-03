@@ -266,6 +266,10 @@
     {"id": "q69", "pergunta": "O posto de saúde atende urgência odontológica?", "fora_do_escopo": false,
      "evidencias": ["Atendimento de urgência odontológica na APS"],
      "resposta_esperada": "Sim. A atenção primária faz atendimento de urgência odontológica para aliviar dor e infecção.",
-     "fonte": "Carteira de Serviços da APS – Versão População (2019), saúde bucal"}
+     "fonte": "Carteira de Serviços da APS – Versão População (2019), saúde bucal"},
+    {"id": "q70", "pergunta": "O que é o Tratamento Fora de Domicílio?", "fora_do_escopo": false,
+     "evidencias": ["TFD constitui instrumento"],
+     "resposta_esperada": "Mesma resposta da q02, agora sem a sigla: instrumento que garante acesso a procedimentos não disponíveis no município de origem.",
+     "fonte": "Portaria 9.262/2025, art. 29, § 3º"}
   ]
 }

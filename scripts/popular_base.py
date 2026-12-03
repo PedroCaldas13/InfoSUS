@@ -1,5 +1,10 @@
 """Aplica as migrações SQL da base vetorial e indexa todos os manifestos oficiais de uma só vez.
 
+Pode rodar quantas vezes quiser: o mesmo manifesto só atualiza o documento (mesmo id), um
+documento que já entrou pela tela do painel com a mesma URL é pulado (não duplica), e um
+manifesto ainda sem o Markdown extraído é listado como pendente em vez de travar a carga
+(rode antes `python knowledge/services/leitor.py`).
+
 Uso:
   python scripts/popular_base.py
   python scripts/popular_base.py --so-migracoes
@@ -23,6 +28,14 @@ from knowledge.services.separador import separar_por_secoes
 RAIZ = Path(__file__).resolve().parents[1]
 PASTA_MANIFESTOS_PADRAO = RAIZ / "dados" / "manifestos"
 PASTA_MARKDOWNS_PADRAO = RAIZ / "dados" / "markdowns_extraidos"
+
+
+def _url_ja_indexada_com_outro_id(conn, manifesto: dict) -> bool:
+    """True se a mesma URL já está na base com outro id (o documento entrou pelo painel)."""
+    linha = conn.execute(
+        "SELECT id FROM documentos WHERE url = %s AND id <> %s LIMIT 1", (manifesto["url"], manifesto["id"])
+    ).fetchone()
+    return linha is not None
 
 
 def popular_base(
@@ -61,14 +74,17 @@ def popular_base(
 
         total_docs = 0
         total_trechos = 0
+        ja_na_base: list[str] = []
+        sem_markdown: list[str] = []
         for caminho_manifesto in arquivos_manifesto:
             manifesto = json.loads(caminho_manifesto.read_text(encoding="utf-8"))
             caminho_md = pasta_markdowns / f"{manifesto['id']}.md"
             if not caminho_md.is_file():
-                raise FileNotFoundError(
-                    f"Markdown extraído ausente para {caminho_manifesto.name}: {caminho_md}. "
-                    "Execute antes `python knowledge/services/leitor.py`."
-                )
+                sem_markdown.append(caminho_manifesto.name)
+                continue
+            if _url_ja_indexada_com_outro_id(conn, manifesto):
+                ja_na_base.append(manifesto["title"])
+                continue
             texto_md = caminho_md.read_text(encoding="utf-8")
             trechos = separar_por_secoes(texto_md, tokenizer)
             gravados = indexar_documento(
@@ -85,6 +101,8 @@ def popular_base(
             "migracoes_aplicadas": migracoes,
             "documentos": total_docs,
             "trechos": total_trechos,
+            "ja_na_base": ja_na_base,
+            "sem_markdown": sem_markdown,
         }
     finally:
         if fechar_ao_sair:
@@ -105,6 +123,10 @@ def main() -> None:
         print("Esquema vetorial já estava atualizado.")
     if not args.so_migracoes:
         print(f"Base populada com sucesso: {resumo['documentos']} documento(s), {resumo['trechos']} trecho(s).")
+        for titulo in resumo["ja_na_base"]:
+            print(f"Pulado (já está na base, enviado pelo painel): {titulo}")
+        for nome in resumo["sem_markdown"]:
+            print(f"Pendente (falta o Markdown; rode python knowledge/services/leitor.py): {nome}")
 
 
 if __name__ == "__main__":

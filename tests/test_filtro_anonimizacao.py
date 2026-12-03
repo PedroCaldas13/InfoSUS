@@ -117,3 +117,50 @@ def test_falha_do_filtro_nao_devolve_o_texto_original():
     with pytest.raises(FalhaDoFiltro) as erro:
         FiltroAnonimizacao(AnalisadorQuebrado(), None).filtrar("Meu CPF é 123.456.789-09")
     assert "123.456.789-09" not in str(erro.value)
+
+
+# ---------- F5 (relatório de testes): dados que passavam pelo filtro ----------
+@pytest.mark.parametrize("pergunta, dado", [
+    ("Meu RG é 12.345.678-9, posso me vacinar?", "12.345.678-9"),
+    ("nasci em 12/03/1990, tenho direito?", "12/03/1990"),
+    ("Data de nascimento: 05/11/1985", "05/11/1985"),
+    ("meu CEP 49000000, qual a UBS?", "49000000"),
+    ("liga no telefone 3214-5678 pra marcar", "3214-5678"),
+    ("zap 99876-5432", "99876-5432"),
+    ("CNS 8980 0116 0660 009", "0660"),
+    ("CPF 529.982.247/25", "247/25"),
+])
+def test_f05_dados_pessoais_que_vazavam_sao_removidos(filtro, pergunta, dado):
+    assert dado not in filtro.filtrar(pergunta)
+
+
+@pytest.mark.parametrize("pergunta, termo", [
+    ("O que diz a Lei 8.080 de 1990?", "8.080"),
+    ("Explique a Portaria nº 9.262 de 30/12/2025", "9.262"),
+    ("Processo SEI 25000.123456/2024-11 sobre TFD", "25000.123456/2024-11"),
+    ("Qual o valor de R$ 1.234,56 da ajuda de custo?", "1.234,56"),
+    ("O que é o SAMU 192?", "192"),
+    ("O Disque Saúde 136 funciona 24h?", "136"),
+])
+def test_f05_numeros_do_sus_nao_viram_dado_pessoal(filtro, pergunta, termo):
+    assert termo in filtro.filtrar(pergunta)
+
+
+# ---------- achado na Fase 1: verbo no começo da frase virava <PERSON> ----------
+@pytest.mark.parametrize("pergunta, palavra", [
+    ("Quero saber como funciona o TFD", "Quero"),
+    ("Tenho febre de 39 graus, é dengue?", "Tenho"),
+    ("Preciso de um encaminhamento, como faço?", "Preciso"),
+    ("Gostaria de saber sobre a vacina da gripe", "Gostaria"),
+    ("Quem foi Sergio Arouca na reforma sanitária?", "Sergio Arouca"),
+    ("O que fez Oswaldo Cruz pela saúde pública?", "Oswaldo Cruz"),
+])
+def test_palavras_comuns_e_figuras_historicas_nao_viram_nome(filtro, pergunta, palavra):
+    assert palavra in filtro.filtrar(pergunta)
+
+
+# ---------- F20: a doença fica como tema da busca, sem o vínculo pessoal ----------
+def test_f20_tema_de_saude_fica_na_consulta_e_sai_do_que_e_gravado(filtro):
+    gravado, consulta = filtro.filtrar_com_tema("Tenho diabetes, tenho direito a insulina pelo SUS?")
+    assert "diabetes" not in gravado and "<DADO_DE_SAUDE>" in gravado
+    assert "diabetes" in consulta and "Tenho diabetes" not in consulta and "insulina" in consulta

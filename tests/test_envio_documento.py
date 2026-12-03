@@ -39,3 +39,28 @@ def test_data_invalida_e_recusada(data):
 def test_extensoes_aceitas_sao_as_que_o_leitor_sabe_preparar():
     from knowledge.services.leitor import PREPARADORES
     assert EXTENSOES_ACEITAS == set(PREPARADORES)
+
+
+# ---------- F14, F15 e F11 (relatório de testes) ----------
+def test_f14_data_de_publicacao_no_futuro_e_recusada():
+    from datetime import date, timedelta
+    amanha = (date.today() + timedelta(days=1)).strftime("%d/%m/%Y")
+    with pytest.raises(EnvioInvalido, match="futuro"):
+        validar_envio(URL, arquivo(), amanha)
+    assert validar_envio(URL, arquivo(), date.today().strftime("%d/%m/%Y"))
+
+
+@pytest.mark.parametrize("url", ["https://gov.br/saude/x.pdf", "https://www.gov.br/x", "https://bvsms.saude.gov.br/x"])
+def test_f15_dominio_gov_br_exato_tambem_vale(url):
+    assert validar_envio(url, arquivo(), "05/03/2024").url == url
+
+
+@pytest.mark.parametrize("titulo", ["", "   ", "Lei", "x" * 256])
+def test_f11_titulo_oficial_obrigatorio_entre_5_e_255(titulo):
+    with pytest.raises(EnvioInvalido, match="[Tt]ítulo"):
+        validar_envio(URL, arquivo(), "05/03/2024", titulo=titulo)
+
+
+def test_f11_titulo_vem_limpo_no_envio_valido():
+    envio = validar_envio(URL, arquivo(), "05/03/2024", titulo="  Portaria   GM/MS nº 9.262  ")
+    assert envio.titulo == "Portaria GM/MS nº 9.262"

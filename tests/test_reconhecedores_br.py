@@ -51,3 +51,11 @@ def test_modo_ingestao_exige_digito_verificador_e_chat_mascara_mesmo_errado():
     # Número com dígito verificador válido: ambos detectam
     texto_valido = "CPF 111.444.777-35 e CNS 700 0000 0000 0005"
     assert len(motor_doc.analyze(text=texto_valido, language="pt", entities=["BR_CPF", "BR_CNS"])) == 2
+
+
+def test_f12_telefone_plausivel_nao_aceita_numero_de_processo():
+    from core.reconhecedores_br import telefone_plausivel
+    assert telefone_plausivel("(79) 99876-5432") is True
+    assert telefone_plausivel("79 3214-5678") is True
+    assert telefone_plausivel("123.456.789-00") is False   # formato de CPF/processo
+    assert telefone_plausivel("3214-5678") is False        # sem DDD, na ingestão não dá para saber
