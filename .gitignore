@@ -22,3 +22,5 @@ Thumbs.db
 
 # Dados brutos: decidir com a equipe (PDFs grandes não deveriam ir para o Git)
 
+# Originais enviados pelo painel (podem ter dados pessoais; ficam só no servidor)
+dados/enviados/

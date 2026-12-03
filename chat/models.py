@@ -33,3 +33,10 @@ class Documento(models.Model):
     nome = models.CharField(max_length=255)
     enviado = models.DateField(auto_now_add=True)
     status = models.CharField(max_length=16, default="processando")
+    # original guardado em INFOSUS_PASTA_ENVIADOS (fora do Git): permite reprocessar,
+    # provar qual versão foi indexada e recusar o mesmo arquivo duas vezes
+    sha256 = models.CharField(max_length=64, blank=True, db_index=True)
+    tamanho = models.PositiveIntegerField(default=0)
+    url = models.URLField(max_length=500, blank=True)
+    data_documento = models.DateField(null=True, blank=True)
+    arquivo = models.CharField(max_length=255, blank=True)  # nome do arquivo dentro da pasta de enviados
