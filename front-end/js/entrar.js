@@ -17,7 +17,13 @@
     erro.textContent = mensagem || "";
     campo.setAttribute("aria-invalid", mensagem ? "true" : "false");
     if (mensagem) campo.setAttribute("aria-describedby", erro.id || (erro.id = `${campo.id}-erro`));
+    else campo.removeAttribute("aria-describedby");
     return !mensagem;
+  }
+
+  function focarPrimeiroInvalido(form) {
+    const invalido = form.querySelector('[aria-invalid="true"]');
+    if (invalido) invalido.focus();
   }
 
   function mensagem(form, texto, tipo) {
@@ -33,14 +39,9 @@
       const visivel = campo.type === "text";
       campo.type = visivel ? "password" : "text";
       b.innerHTML = icone(visivel ? "olho" : "olho-fechado");
+      b.setAttribute("aria-pressed", String(!visivel));
       b.setAttribute("aria-label", visivel ? "Mostrar senha" : "Ocultar senha");
     });
-  });
-
-  // foco no primeiro campo do formulário da página
-  document.addEventListener("DOMContentLoaded", () => {
-    const form = formLogin || formCadastro;
-    if (form) form.querySelector("input").focus();
   });
 
   const TEM_EMOJI = /\p{Extended_Pictographic}|\uFE0F|\u200D/u;
@@ -68,7 +69,7 @@
     if (!senha.value) ok = marcarErro(senha, "Informe sua senha.") && ok;
     else if (TEM_EMOJI.test(senha.value)) ok = marcarErro(senha, "Não use emojis na senha.") && ok;
     else marcarErro(senha, "");
-    if (!ok) return;
+    if (!ok) { focarPrimeiroInvalido(formLogin); return; }
 
     const botao = formLogin.querySelector("[type=submit]");
     botao.disabled = true;
@@ -97,7 +98,7 @@
       ? "A senha precisa ter pelo menos 8 caracteres."
       : TEM_EMOJI.test(senha.value) ? "A senha não pode conter emojis." : "";
     ok = marcarErro(senha, erroSenha) && ok;
-    if (!ok) return;
+    if (!ok) { focarPrimeiroInvalido(formCadastro); return; }
 
     const botao = formCadastro.querySelector("[type=submit]");
     botao.disabled = true;

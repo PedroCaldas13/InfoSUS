@@ -65,25 +65,26 @@
     </section>
 
     <!-- PT12 — Limite de requisições -->
-    <section id="limite" class="limite oculto" aria-live="assertive">
+    <section id="limite" class="limite oculto" aria-labelledby="limite-titulo">
       <i data-icone="relogio"></i>
-      <h2>Você atingiu o limite de requisições</h2>
+      <h2 id="limite-titulo" tabindex="-1">Você atingiu o limite de requisições</h2>
       <p>Para garantir a qualidade do serviço, seu acesso está temporariamente bloqueado.</p>
       <p>Tente novamente em:</p>
-      <div class="contagem" id="contagem" role="timer">00:00:00</div>
+      <div class="contagem" id="contagem" role="timer" aria-live="off">00:00:00</div>
       <a class="btn btn-contorno btn-largo" href="index.html" data-voltar="conversas.html" data-rotulo-logado="Voltar para as conversas">Voltar para a página inicial</a>
     </section>
 
     <form id="form-pergunta" class="compositor" autocomplete="off">
       <div class="compositor-caixa">
         <label class="sr" for="campo-pergunta">Digite sua pergunta</label>
-        <textarea id="campo-pergunta" maxlength="500" rows="2" placeholder="Digite sua pergunta..."></textarea>
+        <textarea id="campo-pergunta" maxlength="500" rows="2" placeholder="Digite sua pergunta..." aria-describedby="dica-envio"></textarea>
         <div class="compositor-acoes">
-          <span></span>
+          <span class="compositor-dica" id="dica-envio">Enter envia · Shift+Enter quebra linha</span>
           <button class="btn-enviar" type="submit" aria-label="Enviar pergunta" disabled><i data-icone="enviar"></i></button>
         </div>
       </div>
-      <div class="contador" id="contador" aria-live="polite">0/500</div>
+      <div class="contador" id="contador" aria-hidden="true">0/500</div>
+      <span class="sr" id="aviso-contador" role="status" aria-live="polite"></span>
     </form>
   </main>
   </div>
@@ -133,5 +134,6 @@
   <script src="js/lateral.js"></script>
   <script src="js/fonte.js"></script>
   <script src="js/chat.js"></script>
+  <script src="js/acessibilidade.js"></script>
 </body>
 </html>
