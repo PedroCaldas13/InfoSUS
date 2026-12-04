@@ -61,6 +61,8 @@ def popular_base(
             register_vector(conn)
 
         if so_migracoes:
+            if fechar_ao_sair:
+                conn.commit()
             return {"migracoes_aplicadas": migracoes, "documentos": 0, "trechos": 0}
 
         if gerador is None:
@@ -79,11 +81,12 @@ def popular_base(
         for caminho_manifesto in arquivos_manifesto:
             manifesto = json.loads(caminho_manifesto.read_text(encoding="utf-8"))
             caminho_md = pasta_markdowns / f"{manifesto['id']}.md"
-            if not caminho_md.is_file():
-                sem_markdown.append(caminho_manifesto.name)
-                continue
+            # Primeiro "já na base": um documento que entrou pelo painel não precisa de Markdown.
             if _url_ja_indexada_com_outro_id(conn, manifesto):
                 ja_na_base.append(manifesto["title"])
+                continue
+            if not caminho_md.is_file():
+                sem_markdown.append(caminho_manifesto.name)
                 continue
             texto_md = caminho_md.read_text(encoding="utf-8")
             trechos = separar_por_secoes(texto_md, tokenizer)
@@ -97,6 +100,11 @@ def popular_base(
             total_docs += 1
             total_trechos += gravados
 
+        # A conexão é transacional (autocommit=False): fechar sem commit desfaz tudo. Sem esta
+        # linha o script dizia "Base populada com sucesso" e não gravava nada (achado em 04/12).
+        # Quem passa a própria conexão (testes, outro script) decide o commit.
+        if fechar_ao_sair:
+            conn.commit()
         return {
             "migracoes_aplicadas": migracoes,
             "documentos": total_docs,
