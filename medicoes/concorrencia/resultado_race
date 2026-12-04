@@ -1,0 +1,134 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/yanrsa/Documentos/GitHub/InfoSUS/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/yanrsa/Documentos/GitHub/InfoSUS
+plugins: anyio-4.16.0, Faker-40.69.0
+collecting ... collected 2 items
+
+tests/test_race_condition.py::test_corrida_na_inicializacao_do_contador 
+Permitidas: 11
+Bloqueadas: 0
+FAILED
+tests/test_race_condition.py::test_corrida_na_verificacao_do_bloqueio 
+Permitidas após atingir o limite: 1
+Bloqueadas: 1
+FAILED
+
+=================================== FAILURES ===================================
+__________________ test_corrida_na_inicializacao_do_contador ___________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71a9db5d75c0>
+
+    def test_corrida_na_inicializacao_do_contador(monkeypatch):
+        cache, limitador = criar_limitador()
+    
+        pausada = Event()
+        liberar = Event()
+    
+        add_original = cache.add
+    
+        def add_controlado(chave, *args, **kwargs):
+            resultado = add_original(
+                chave, *args, **kwargs
+            )
+    
+            if chave == "limite:sessao-1:inicio" and resultado:
+                pausada.set()
+    
+                assert liberar.wait(timeout=10)
+    
+            return resultado
+    
+        monkeypatch.setattr(cache, "add", add_controlado)
+    
+        resultado_a, resultados_b = executar_intercalacao(
+            pausada,
+            liberar,
+            lambda: limitador.segundos_de_espera(
+                "sessao-1"
+            ),
+            lambda: [
+                limitador.segundos_de_espera("sessao-1")
+                for _ in range(10)
+            ],
+        )
+    
+        resultados = [resultado_a] + resultados_b
+    
+        permitidas = resultados.count(0)
+        bloqueadas = len(resultados) - permitidas
+    
+        print(f"\nPermitidas: {permitidas}")
+        print(f"Bloqueadas: {bloqueadas}")
+    
+>       assert permitidas == 10, (
+            f"Condição de corrida: {permitidas} "
+            "chamadas foram permitidas"
+        )
+E       AssertionError: Condição de corrida: 11 chamadas foram permitidas
+E       assert 11 == 10
+
+tests/test_race_condition.py:93: AssertionError
+___________________ test_corrida_na_verificacao_do_bloqueio ____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71a9db612150>
+
+    def test_corrida_na_verificacao_do_bloqueio(monkeypatch):
+        cache, limitador = criar_limitador()
+    
+        for _ in range(10):
+            assert limitador.segundos_de_espera(
+                "sessao-1"
+            ) == 0
+    
+        pausada = Event()
+        liberar = Event()
+    
+        get_original = cache.get
+    
+        def get_controlado(chave, *args, **kwargs):
+            resultado = get_original(
+                chave, *args, **kwargs
+            )
+    
+            if (
+                chave == "limite:sessao-1:bloqueio"
+                and not pausada.is_set()
+            ):
+                pausada.set()
+    
+                assert liberar.wait(timeout=10)
+    
+            return resultado
+    
+        monkeypatch.setattr(cache, "get", get_controlado)
+    
+        resultados = executar_intercalacao(
+            pausada,
+            liberar,
+            lambda: limitador.segundos_de_espera(
+                "sessao-1"
+            ),
+            lambda: limitador.segundos_de_espera(
+                "sessao-1"
+            ),
+        )
+    
+        permitidas = resultados.count(0)
+        bloqueadas = len(resultados) - permitidas
+    
+        print(f"\nPermitidas após atingir o limite: {permitidas}")
+        print(f"Bloqueadas: {bloqueadas}")
+    
+>       assert permitidas == 0, (
+            "Uma chamada foi permitida indevidamente "
+            "após atingir o limite"
+        )
+E       AssertionError: Uma chamada foi permitida indevidamente após atingir o limite
+E       assert 1 == 0
+
+tests/test_race_condition.py:149: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_race_condition.py::test_corrida_na_inicializacao_do_contador
+FAILED tests/test_race_condition.py::test_corrida_na_verificacao_do_bloqueio
+============================== 2 failed in 0.10s ===============================
