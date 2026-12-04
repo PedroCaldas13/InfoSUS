@@ -25,7 +25,7 @@
     if (!m) return linhaEscapada;
     const [, titulo, url] = m;
     return url && permitidas.has(url)
-      ? `<span class="rotulo">Fonte:</span> ${titulo} - <a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`
+      ? `<span class="rotulo">Fonte:</span> <a href="${url}" target="_blank" rel="noopener noreferrer">${titulo || url}<span class="sr"> (abre em nova aba)</span></a>`
       : `<span class="rotulo">Fonte:</span> ${titulo}${url ? ` - ${url}` : ""}`;
   }
 
@@ -39,7 +39,7 @@
         if (linhas.every((l) => l.startsWith("Fonte:"))) {
           return `<p class="linha-fonte">${linhas.map((l) => linhaComLink(l, permitidas)).join("<br>")}</p>`;
         }
-        return `<p>${par.replace(/\[(\d+)\]/g, '<span class="cit">[$1]</span>')}</p>`;
+        return `<p>${par.replace(/\[(\d+)\]/g, '<span class="cit" aria-label="Referência $1">[$1]</span>')}</p>`;
       })
       .join("");
   }

@@ -38,6 +38,8 @@
     topico = botao.dataset.topico;
     desenharTopicos(ultimasGerais);
     desenharRanking(ultimasGerais);
+    const focado = filtro.querySelector(`button[data-topico="${CSS.escape(topico)}"]`);
+    if (focado) focado.focus();
   });
 
   async function carregar() {
@@ -50,7 +52,7 @@
     document.getElementById("kpi-total").textContent = numero(d.total_perguntas);
     const v = d.variacao_percentual;
     document.getElementById("kpi-variacao").innerHTML = v == null ? "" :
-      `<span class="${v >= 0 ? "sobe" : ""}">${v >= 0 ? "↑" : "↓"} ${Math.abs(v)}%</span> vs. período anterior`;
+      `<span class="${v >= 0 ? "sobe" : ""}"><span aria-hidden="true">${v >= 0 ? "↑" : "↓"}</span> <span class="sr">${v >= 0 ? "aumento de " : "queda de "}</span>${Math.abs(v)}%</span> vs. período anterior`;
     document.getElementById("kpi-pos").textContent = numero(d.avaliacoes_positivas);
     document.getElementById("kpi-pos-pct").textContent = `${pct(pPos)} do total`;
     document.getElementById("kpi-neg").textContent = numero(d.avaliacoes_negativas);
@@ -74,7 +76,7 @@
     lista("motivos", (d.motivos || []).map((m) => `<li><span>${escaparHtml(m.motivo)}</span><b>${numero(m.quantidade)}</b></li>`),
       "Nenhuma avaliação negativa no período.");
     lista("comentarios", (d.comentarios || []).map((c) =>
-      `<li><span>${c.util ? "👍" : "👎"} ${escaparHtml(c.comentario)}</span></li>`), "Nenhum comentário no período.");
+      `<li><span><span aria-hidden="true">${c.util ? "👍" : "👎"}</span><span class="sr">${c.util ? "Avaliação positiva: " : "Avaliação negativa: "}</span> ${escaparHtml(c.comentario)}</span></li>`), "Nenhum comentário no período.");
     document.getElementById("leg-pos").textContent = pct(pPos);
     document.getElementById("leg-neg").textContent = pct(pNeg);
   }

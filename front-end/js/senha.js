@@ -9,6 +9,8 @@
     const erro = campo.closest(".grupo").querySelector(".erro");
     erro.textContent = texto || "";
     campo.setAttribute("aria-invalid", texto ? "true" : "false");
+    if (texto) campo.setAttribute("aria-describedby", erro.id || (erro.id = `${campo.id}-erro`));
+    else campo.removeAttribute("aria-describedby");
     return !texto;
   }
 
@@ -24,6 +26,7 @@
       const visivel = campo.type === "text";
       campo.type = visivel ? "password" : "text";
       b.innerHTML = icone(visivel ? "olho" : "olho-fechado");
+      b.setAttribute("aria-pressed", String(!visivel));
       b.setAttribute("aria-label", visivel ? "Mostrar senha" : "Ocultar senha");
     });
   });
@@ -32,7 +35,7 @@
   if (formRecuperar) formRecuperar.addEventListener("submit", async (e) => {
     e.preventDefault();
     const { email } = formRecuperar.elements;
-    if (!marcarErro(email, /^\S+@\S+\.\S+$/.test(email.value.trim()) ? "" : "E-mail inválido.")) return;
+    if (!marcarErro(email, /^\S+@\S+\.\S+$/.test(email.value.trim()) ? "" : "E-mail inválido.")) { email.focus(); return; }
     const botao = formRecuperar.querySelector("[type=submit]");
     botao.disabled = true;
     try {
@@ -60,7 +63,12 @@
       const { senha, confirma } = formRedefinir.elements;
       let ok = marcarErro(senha, senha.value.length >= 8 ? "" : "A senha precisa ter pelo menos 8 caracteres.");
       ok = marcarErro(confirma, confirma.value === senha.value ? "" : "As senhas não coincidem.") && ok;
-      if (!ok || !uid || !token) return;
+      if (!ok) {
+        const invalido = formRedefinir.querySelector('[aria-invalid="true"]');
+        if (invalido) invalido.focus();
+        return;
+      }
+      if (!uid || !token) return;
       const botao = formRedefinir.querySelector("[type=submit]");
       botao.disabled = true;
       try {

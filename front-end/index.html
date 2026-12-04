@@ -14,15 +14,16 @@
 </head>
 <body data-logado-vai="chat.html">
   <!-- PT01 — Tela inicial -->
-  <main class="inicio">
+  <div class="inicio">
     <header class="inicio-topo">
       <a class="marca marca-grande" href="index.html"><img src="img/logo.svg" alt="">InfoSUS</a>
       <div class="inicio-topo-acoes">
         <button class="btn-icone btn-tema" type="button" data-alternar-tema aria-label="Mudar para o tema claro"><span class="tema-sol"><i data-icone="sol"></i></span><span class="tema-lua"><i data-icone="lua"></i></span></button>
-        <span class="selo" aria-label="Sistema Único de Saúde">SUS</span>
+        <abbr class="selo" title="Sistema Único de Saúde">SUS</abbr>
       </div>
     </header>
 
+    <main id="conteudo-principal" tabindex="-1" style="flex:1;display:flex;flex-direction:column">
     <section class="inicio-hero">
       <div>
         <h1>Informação confiável sobre o <em>SUS</em>, na palma da sua mão.</h1>
@@ -66,12 +67,14 @@
       <div class="beneficio"><i data-icone="documento"></i>Baseada em<br>documentos do SUS</div>
       <div class="beneficio"><i data-icone="escudo"></i>Seguro e<br>confiável</div>
     </section>
+    </main>
 
     <footer class="inicio-rodape">InfoSUS · Sua dúvida, nossa missão.</footer>
-  </main>
+  </div>
 
   <script src="js/config.js"></script>
   <script src="js/icones.js"></script>
   <script src="js/api.js"></script>
+  <script src="js/acessibilidade.js"></script>
 </body>
 </html>

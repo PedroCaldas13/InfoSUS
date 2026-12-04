@@ -1,0 +1,226 @@
+/* InfoSUS — painel de acessibilidade (WCAG 2.2 AA / eMAG).
+   Carregado por js/acessibilidade.js. Usa as variáveis de css/estilo.css (:root). */
+
+/* ---------- Link "pular para o conteúdo" ---------- */
+.ia-pular {
+  position: fixed; top: 8px; left: 8px; z-index: 100;
+  transform: translateY(-200%);
+  background: var(--teal); color: var(--teal-texto);
+  padding: 10px 16px; border-radius: var(--raio-p);
+  font-weight: 700; text-decoration: none;
+}
+.ia-pular:focus { transform: none; }
+
+/* ---------- Região de avisos para leitores de tela ---------- */
+.ia-aviso-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Botão flutuante ---------- */
+.ia-botao {
+  position: fixed; right: 0; top: 40%; z-index: 60;
+  width: 48px; height: 48px; display: grid; place-items: center;
+  background: var(--teal); color: var(--teal-texto);
+  border: 0; border-radius: var(--raio) 0 0 var(--raio);
+  box-shadow: var(--sombra); cursor: pointer;
+}
+.ia-botao:hover { background: #5ef0d7; color: #04332c; }
+.ia-botao:focus-visible { outline: 3px solid var(--alerta); outline-offset: 2px; }
+.ia-botao svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Fundo clicável ao abrir o painel ---------- */
+.ia-backdrop {
+  position: fixed; inset: 0; z-index: 65;
+  background: rgba(3, 12, 26, .45);
+}
+.ia-backdrop[hidden] { display: none; }
+
+/* ---------- Painel (tamanhos isolados para permanecer utilizável em zoom 200%) ---------- */
+.ia-painel {
+  position: fixed; right: 12px; top: 12px; bottom: 12px; z-index: 70;
+  width: min(360px, calc(100vw - 24px));
+  display: flex; flex-direction: column;
+  background: var(--painel); color: var(--texto);
+  border: 1px solid var(--borda-forte); border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  font-family: var(--fonte); font-size: 15px !important; line-height: 1.5;
+}
+.ia-painel[hidden] { display: none; }
+.ia-painel .btn { font-size: 14px !important; min-height: 44px; }
+.ia-painel .link { font-size: 13px !important; }
+.ia-cabeca {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 12px 16px; border-bottom: 1px solid var(--borda);
+}
+.ia-cabeca h2 { margin: 0; font-size: 17px !important; letter-spacing: -.01em; }
+.ia-cabeca h2:focus { outline: 2px solid var(--teal); outline-offset: 4px; border-radius: 4px; }
+.ia-fechar {
+  width: 44px; height: 44px; display: grid; place-items: center;
+  background: none; border: 0; border-radius: var(--raio-p);
+  color: var(--texto-2); cursor: pointer;
+}
+.ia-fechar:hover { background: var(--realce); color: var(--texto); }
+.ia-fechar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.ia-corpo { padding: 12px 16px; overflow-y: auto; display: grid; gap: 10px; flex: 1; align-content: start; }
+.ia-rodape { padding: 12px 16px 16px; border-top: 1px solid var(--borda); display: grid; gap: 8px; }
+.ia-nota { margin: 0; font-size: 12px !important; color: var(--texto-2); line-height: 1.45; }
+.ia-nota kbd {
+  display: inline-block; padding: 1px 5px; border-radius: 4px;
+  border: 1px solid var(--borda-forte); background: var(--painel-2);
+  font-family: inherit; font-size: 11px !important; color: var(--texto);
+}
+
+/* Grupo: tamanho da fonte */
+.ia-grupo {
+  border: 1px solid var(--borda); border-radius: var(--raio-p);
+  background: var(--painel-2); padding: 12px; margin: 0; min-width: 0;
+}
+.ia-grupo legend { padding: 0 4px; font-weight: 600; font-size: 14px !important; color: var(--texto); }
+.ia-fonte { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin-top: 6px; }
+.ia-fonte output { min-width: 56px; text-align: center; font-weight: 700; font-size: 15px !important; color: var(--teal); font-variant-numeric: tabular-nums; }
+.ia-fonte .btn { padding: 0 8px; }
+
+/* Interruptores */
+.ia-opcao {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+  background: var(--painel-2); border: 1px solid var(--borda); border-radius: var(--raio-p);
+  padding: 10px 12px; min-height: 52px; cursor: pointer; color: var(--texto);
+  font-size: 14px !important;
+}
+.ia-opcao:hover { border-color: var(--borda-forte); background: var(--painel-3); }
+.ia-opcao-texto { flex: 1; display: grid; gap: 2px; }
+.ia-opcao-texto b { font-weight: 600; font-size: 14px !important; }
+.ia-opcao-texto small { color: var(--texto-2); font-size: 12px !important; line-height: 1.35; }
+.ia-chave {
+  position: relative; flex: none; width: 44px; height: 24px; border-radius: 999px;
+  background: var(--painel); border: 2px solid var(--texto-2); transition: background .15s, border-color .15s;
+}
+.ia-chave::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--texto-2); transition: transform .15s, background .15s;
+}
+.ia-opcao[aria-checked="true"] { border-color: var(--teal); }
+.ia-opcao[aria-checked="true"] .ia-chave { background: var(--teal); border-color: var(--teal); }
+.ia-opcao[aria-checked="true"] .ia-chave::after { transform: translateX(20px); background: var(--teal-texto); }
+
+/* ---------- Botão "Ouvir resposta" (Text-to-Speech pt-BR) ---------- */
+.ia-acoes-msg {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--borda);
+}
+.ia-ouvir {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 36px; padding: 4px 10px; border-radius: var(--raio-p);
+  border: 1px solid var(--borda-forte); background: var(--fundo-suave);
+  color: var(--teal); font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.ia-ouvir:hover { border-color: var(--teal); color: var(--texto); background: rgba(47, 224, 196, .12); }
+.ia-ouvir[aria-pressed="true"] {
+  background: var(--teal); color: var(--teal-texto); border-color: var(--teal);
+}
+.ia-ouvir svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+@media (max-width: 520px) {
+  .ia-painel { right: 6px; left: 6px; width: auto; top: 6px; bottom: 6px; }
+}
+@media print { .ia-botao, .ia-painel, .ia-backdrop, .ia-pular, .ia-ouvir { display: none !important; } }
+
+/* =====================================================================
+   EFEITOS NA PÁGINA  (classes aplicadas em <html> por js/acessibilidade.js)
+   ===================================================================== */
+
+/* ---------- Alto contraste: prevalece sobre tema claro e escuro (contraste >= 7:1) ---------- */
+html.ia-contraste,
+html[data-tema="claro"].ia-contraste {
+  --fundo: #000; --fundo-2: #000; --painel: #000; --painel-2: #050505; --painel-3: #111;
+  --borda: #fff; --borda-forte: #fff;
+  --texto: #fff; --texto-2: #fff; --texto-3: #f0f0f0;
+  --teal: #5ef0d7; --teal-2: #5ef0d7; --teal-claro: #c9fff6; --teal-texto: #000;
+  --azul: #8ec0ff; --azul-msg: #0a2a63;
+  --alerta: #ffc15e; --perigo: #ff8a8a; --sucesso: #5ee6ad;
+  --realce: rgba(255, 255, 255, .14);
+  --fundo-suave: #000; --topo: #000; --brilho: #000;
+  color-scheme: dark;
+}
+html.ia-contraste body { background: #000 !important; color: #fff; }
+html.ia-contraste .balao-usuario { border: 2px solid #fff; color: #fff; }
+html.ia-contraste .balao-usuario .hora, html.ia-contraste .hora { color: #fff; }
+html.ia-contraste .btn-contorno, html.ia-contraste .btn-contorno-teal, html.ia-contraste .btn-perigo { border-width: 2px; }
+html.ia-contraste .btn-contorno { border-color: #fff; color: #fff; }
+html.ia-contraste .btn-perigo { color: var(--perigo); border-color: var(--perigo); }
+html.ia-contraste .btn-perigo-solido { background: var(--perigo); color: #000 !important; border: 2px solid #fff; font-weight: 700; }
+html.ia-contraste .modal-claro { background: #000 !important; color: #fff !important; border: 2px solid #fff; }
+html.ia-contraste .modal-claro p { color: #fff !important; }
+html.ia-contraste .modal-claro .ok { background: var(--sucesso); color: #000; }
+html.ia-contraste .modal-claro .btn-primario { background: var(--teal); color: #000 !important; }
+html.ia-contraste .modal-claro .btn-contorno { background: #000; color: #fff !important; border-color: #fff !important; }
+html.ia-contraste .modal-claro .btn-contorno:hover { background: #1a1a1a; }
+html.ia-contraste .dica-ubs { background: #000 !important; color: #fff !important; border: 2px solid var(--alerta); }
+html.ia-contraste .avaliar { background: #000 !important; color: #fff !important; border: 2px solid var(--teal); }
+html.ia-contraste .avaliar .btn-icone { color: var(--teal) !important; border: 1px solid var(--teal); }
+html.ia-contraste .faixa-demo { background: #000 !important; color: var(--alerta) !important; border-bottom: 2px solid var(--alerta); }
+html.ia-contraste .contato-ajuda { background: #000; border: 2px solid var(--teal); color: #fff; }
+html.ia-contraste .ia-ouvir { background: #000; color: var(--teal); border: 2px solid var(--teal); }
+html.ia-contraste .ia-ouvir[aria-pressed="true"] { background: var(--teal); color: #000; }
+html.ia-contraste input, html.ia-contraste textarea, html.ia-contraste select { border-color: #fff !important; background: #000 !important; color: #fff !important; }
+html.ia-contraste ::placeholder { color: #e6e6e6; opacity: 1; }
+html.ia-contraste :focus-visible { outline: 3px solid var(--alerta) !important; outline-offset: 3px; }
+html.ia-contraste .ia-painel, html.ia-contraste .ia-grupo, html.ia-contraste .ia-opcao { border-width: 2px; }
+html.ia-contraste .ia-chave { border-color: #fff; }
+
+/* ---------- Maior espaçamento entre linhas (WCAG 1.4.12) ---------- */
+html.ia-espaco body :where(*:not(.ia-painel):not(.ia-painel *):not(.ia-botao):not(svg):not(svg *)) {
+  line-height: 1.9 !important;
+}
+html.ia-espaco body :where(p, li, dd, .balao) { letter-spacing: .02em; word-spacing: .12em; }
+html.ia-espaco body p { margin-bottom: 1.4em !important; }
+html.ia-espaco .balao p:last-child { margin-bottom: 0 !important; }
+
+/* ---------- Destaque de links ---------- */
+html.ia-links a[href], html.ia-links .link {
+  text-decoration: underline !important; text-decoration-thickness: 2px !important; text-underline-offset: 3px !important;
+  font-weight: 700 !important; color: var(--alerta) !important;
+  background: rgba(242, 163, 58, .14); outline: 2px solid var(--alerta); outline-offset: 2px; border-radius: 3px;
+}
+html.ia-links a[href]:hover, html.ia-links .link:hover { background: rgba(242, 163, 58, .3); }
+html.ia-links a.btn { background: none; outline-style: dashed; }
+html.ia-links a.btn-primario { background: var(--teal); color: var(--teal-texto) !important; }
+html.ia-links .ia-pular, html.ia-links .ia-pular:hover { color: var(--teal-texto) !important; background: var(--teal); }
+
+/* ---------- Modo de leitura: coluna estreita, sem elementos decorativos ---------- */
+html.ia-leitura body { background: var(--fundo-2) !important; }
+html.ia-leitura .inicio-ilustra, html.ia-leitura .avatar, html.ia-leitura .inicio-beneficios, html.ia-leitura .girando { display: none !important; }
+html.ia-leitura .inicio-hero { grid-template-columns: 1fr; }
+html.ia-leitura .inicio, html.ia-leitura .chat { max-width: 72ch; }
+html.ia-leitura .principal > * { max-width: 100ch; }
+html.ia-leitura .conversa { gap: 26px; }
+html.ia-leitura .msg, html.ia-leitura .msg-usuario { justify-content: flex-start; }
+html.ia-leitura .balao { max-width: 100%; width: 100%; border-radius: var(--raio-p); line-height: 1.8; }
+html.ia-leitura .balao, html.ia-leitura .inicio-hero p, html.ia-leitura .aviso { letter-spacing: .01em; }
+html.ia-leitura .balao p { margin-bottom: 1em; }
+html.ia-leitura .aviso, html.ia-leitura .avaliar, html.ia-leitura .chip, html.ia-leitura .fora-escopo, html.ia-leitura .avaliar-ok { margin-left: 0; }
+html.ia-leitura *, html.ia-leitura *::before, html.ia-leitura *::after { animation: none !important; transition: none !important; }
+html.ia-leitura .inicio-hero p { max-width: 68ch; }
+
+/* ---------- Otimização para leitor de tela: foco reforçado e sem movimento ---------- */
+html.ia-leitor :focus-visible { outline: 3px solid var(--alerta) !important; outline-offset: 3px; }
+html.ia-leitor *, html.ia-leitor *::before, html.ia-leitor *::after { animation-duration: .01ms !important; transition: none !important; scroll-behavior: auto !important; }
+
+/* O próprio painel não recebe o destaque de links */
+html.ia-links .ia-painel .link {
+  background: none; outline: 0; font-weight: 400 !important; color: var(--teal) !important;
+}
+
+/* ---------- Suporte nativo ao Modo de Alto Contraste do Windows (forced-colors) ---------- */
+@media (forced-colors: active) {
+  .ia-botao, .ia-painel, .ia-grupo, .ia-opcao, .ia-ouvir { border: 2px solid ButtonText; forced-color-adjust: auto; }
+  .ia-chave { border: 2px solid ButtonText; background: Canvas; }
+  .ia-chave::after { background: ButtonText; }
+  .ia-opcao[aria-checked="true"] { border: 2px solid Highlight; }
+  .ia-opcao[aria-checked="true"] .ia-chave { background: Highlight; border-color: Highlight; }
+  .ia-opcao[aria-checked="true"] .ia-chave::after { background: HighlightText; }
+  .opcao input { border: 2px solid ButtonText; }
+  .opcao input:checked::after { background: Highlight; }
+  :focus-visible { outline: 3px solid Highlight !important; outline-offset: 2px; }
+}

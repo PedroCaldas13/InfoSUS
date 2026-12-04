@@ -18,10 +18,11 @@
   }
 
   function acao(conta) {
-    if (!conta.admin) return `<button type="button" class="btn btn-contorno-teal" data-id="${conta.id}" data-admin="true">Tornar administrador</button>`;
+    const nome = escaparHtml(conta.nome);
+    if (!conta.admin) return `<button type="button" class="btn btn-contorno-teal" data-id="${conta.id}" data-admin="true" aria-label="Tornar ${nome} administrador">Tornar administrador</button>`;
     if (conta.voce) return '<small class="etiqueta">você</small>';
     if (conta.fixo) return '<small class="etiqueta" title="Definido no .env ou criado no terminal">fixo</small>';
-    return `<button type="button" class="btn btn-perigo" data-id="${conta.id}" data-admin="false">Remover acesso</button>`;
+    return `<button type="button" class="btn btn-perigo" data-id="${conta.id}" data-admin="false" aria-label="Remover acesso administrativo de ${nome}">Remover acesso</button>`;
   }
 
   function desenhar() {
@@ -60,6 +61,8 @@
       const atualizada = await InfoSUSApi.definirAdmin(conta.id, admin);
       contas = contas.map((c) => (c.id === atualizada.id ? atualizada : c));
       desenhar();
+      const botaoNovo = corpo.querySelector(`button[data-id="${CSS.escape(String(conta.id))}"]`);
+      if (botaoNovo) botaoNovo.focus();
     } catch (e) {
       erro.textContent = mensagemDoServidor(e, "Não foi possível alterar o perfil. Tente novamente.");
       botao.disabled = false;

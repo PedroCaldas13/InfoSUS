@@ -513,14 +513,49 @@ function prepararCabecalho() {
   document.querySelectorAll("[data-sair]").forEach((b) =>
     b.addEventListener("click", async () => { await InfoSUSApi.sair(); location.href = b.dataset.sair; })
   );
-  // menu lateral no celular
+  // menu lateral no celular (acessível: inert quando oculto, Esc, backdrop e foco)
   const botaoMenu = document.querySelector(".btn-menu");
   const lateral = document.querySelector(".lateral");
   if (botaoMenu && lateral) {
+    const mq = window.matchMedia("(max-width: 860px)");
+    const backdrop = document.createElement("div");
+    backdrop.className = "lateral-backdrop";
+    backdrop.setAttribute("aria-hidden", "true");
+    lateral.after(backdrop);
+
+    const sincronizarMenu = () => {
+      const aberta = lateral.classList.contains("aberta");
+      const mobile = mq.matches;
+      lateral.inert = mobile && !aberta;
+      backdrop.classList.toggle("aberto", mobile && aberta);
+      botaoMenu.setAttribute("aria-expanded", String(aberta));
+      botaoMenu.setAttribute("aria-label", aberta ? "Fechar menu" : "Abrir menu");
+    };
+    const fecharMenu = (devolverFoco = false) => {
+      if (!lateral.classList.contains("aberta")) return;
+      lateral.classList.remove("aberta");
+      sincronizarMenu();
+      if (devolverFoco) botaoMenu.focus();
+    };
     botaoMenu.addEventListener("click", () => {
-      const aberta = lateral.classList.toggle("aberta");
-      botaoMenu.setAttribute("aria-expanded", aberta);
+      const abrir = !lateral.classList.contains("aberta");
+      lateral.classList.toggle("aberta", abrir);
+      sincronizarMenu();
+      if (abrir) {
+        const primeiro = lateral.querySelector("a, button");
+        if (primeiro) primeiro.focus();
+      }
     });
+    backdrop.addEventListener("click", () => fecharMenu(true));
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && lateral.classList.contains("aberta")) {
+        ev.preventDefault();
+        fecharMenu(true);
+      }
+    });
+    if (mq.addEventListener) mq.addEventListener("change", sincronizarMenu);
+    window.addEventListener("hashchange", () => fecharMenu(false));
+    sincronizarMenu();
   }
 }
 

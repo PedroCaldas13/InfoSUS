@@ -9,6 +9,7 @@
   const campo = $("#campo-pergunta");
   const botaoEnviar = form.querySelector("button[type=submit]");
   const contador = $("#contador");
+  const avisoContador = $("#aviso-contador");
   const modalObrigado = $("#modal-obrigado");
   const modalMotivo = $("#modal-motivo");
   const formMotivo = $("#form-motivo");
@@ -16,12 +17,21 @@
   let conversaId = null;
   let ocupado = false;
   let avaliacaoAtual = null; // { respostaId, caixa }
+  let ultimoMarcoContador = 0;
+  let ultimoFeedbackOk = null;
 
   // ---------- campo de pergunta ----------
   function atualizarCampo() {
     const n = campo.value.length;
     contador.textContent = `${n}/${MAX}`;
     contador.classList.toggle("cheio", n >= MAX);
+    if (avisoContador) {
+      const marco = n >= MAX ? 500 : n >= 480 ? 480 : n >= 450 ? 450 : 0;
+      if (marco !== ultimoMarcoContador) {
+        ultimoMarcoContador = marco;
+        avisoContador.textContent = marco ? `Restam ${MAX - n} caracteres de ${MAX}.` : "";
+      }
+    }
     botaoEnviar.disabled = ocupado || !campo.value.trim();
     campo.style.height = "auto";
     campo.style.height = Math.min(campo.scrollHeight, 180) + "px";
@@ -266,7 +276,7 @@
     div.className = "fora-escopo";
     div.setAttribute("role", "alert");
     div.innerHTML = `
-      <header><span class="icone-alerta">${icone(t.icone || "alerta")}</span><h3>${escaparHtml(t.titulo)}</h3></header>
+      <header><span class="icone-alerta">${icone(t.icone || "alerta")}</span><h2>${escaparHtml(t.titulo)}</h2></header>
       <p>${escaparHtml(t.texto)}</p>
       ${(t.contatos || []).map((c) => `
         <a class="contato-ajuda" href="${escaparHtml(c.href)}"${c.href.startsWith("http") ? ' target="_blank" rel="noopener noreferrer"' : ""}>
@@ -306,6 +316,7 @@
     const { caixa } = avaliacaoAtual;
     const ok = document.createElement("div");
     ok.className = "avaliar-ok";
+    ok.setAttribute("tabindex", "-1");
     ok.setAttribute("role", "status");
     ok.innerHTML = `${icone("check")} <span>${texto}</span>
       <button class="link" type="button">Mudar avaliação</button>`;
@@ -315,6 +326,7 @@
       caixa.querySelector("[data-util]").focus();
     });
     caixa.replaceWith(ok);
+    ultimoFeedbackOk = ok;
     avaliacaoAtual = null;
   }
 
@@ -348,10 +360,16 @@
     concluirAvaliacao(reavaliando() ? "Avaliação atualizada: não foi útil." : "Obrigado! Sua avaliação foi registrada.");
     InfoSUSApi.avaliar(respostaId, false, motivo, comentario).catch(console.error);
   });
-  // fecha ao clicar fora do conteúdo
-  [modalObrigado, modalMotivo].forEach((m) =>
-    m.addEventListener("click", (e) => { if (e.target === m) m.close(); })
-  );
+  // fecha ao clicar fora do conteúdo e devolve o foco ao concluir avaliação
+  [modalObrigado, modalMotivo].forEach((m) => {
+    m.addEventListener("click", (e) => { if (e.target === m) m.close(); });
+    m.addEventListener("close", () => {
+      if (ultimoFeedbackOk && ultimoFeedbackOk.isConnected) {
+        ultimoFeedbackOk.focus();
+        ultimoFeedbackOk = null;
+      }
+    });
+  });
 
   // ---------- PT12: limite ----------
   function mostrarLimite(segundos) {
@@ -359,6 +377,8 @@
     form.classList.add("oculto");
     const painel = $("#limite");
     painel.classList.remove("oculto");
+    const tituloLimite = $("#limite-titulo");
+    if (tituloLimite) tituloLimite.focus();
     const contagem = $("#contagem");
     const fim = Date.now() + segundos * 1000;
     const tique = () => {
