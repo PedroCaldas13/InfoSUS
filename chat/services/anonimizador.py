@@ -157,7 +157,22 @@ class FiltroAnonimizacao:
     def _detectar(self, texto: str):
         """Dados pessoais achados, sem os falsos nomes (termos do SUS, palavras comuns)."""
         deteccoes = self.analisador.analyze(text=texto, language="pt", entities=self.entidades)
-        return [d for d in deteccoes if not (d.entity_type == "PERSON" and _nao_e_nome(texto[d.start:d.end]))]
+        return [d for d in deteccoes if not (d.entity_type == "PERSON" and (
+            _nao_e_nome(texto[d.start:d.end]) or self._palavra_comum_no_comeco(texto, d)))]
+
+    def _palavra_comum_no_comeco(self, texto: str, deteccao) -> bool:
+        """True se o "nome" é uma palavra só, no começo de uma frase, e deixa de ser nome quando
+        escrito em minúscula. O NER toma por nome qualquer palavra com maiúscula no começo
+        ("Quantas", "Consultas", "Enfermeiros"); um nome de verdade ("Maria", "Pedro") continua
+        sendo achado em minúscula. Uma lista de palavras nunca cobriria todos os casos.
+        """
+        palavra = texto[deteccao.start:deteccao.end]
+        antes = texto[:deteccao.start].rstrip()
+        if not re.fullmatch(r"[A-ZÀ-Ý][a-zà-ÿ]+", palavra) or (antes and antes[-1] not in ".!?:;\n"):
+            return False
+        minuscula = texto[:deteccao.start] + palavra.lower() + texto[deteccao.end:]
+        nomes = self.analisador.analyze(text=minuscula, language="pt", entities=["PERSON"])
+        return not any(n.start < deteccao.end and deteccao.start < n.end for n in nomes)
 
     def filtrar(self, texto: str) -> str:
         """Devolve o texto com dados pessoais trocados por marcadores como

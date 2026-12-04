@@ -159,6 +159,31 @@ def test_palavras_comuns_e_figuras_historicas_nao_viram_nome(filtro, pergunta, p
     assert palavra in filtro.filtrar(pergunta)
 
 
+# ---------- achado na bateria de 04/12: outras palavras comuns no começo viravam <PERSON> ----------
+# Uma lista de palavras nunca fica completa ("Quantas", "Consultas", "Enfermeiros" escaparam dela).
+# A regra geral: um "nome" de uma palavra só, no começo da frase, que deixa de ser nome quando
+# escrito em minúscula, é palavra comum.
+@pytest.mark.parametrize("pergunta, palavra", [
+    ("Quantas doses da vacina de HPV o SUS oferece?", "Quantas"),
+    ("Quantas consultas de pré-natal o SUS garante?", "Quantas"),
+    ("Consultas com especialista precisam de encaminhamento?", "Consultas"),
+    ("Enfermeiros podem pedir exames na UBS?", "Enfermeiros"),
+])
+def test_palavra_comum_no_comeco_da_frase_nao_vira_nome(filtro, pergunta, palavra):
+    assert palavra in filtro.filtrar(pergunta)
+
+
+@pytest.mark.parametrize("pergunta, nome", [
+    ("Maria tem direito ao TFD?", "Maria"),
+    ("Pedro precisa de encaminhamento?", "Pedro"),
+    ("Carlos tem diabetes, pode pegar insulina?", "Carlos"),
+    ("Severino tomou a vacina?", "Severino"),
+    ("Gabriel está internado, quem autoriza a transferência?", "Gabriel"),
+])
+def test_nome_de_verdade_no_comeco_da_frase_continua_removido(filtro, pergunta, nome):
+    assert nome not in filtro.filtrar(pergunta)
+
+
 # ---------- F20: a doença fica como tema da busca, sem o vínculo pessoal ----------
 def test_f20_tema_de_saude_fica_na_consulta_e_sai_do_que_e_gravado(filtro):
     gravado, consulta = filtro.filtrar_com_tema("Tenho diabetes, tenho direito a insulina pelo SUS?")
