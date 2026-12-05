@@ -1,0 +1,13 @@
+Painel de acessibilidade — InfoSUS
+
+Copie a pasta front-end/ deste zip por cima da front-end/ do projeto (mesmos caminhos).
+
+Arquivos novos:
+  front-end/css/acessibilidade.css   estilo do painel (usa as variáveis do estilo.css)
+  front-end/js/acessibilidade.js     lógica do painel (carrega o CSS sozinho)
+
+Arquivos alterados (apenas 1 linha <script src=".../acessibilidade.js"> antes de </body>):
+  todas as páginas .html de front-end/ e front-end/admin/
+
+Nenhuma função, banco de dados, API, estilo.css ou estrutura de página foi alterado.
+Preferências salvas no navegador (localStorage, chave "infosus.acessibilidade").
