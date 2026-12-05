@@ -1,0 +1,500 @@
+Execução 1 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 2 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 3 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 4 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 5 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 6 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 7 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 8 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 9 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 10 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 11 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 12 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 13 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 14 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 15 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 16 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.05s
+Execução 17 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 18 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 19 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.05s
+Execução 20 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 21 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 22 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 23 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 24 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 25 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 26 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 27 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.05s
+Execução 28 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 29 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 30 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 31 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 32 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 33 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 34 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 35 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.05s
+Execução 36 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 37 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 38 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 39 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 40 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 41 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.05s
+Execução 42 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 43 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 44 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 45 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 46 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 47 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.05s
+Execução 48 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 49 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 50 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 51 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.05s
+Execução 52 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 53 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 54 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 55 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 56 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.05s
+Execução 57 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 58 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.05s
+Execução 59 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.05s
+Execução 60 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.05s
+Execução 61 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 62 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.05s
+Execução 63 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 64 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 65 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 66 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 67 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 68 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 69 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 70 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 71 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 72 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 73 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 74 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 75 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 76 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 77 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 78 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 79 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 80 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 81 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 82 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 83 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 84 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 85 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 86 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 87 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 88 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 89 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 90 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 91 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 92 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 93 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 94 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 95 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 96 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.05s
+Execução 97 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 98 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.05s
+Execução 99 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
+Execução 100 de 100
+Permitidas: 10
+Bloqueadas: 10
+.
+1 passed in 0.06s
