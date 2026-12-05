@@ -98,17 +98,23 @@ class LimitadorDeRequisicoes:
         if bloqueado_desde is not None:
             return max(1, math.ceil(self.bloqueio_s - (agora - bloqueado_desde)))
 
-        # A primeira mensagem da janela marca o início; as duas chaves
-        # expiram juntas no fim da janela.
+        # A primeira mensagem da janela marca o início; as duas chaves expiram juntas no fim da
+        # janela. A contagem é criada com add (nunca set): com set, uma requisição que criou a
+        # janela e atrasou zerava a contagem que outras já tinham feito, e passava uma a mais.
         if self.cache.add(chave_inicio, agora, self.janela_s):
-            self.cache.set(chave_contagem, 0, self.janela_s)
+            self.cache.add(chave_contagem, 0, self.janela_s)
         try:
             contagem = self.cache.incr(chave_contagem)
-        except ValueError:  # a contagem expirou entre as duas leituras
-            self.cache.set(chave_contagem, 1, self.janela_s)
-            contagem = 1
+        except ValueError:  # a contagem ainda não existe ou expirou entre as duas leituras
+            self.cache.add(chave_contagem, 0, self.janela_s)
+            contagem = self.cache.incr(chave_contagem)
 
         if contagem <= self.limite:
+            # Outra requisição pode ter passado do limite (e zerado a janela) depois da primeira
+            # verificação: confere o bloqueio de novo antes de liberar.
+            bloqueado_desde = self.cache.get(chave_bloqueio)
+            if bloqueado_desde is not None:
+                return max(1, math.ceil(self.bloqueio_s - (agora - bloqueado_desde)))
             return 0
         # Passou do limite: bloqueia e zera a janela, para recomeçar depois.
         self.cache.set(chave_bloqueio, agora, self.bloqueio_s)
